@@ -1,0 +1,1738 @@
+<!--
+  نام صفحه: about.html - درباره ما
+  توضیح: معرفی شرکت، تیم، ارزش‌ها، آمار و چشم‌انداز
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه (فارسی/انگلیسی)، منوی موبایل، طراحی واکنش‌گرا،
+            تصاویر پیش‌فرض از Unsplash (قابل جایگزینی با تصاویر پوشه‌ها)
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="درباره مرکز جامع نفت و گاز — تجربه، تخصص و تعهد در صنعت نفت، گاز و پیمانکاری" />
+  <title>درباره ما | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ — هماهنگ با index.html
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    /* ============================================================
+       ریست و پایه
+       ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر — هماهنگ با index.html
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700; letter-spacing: 0.2px;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px; flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه داخلی
+       ============================================================ */
+    .page-hero {
+      position: relative;
+      padding: 70px 0 80px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.12; z-index: 0;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-inner { position: relative; z-index: 2; text-align: center; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .page-hero h1 {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.35;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .page-hero p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.8);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .page-hero p { line-height: 1.75; }
+
+    /* ============================================================
+       بخش‌های عمومی
+       ============================================================ */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg-card); }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 50px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       بخش داستان ما (Story) — دو ستونه
+       ============================================================ */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .story-image {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4 / 5;
+      background: var(--primary);
+    }
+
+    .story-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .story-image:hover img { transform: scale(1.05); }
+
+    .story-image::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(13, 37, 63, 0.5));
+      pointer-events: none;
+    }
+
+    .story-badge {
+      position: absolute;
+      bottom: 24px; right: 24px;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(243, 156, 18, 0.4);
+      z-index: 2;
+      text-align: center;
+    }
+
+    html[lang="en"] .story-badge { right: auto; left: 24px; }
+
+    .story-badge-num {
+      font-size: 26px; font-weight: 800; line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .story-badge-label {
+      font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .story-content .section-eyebrow { text-align: right; }
+    html[lang="en"] .story-content .section-eyebrow { text-align: left; }
+
+    .story-content .section-title { text-align: right; }
+    html[lang="en"] .story-content .section-title { text-align: left; }
+
+    .story-content p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.95;
+      margin-bottom: 18px;
+    }
+
+    html[lang="en"] .story-content p { line-height: 1.8; }
+
+    .story-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .story-point {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: var(--text);
+      line-height: 1.6;
+    }
+
+    .story-point svg {
+      width: 20px; height: 20px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0; margin-top: 3px;
+    }
+
+    /* ============================================================
+       ارزش‌های ما (Values)
+       ============================================================ */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .value-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.3);
+    }
+
+    .value-icon {
+      width: 54px; height: 54px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      transition: transform var(--transition);
+    }
+
+    .value-card:hover .value-icon { transform: scale(1.08) rotate(-3deg); }
+
+    .value-icon svg {
+      width: 26px; height: 26px;
+      stroke-width: 1.8; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .icon-blue { background: rgba(13, 37, 63, 0.08); }
+    .icon-blue svg { stroke: var(--primary); }
+    .icon-gold { background: rgba(243, 156, 18, 0.1); }
+    .icon-gold svg { stroke: var(--accent); }
+    .icon-green { background: rgba(22, 160, 133, 0.1); }
+    .icon-green svg { stroke: var(--success); }
+    .icon-red { background: rgba(231, 76, 60, 0.08); }
+    .icon-red svg { stroke: var(--danger); }
+
+    .value-card h3 {
+      font-size: 17px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px; line-height: 1.5;
+    }
+
+    .value-card p {
+      font-size: 14px; color: var(--text-light);
+      line-height: 1.85;
+    }
+
+    html[lang="en"] .value-card p { line-height: 1.7; }
+
+    /* ============================================================
+       آمار و ارقام (Stats)
+       ============================================================ */
+    .stats-strip {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-strip::before {
+      content: "";
+      position: absolute; top: -30%; left: -10%;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .stats-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-box { padding: 10px; }
+
+    .stat-box-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      background: rgba(243, 156, 18, 0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .stat-box-icon svg {
+      width: 26px; height: 26px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .stat-box-num {
+      font-size: 36px; font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.2; margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .stat-box-label {
+      font-size: 14px;
+      color: rgba(236, 240, 241, 0.75);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       تیم ما (Team)
+       ============================================================ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 26px;
+    }
+
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.3);
+    }
+
+    .team-avatar {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--primary);
+      position: relative;
+    }
+
+    .team-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .team-card:hover .team-avatar img { transform: scale(1.06); }
+
+    .team-avatar::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(13, 37, 63, 0.4));
+      pointer-events: none;
+    }
+
+    .team-info { padding: 22px 20px; }
+
+    .team-info h3 {
+      font-size: 16.5px; font-weight: 700;
+      color: var(--primary); margin-bottom: 6px;
+    }
+
+    .team-role {
+      font-size: 13px; color: var(--accent);
+      font-weight: 600; margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .team-info p {
+      font-size: 13px; color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .team-info p { line-height: 1.65; }
+
+    /* ============================================================
+       چشم‌انداز و ماموریت (Vision & Mission)
+       ============================================================ */
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .vm-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 34px;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .vm-card::before {
+      content: "";
+      position: absolute; top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    html[lang="en"] .vm-card::before {
+      background: linear-gradient(90deg, transparent, var(--accent));
+    }
+
+    .vm-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+      border-color: rgba(243, 156, 18, 0.3);
+    }
+
+    .vm-icon {
+      width: 60px; height: 60px;
+      border-radius: 14px;
+      background: rgba(243, 156, 18, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .vm-icon svg {
+      width: 30px; height: 30px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .vm-card h3 {
+      font-size: 22px; font-weight: 800;
+      color: var(--primary); margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .vm-card p {
+      font-size: 15px; color: var(--text-light);
+      line-height: 1.95;
+    }
+
+    html[lang="en"] .vm-card p { line-height: 1.8; }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      position: relative; z-index: 1;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 30px; flex-wrap: wrap;
+    }
+
+    .cta-content h3 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 10px; line-height: 1.4;
+    }
+
+    .cta-content p {
+      font-size: 15px;
+      color: rgba(236, 240, 241, 0.8);
+      max-width: 600px; line-height: 1.85;
+    }
+
+    html[lang="en"] .cta-content p { line-height: 1.7; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .story-grid { grid-template-columns: 1fr; gap: 40px; }
+      .story-image { aspect-ratio: 16 / 10; max-height: 420px; }
+      .vm-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 60px 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .stat-box-num { font-size: 30px; }
+      .cta-inner { flex-direction: column; text-align: center; }
+      .cta-content p { margin: 0 auto; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .story-points { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .story-badge { padding: 12px 16px; bottom: 16px; right: 16px; }
+      html[lang="en"] .story-badge { right: auto; left: 16px; }
+      .story-badge-num { font-size: 22px; }
+    }
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link active" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link active" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو صفحه
+       ============================================================ -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="navAbout">درباره ما</span>
+        </div>
+        <h1 data-i18n="aboutTitle">درباره مرکز جامع نفت و گاز</h1>
+        <p data-i18n="aboutSubtitle">
+          بیش از یک دهه تجربه در ارائه خدمات تخصصی مهندسی، مشاوره‌ای و آموزشی به پروژه‌های نفت، گاز و پیمانکاری در سطح ملی و بین‌المللی.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       داستان ما
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="story-grid">
+
+        <div class="story-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
+            alt="صنعت نفت و گاز"
+            loading="lazy"
+          />
+          <div class="story-badge">
+            <div class="story-badge-num">+۱۵</div>
+            <div class="story-badge-label" data-i18n="storyBadge">سال تجربه</div>
+          </div>
+        </div>
+
+        <div class="story-content reveal">
+          <span class="section-eyebrow" data-i18n="storyEyebrow">داستان ما</span>
+          <h2 class="section-title" data-i18n="storyTitle">از یک دفتر فنی تا یک مرکز جامع تخصصی</h2>
+
+          <p data-i18n="storyP1">
+            فعالیت ما با ارائه خدمات فنی و مهندسی در پروژه‌های خطوط انتقال نفت و گاز آغاز شد. با گذشت زمان و کسب تجربه در پروژه‌های ملی، دامنه خدمات خود را به حوزه‌های مشاوره حقوقی پیمان، تاسیس شرکت‌های فنی و آموزش تخصصی گسترش دادیم.
+          </p>
+
+          <p data-i18n="storyP2">
+            امروز، با تکیه بر تیمی از متخصصان مجرب و همکاری با شرکت‌های بین‌المللی، به‌عنوان یک مرکز جامع خدمات تخصصی در صنعت نفت و گاز شناخته می‌شویم.
+          </p>
+
+          <div class="story-points">
+            <div class="story-point">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="storyPoint1">تیم متخصص و مجرب</span>
+            </div>
+            <div class="story-point">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="storyPoint2">استانداردهای بین‌المللی</span>
+            </div>
+            <div class="story-point">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="storyPoint3">پروژه‌های ملی و بین‌المللی</span>
+            </div>
+            <div class="story-point">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="storyPoint4">تعهد به کیفیت و ایمنی</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ارزش‌های ما
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="valuesEyebrow">ارزش‌های ما</span>
+        <h2 class="section-title" data-i18n="valuesTitle">اصولی که به آن پایبندیم</h2>
+        <p class="section-desc" data-i18n="valuesDesc">
+          ارزش‌های ما پایه‌گذار تصمیم‌ها و رفتار حرفه‌ای ما در تمام پروژه‌ها و تعاملات با کارفرمایان و همکاران است.
+        </p>
+      </div>
+
+      <div class="values-grid">
+
+        <article class="value-card reveal">
+          <div class="value-icon icon-blue">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="value1Title">تخصص و دانش فنی</h3>
+          <p data-i18n="value1Desc">
+            تکیه بر دانش مهندسی روز و استانداردهای بین‌المللی در تمام خدمات.
+          </p>
+        </article>
+
+        <article class="value-card reveal">
+          <div class="value-icon icon-gold">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3 data-i18n="value2Title">تعهد و پاسخگویی</h3>
+          <p data-i18n="value2Desc">
+            پایبندی به زمان‌بندی، تعهدات قراردادی و پاسخگویی شفاف به کارفرمایان.
+          </p>
+        </article>
+
+        <article class="value-card reveal">
+          <div class="value-icon icon-green">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <h3 data-i18n="value3Title">ایمنی و کیفیت (HSE)</h3>
+          <p data-i18n="value3Desc">
+            رعایت اصول ایمنی، بهداشت و محیط زیست در تمام مراحل اجرای پروژه.
+          </p>
+        </article>
+
+        <article class="value-card reveal">
+          <div class="value-icon icon-red">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="value4Title">نگاه بین‌المللی</h3>
+          <p data-i18n="value4Desc">
+            آمادگی همکاری با پروژه‌های بین‌المللی و هماهنگی با استانداردهای جهانی.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       آمار و ارقام
+       ============================================================ -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="stat-box-num">+۱۵</div>
+          <div class="stat-box-label" data-i18n="stat1">سال تجربه تخصصی</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="stat-box-num">+۱۲۰</div>
+          <div class="stat-box-label" data-i18n="stat2">پروژه موفق</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="stat-box-num">+۲۰</div>
+          <div class="stat-box-label" data-i18n="stat3">کشور همکار</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="stat-box-num">+۵۰</div>
+          <div class="stat-box-label" data-i18n="stat4">دوره آموزشی</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       تیم ما
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="teamEyebrow">تیم ما</span>
+        <h2 class="section-title" data-i18n="teamTitle">متخصصانی که در کنار شما هستند</h2>
+        <p class="section-desc" data-i18n="teamDesc">
+          تیم ما متشکل از مهندسان، مشاوران حقوقی و کارشناسان با تجربه در پروژه‌های ملی و بین‌المللی نفت و گاز است.
+        </p>
+      </div>
+
+      <div class="team-grid">
+
+        <article class="team-card reveal">
+          <div class="team-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80"
+              alt="مدیرعامل"
+              loading="lazy"
+            />
+          </div>
+          <div class="team-info">
+            <h3 data-i18n="team1Name">مهندس احمدی</h3>
+            <div class="team-role" data-i18n="team1Role">مدیرعامل و مشاور ارشد فنی</div>
+            <p data-i18n="team1Desc">
+              با بیش از ۲۰ سال تجربه در پروژه‌های خطوط انتقال نفت و گاز.
+            </p>
+          </div>
+        </article>
+
+        <article class="team-card reveal">
+          <div class="team-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80"
+              alt="مشاور حقوقی"
+              loading="lazy"
+            />
+          </div>
+          <div class="team-info">
+            <h3 data-i18n="team2Name">خانم رضایی</h3>
+            <div class="team-role" data-i18n="team2Role">مشاور حقوقی پیمان</div>
+            <p data-i18n="team2Desc">
+              متخصص در قراردادهای نفت و گاز و حل اختلافات پیمانکاری.
+            </p>
+          </div>
+        </article>
+
+        <article class="team-card reveal">
+          <div class="team-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80"
+              alt="کارشناس کنترل پروژه"
+              loading="lazy"
+            />
+          </div>
+          <div class="team-info">
+            <h3 data-i18n="team3Name">مهندس کریمی</h3>
+            <div class="team-role" data-i18n="team3Role">کارشناس کنترل پروژه</div>
+            <p data-i18n="team3Desc">
+              متخصص در متره، برآورد و کنترل پروژه‌های صنعتی.
+            </p>
+          </div>
+        </article>
+
+        <article class="team-card reveal">
+          <div class="team-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80"
+              alt="مدرس استانداردها"
+              loading="lazy"
+            />
+          </div>
+          <div class="team-info">
+            <h3 data-i18n="team4Name">دکتر موسوی</h3>
+            <div class="team-role" data-i18n="team4Role">مدرس استانداردهای بین‌المللی</div>
+            <p data-i18n="team4Desc">
+              مدرس دوره‌های API، ASME، ISO و ASTM با تجربه بین‌المللی.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       چشم‌انداز و ماموریت
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="vmEyebrow">آینده ما</span>
+        <h2 class="section-title" data-i18n="vmTitle">چشم‌انداز و ماموریت</h2>
+      </div>
+
+      <div class="vm-grid">
+
+        <div class="vm-card reveal">
+          <div class="vm-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <h3 data-i18n="visionTitle">چشم‌انداز</h3>
+          <p data-i18n="visionDesc">
+            تبدیل شدن به معتبرترین مرکز جامع خدمات تخصصی نفت و گاز در منطقه، با ارائه راهکارهای نوآورانه و همکاری با شرکت‌های بین‌المللی در سطح جهانی.
+          </p>
+        </div>
+
+        <div class="vm-card reveal">
+          <div class="vm-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <h3 data-i18n="missionTitle">ماموریت</h3>
+          <p data-i18n="missionDesc">
+            ارائه خدمات مهندسی، مشاوره‌ای و آموزشی با بالاترین استانداردهای کیفیت و ایمنی، به‌منظور افزایش بهره‌وری و موفقیت پروژه‌های نفت، گاز و پیمانکاری مشتریانمان.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA
+       ============================================================ -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-content">
+          <h3 data-i18n="ctaTitle">آماده همکاری با شما هستیم</h3>
+          <p data-i18n="ctaDesc">
+            برای دریافت مشاوره تخصصی یا همکاری در پروژه‌های نفت و گاز، همین حالا با تیم ما در تماس باشید.
+          </p>
+        </div>
+        <a href="contact.html" class="btn btn-primary">
+          <span data-i18n="ctaBtn">تماس با ما</span>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت — i18n و تعاملات
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       سیستم چندزبانه
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "درباره ما | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        aboutTitle: "درباره مرکز جامع نفت و گاز",
+        aboutSubtitle: "بیش از یک دهه تجربه در ارائه خدمات تخصصی مهندسی، مشاوره‌ای و آموزشی به پروژه‌های نفت، گاز و پیمانکاری در سطح ملی و بین‌المللی.",
+
+        storyEyebrow: "داستان ما",
+        storyTitle: "از یک دفتر فنی تا یک مرکز جامع تخصصی",
+        storyBadge: "سال تجربه",
+        storyP1: "فعالیت ما با ارائه خدمات فنی و مهندسی در پروژه‌های خطوط انتقال نفت و گاز آغاز شد. با گذشت زمان و کسب تجربه در پروژه‌های ملی، دامنه خدمات خود را به حوزه‌های مشاوره حقوقی پیمان، تاسیس شرکت‌های فنی و آموزش تخصصی گسترش دادیم.",
+        storyP2: "امروز، با تکیه بر تیمی از متخصصان مجرب و همکاری با شرکت‌های بین‌المللی، به‌عنوان یک مرکز جامع خدمات تخصصی در صنعت نفت و گاز شناخته می‌شویم.",
+        storyPoint1: "تیم متخصص و مجرب",
+        storyPoint2: "استانداردهای بین‌المللی",
+        storyPoint3: "پروژه‌های ملی و بین‌المللی",
+        storyPoint4: "تعهد به کیفیت و ایمنی",
+
+        valuesEyebrow: "ارزش‌های ما",
+        valuesTitle: "اصولی که به آن پایبندیم",
+        valuesDesc: "ارزش‌های ما پایه‌گذار تصمیم‌ها و رفتار حرفه‌ای ما در تمام پروژه‌ها و تعاملات با کارفرمایان و همکاران است.",
+        value1Title: "تخصص و دانش فنی",
+        value1Desc: "تکیه بر دانش مهندسی روز و استانداردهای بین‌المللی در تمام خدمات.",
+        value2Title: "تعهد و پاسخگویی",
+        value2Desc: "پایبندی به زمان‌بندی، تعهدات قراردادی و پاسخگویی شفاف به کارفرمایان.",
+        value3Title: "ایمنی و کیفیت (HSE)",
+        value3Desc: "رعایت اصول ایمنی، بهداشت و محیط زیست در تمام مراحل اجرای پروژه.",
+        value4Title: "نگاه بین‌المللی",
+        value4Desc: "آمادگی همکاری با پروژه‌های بین‌المللی و هماهنگی با استانداردهای جهانی.",
+
+        stat1: "سال تجربه تخصصی",
+        stat2: "پروژه موفق",
+        stat3: "کشور همکار",
+        stat4: "دوره آموزشی",
+
+        teamEyebrow: "تیم ما",
+        teamTitle: "متخصصانی که در کنار شما هستند",
+        teamDesc: "تیم ما متشکل از مهندسان، مشاوران حقوقی و کارشناسان با تجربه در پروژه‌های ملی و بین‌المللی نفت و گاز است.",
+        team1Name: "مهندس احمدی",
+        team1Role: "مدیرعامل و مشاور ارشد فنی",
+        team1Desc: "با بیش از ۲۰ سال تجربه در پروژه‌های خطوط انتقال نفت و گاز.",
+        team2Name: "خانم رضایی",
+        team2Role: "مشاور حقوقی پیمان",
+        team2Desc: "متخصص در قراردادهای نفت و گاز و حل اختلافات پیمانکاری.",
+        team3Name: "مهندس کریمی",
+        team3Role: "کارشناس کنترل پروژه",
+        team3Desc: "متخصص در متره، برآورد و کنترل پروژه‌های صنعتی.",
+        team4Name: "دکتر موسوی",
+        team4Role: "مدرس استانداردهای بین‌المللی",
+        team4Desc: "مدرس دوره‌های API، ASME، ISO و ASTM با تجربه بین‌المللی.",
+
+        vmEyebrow: "آینده ما",
+        vmTitle: "چشم‌انداز و ماموریت",
+        visionTitle: "چشم‌انداز",
+        visionDesc: "تبدیل شدن به معتبرترین مرکز جامع خدمات تخصصی نفت و گاز در منطقه، با ارائه راهکارهای نوآورانه و همکاری با شرکت‌های بین‌المللی در سطح جهانی.",
+        missionTitle: "ماموریت",
+        missionDesc: "ارائه خدمات مهندسی، مشاوره‌ای و آموزشی با بالاترین استانداردهای کیفیت و ایمنی، به‌منظور افزایش بهره‌وری و موفقیت پروژه‌های نفت، گاز و پیمانکاری مشتریانمان.",
+
+        ctaTitle: "آماده همکاری با شما هستیم",
+        ctaDesc: "برای دریافت مشاوره تخصصی یا همکاری در پروژه‌های نفت و گاز، همین حالا با تیم ما در تماس باشید.",
+        ctaBtn: "تماس با ما",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "About Us | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        aboutTitle: "About Oil & Gas Comprehensive Center",
+        aboutSubtitle: "Over a decade of experience delivering specialized engineering, consulting, and educational services to oil, gas, and contracting projects nationally and internationally.",
+
+        storyEyebrow: "Our Story",
+        storyTitle: "From a Technical Office to a Comprehensive Center",
+        storyBadge: "Years of Experience",
+        storyP1: "Our journey began by providing technical and engineering services in oil and gas transmission line projects. Over time and with experience in national projects, we expanded our services to include contract legal consulting, engineering company setup, and specialized training.",
+        storyP2: "Today, with a team of experienced professionals and collaboration with international companies, we are recognized as a comprehensive center for specialized services in the oil and gas industry.",
+        storyPoint1: "Expert and experienced team",
+        storyPoint2: "International standards",
+        storyPoint3: "National and international projects",
+        storyPoint4: "Commitment to quality and safety",
+
+        valuesEyebrow: "Our Values",
+        valuesTitle: "Principles We Stand By",
+        valuesDesc: "Our values shape our decisions and professional conduct in all projects and interactions with clients and partners.",
+        value1Title: "Expertise & Knowledge",
+        value1Desc: "Relying on up-to-date engineering knowledge and international standards in all services.",
+        value2Title: "Commitment & Accountability",
+        value2Desc: "Adherence to schedules, contractual obligations, and transparent accountability to clients.",
+        value3Title: "Safety & Quality (HSE)",
+        value3Desc: "Observing safety, health, and environmental principles throughout all project phases.",
+        value4Title: "International Perspective",
+        value4Desc: "Readiness to collaborate on international projects and align with global standards.",
+
+        stat1: "Years of Expertise",
+        stat2: "Successful Projects",
+        stat3: "Partner Countries",
+        stat4: "Training Courses",
+
+        teamEyebrow: "Our Team",
+        teamTitle: "Experts By Your Side",
+        teamDesc: "Our team consists of engineers, legal consultants, and specialists with experience in national and international oil and gas projects.",
+        team1Name: "Eng. Ahmadi",
+        team1Role: "CEO & Senior Technical Advisor",
+        team1Desc: "Over 20 years of experience in oil and gas transmission line projects.",
+        team2Name: "Ms. Rezaei",
+        team2Role: "Contract Legal Consultant",
+        team2Desc: "Specialist in oil and gas contracts and contracting dispute resolution.",
+        team3Name: "Eng. Karimi",
+        team3Role: "Project Control Specialist",
+        team3Desc: "Specialist in surveying, estimation, and industrial project control.",
+        team4Name: "Dr. Mousavi",
+        team4Role: "International Standards Instructor",
+        team4Desc: "Instructor of API, ASME, ISO, and ASTM courses with international experience.",
+
+        vmEyebrow: "Our Future",
+        vmTitle: "Vision & Mission",
+        visionTitle: "Vision",
+        visionDesc: "To become the most trusted comprehensive center for specialized oil and gas services in the region, delivering innovative solutions and collaborating with international companies globally.",
+        missionTitle: "Mission",
+        missionDesc: "To deliver engineering, consulting, and educational services with the highest quality and safety standards, enhancing the productivity and success of our clients' oil, gas, and contracting projects.",
+
+        ctaTitle: "Ready to Collaborate With You",
+        ctaDesc: "For specialized consulting or collaboration on oil and gas projects, contact our team today.",
+        ctaBtn: "Contact Us",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

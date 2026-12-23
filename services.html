@@ -1,0 +1,2274 @@
+<!--
+  نام صفحه: services.html - خدمات تخصصی
+  توضیح: هاب اصلی خدمات در ۴ محور — مشاوره فنی، حقوقی، تاسیس شرکت، تخصص‌های اجرایی
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، فیلتر تعاملی خدمات، شمارنده انیمیشنی، کارت‌های تعاملی با hover،
+            مقایسه خدمات، فرآیند همکاری گام‌به‌گام، CTA هوشمند، منوی موبایل
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="خدمات تخصصی مرکز جامع نفت و گاز — مشاوره فنی، حقوقی پیمان، تاسیس شرکت‌های فنی و تخصص‌های اجرایی" />
+  <title>خدمات تخصصی | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700; letter-spacing: 0.2px;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه
+       ============================================================ */
+    .page-hero {
+      position: relative;
+      padding: 80px 0 100px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #1e4a6f 100%);
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    /* شبکه تزئینی */
+    .page-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-inner { position: relative; z-index: 3; text-align: center; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 20px;
+      letter-spacing: -0.4px;
+    }
+
+    .page-hero h1 .highlight {
+      color: var(--accent);
+      position: relative; display: inline-block;
+    }
+
+    .page-hero p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 720px; margin: 0 auto 32px;
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .page-hero p { line-height: 1.75; }
+
+    /* آمار سریع در هیرو */
+    .hero-quick-stats {
+      display: flex; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .quick-stat {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 4px;
+      position: relative;
+    }
+
+    .quick-stat:not(:last-child)::after {
+      content: "";
+      position: absolute; top: 20%;
+      left: -20px;
+      width: 1px; height: 60%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    html[lang="en"] .quick-stat:not(:last-child)::after {
+      left: auto; right: -20px;
+    }
+
+    .quick-stat-num {
+      font-size: 26px; font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .quick-stat-label {
+      font-size: 12.5px;
+      color: rgba(236, 240, 241, 0.75);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg-card); }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 50px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       فیلتر تعاملی خدمات
+       ============================================================ */
+    .filter-bar {
+      display: flex; justify-content: center;
+      gap: 10px; flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: 100px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 13.5px; font-weight: 600;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(13, 37, 63, 0.2);
+    }
+
+    .filter-btn svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       کارت‌های خدمات اصلی (۴ محور)
+       ============================================================ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 30px 30px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    /* گرادیانت پشت کارت هنگام hover */
+    .service-card::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(243, 156, 18, 0.03), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    /* خط بالایی کارت */
+    .service-card::after {
+      content: "";
+      position: absolute; top: 0; right: 0;
+      width: 0; height: 4px;
+      background: var(--accent);
+      transition: width 0.5s ease;
+    }
+
+    html[lang="en"] .service-card::after { right: auto; left: 0; }
+
+    .service-card:hover::after { width: 100%; }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(243, 156, 18, 0.3);
+    }
+
+    /* شماره پس‌زمینه کارت */
+    .service-card-num {
+      position: absolute;
+      top: 20px; left: 24px;
+      font-size: 72px; font-weight: 900;
+      color: rgba(13, 37, 63, 0.04);
+      line-height: 1;
+      pointer-events: none;
+      transition: color var(--transition);
+      font-family: var(--font-en);
+    }
+
+    html[lang="en"] .service-card-num { left: auto; right: 24px; }
+
+    .service-card:hover .service-card-num { color: rgba(243, 156, 18, 0.08); }
+
+    /* آیکون */
+    .service-icon {
+      width: 62px; height: 62px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+      transition: transform 0.4s ease;
+      position: relative; z-index: 1;
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .service-icon svg {
+      width: 30px; height: 30px;
+      stroke-width: 1.7; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .icon-blue { background: rgba(52, 152, 219, 0.1); }
+    .icon-blue svg { stroke: var(--info); }
+    .icon-gold { background: rgba(243, 156, 18, 0.1); }
+    .icon-gold svg { stroke: var(--accent); }
+    .icon-green { background: rgba(22, 160, 133, 0.1); }
+    .icon-green svg { stroke: var(--success); }
+    .icon-red { background: rgba(231, 76, 60, 0.08); }
+    .icon-red svg { stroke: var(--danger); }
+
+    .service-card h3 {
+      font-size: 19px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px; line-height: 1.5;
+      position: relative; z-index: 1;
+    }
+
+    .service-card > p {
+      font-size: 14px; color: var(--text-light);
+      line-height: 1.9;
+      margin-bottom: 22px;
+      flex: 1;
+      position: relative; z-index: 1;
+    }
+
+    html[lang="en"] .service-card > p { line-height: 1.7; }
+
+    /* لیست ویژگی‌های کوچک */
+    .service-features {
+      display: flex; flex-direction: column;
+      gap: 8px; margin-bottom: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      position: relative; z-index: 1;
+    }
+
+    .service-feature {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .service-feature svg {
+      width: 14px; height: 14px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* لینک کارت */
+    .service-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent);
+      font-size: 14px; font-weight: 700;
+      align-self: flex-start;
+      transition: gap var(--transition);
+      position: relative; z-index: 1;
+      padding: 8px 0;
+    }
+
+    .service-link:hover { gap: 12px; }
+
+    .service-link svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform var(--transition);
+    }
+
+    html[lang="fa"] .service-link svg { transform: rotate(180deg); }
+
+    /* انیمیشن ورود کارت‌ها */
+    .service-card.filtered-out {
+      display: none;
+    }
+
+    .service-card.filtered-in {
+      animation: cardFadeIn 0.5s ease forwards;
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       بخش فرآیند همکاری (Timeline)
+       ============================================================ */
+    .process-section {
+      background: var(--bg-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+      margin-top: 60px;
+    }
+
+    /* خط افقی بین مراحل */
+    .process-timeline::before {
+      content: "";
+      position: absolute;
+      top: 38px;
+      right: 10%;
+      left: 10%;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--border) 0,
+        var(--border) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      z-index: 0;
+    }
+
+    .process-step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .process-step-num {
+      width: 76px; height: 76px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 3px solid var(--border);
+      color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 26px; font-weight: 800;
+      transition: all 0.4s ease;
+      position: relative;
+      font-family: var(--font-en);
+    }
+
+    .process-step:hover .process-step-num {
+      background: var(--primary);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.1);
+      box-shadow: 0 12px 30px rgba(243, 156, 18, 0.25);
+    }
+
+    /* آیکون داخل شماره */
+    .process-step-num svg {
+      width: 30px; height: 30px;
+      stroke: currentColor; stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .process-step h4 {
+      font-size: 15.5px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .process-step p {
+      font-size: 13px; color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .process-step p { line-height: 1.65; }
+
+    /* ============================================================
+       بخش مقایسه / چرا ما
+       ============================================================ */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .why-card::before {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      transition: transform 0.5s ease;
+    }
+
+    .why-card:hover::before {
+      transform: scale(1.8);
+    }
+
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.3);
+    }
+
+    .why-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      position: relative; z-index: 1;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition);
+    }
+
+    .why-card:hover .why-icon { transform: scale(1.1); }
+
+    .why-icon svg {
+      width: 26px; height: 26px;
+      stroke: var(--primary); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .why-card h4 {
+      font-size: 16.5px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      position: relative; z-index: 1;
+      line-height: 1.5;
+    }
+
+    .why-card p {
+      font-size: 13.5px; color: var(--text-light);
+      line-height: 1.85;
+      position: relative; z-index: 1;
+      flex: 1;
+    }
+
+    html[lang="en"] .why-card p { line-height: 1.7; }
+
+    /* ============================================================
+       بخش تخصص‌های کلیدی (آکاردئون)
+       ============================================================ */
+    .accordion {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex; flex-direction: column;
+      gap: 12px;
+    }
+
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .accordion-item.open {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .accordion-header {
+      padding: 22px 26px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .accordion-header:hover {
+      background: rgba(243, 156, 18, 0.03);
+    }
+
+    .accordion-title-wrap {
+      display: flex; align-items: center; gap: 14px;
+      flex: 1;
+    }
+
+    .accordion-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .accordion-item.open .accordion-icon {
+      background: var(--accent);
+      transform: rotate(-5deg);
+    }
+
+    .accordion-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .accordion-item.open .accordion-icon svg { stroke: var(--primary); }
+
+    .accordion-title {
+      font-size: 16px; font-weight: 700;
+      color: var(--primary);
+      line-height: 1.5;
+    }
+
+    .accordion-toggle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .accordion-toggle svg {
+      width: 16px; height: 16px;
+      stroke: var(--primary); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-item.open .accordion-toggle {
+      background: var(--primary);
+    }
+
+    .accordion-item.open .accordion-toggle svg {
+      stroke: var(--accent);
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .accordion-item.open .accordion-body {
+      max-height: 500px;
+    }
+
+    .accordion-content {
+      padding: 0 26px 26px 82px;
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .accordion-content { padding: 0 26px 26px 26px; padding-left: 82px; }
+    html[lang="fa"] .accordion-content { padding: 0 82px 26px 26px; }
+
+    .accordion-content ul {
+      display: flex; flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .accordion-content li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .accordion-content li svg {
+      width: 16px; height: 16px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0; margin-top: 4px;
+    }
+
+    /* ============================================================
+       بخش CTA هوشمند (دو کارت)
+       ============================================================ */
+    .smart-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .smart-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .smart-cta::after {
+      content: "";
+      position: absolute; bottom: -50%; left: -10%;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 152, 219, 0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .smart-cta-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .cta-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-xl);
+      padding: 40px 36px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-6px);
+      border-color: rgba(243, 156, 18, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-card-icon {
+      width: 60px; height: 60px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .cta-card-icon svg {
+      width: 28px; height: 28px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .cta-card h3 {
+      font-size: 21px; font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .cta-card p {
+      font-size: 14.5px;
+      color: rgba(236, 240, 241, 0.78);
+      line-height: 1.85;
+      margin-bottom: 26px;
+    }
+
+    html[lang="en"] .cta-card p { line-height: 1.7; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .process-timeline {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 20px;
+      }
+      .process-timeline::before { display: none; }
+      .smart-cta-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 60px 0; }
+      .hero-quick-stats { gap: 25px; }
+      .quick-stat:not(:last-child)::after { display: none; }
+      .quick-stat-num { font-size: 22px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .filter-bar { gap: 8px; }
+      .filter-btn { padding: 8px 16px; font-size: 12.5px; }
+      .service-card { padding: 30px 24px 24px; }
+      .service-card-num { font-size: 56px; }
+      .accordion-content { padding: 0 26px 26px 26px !important; }
+      html[lang="en"] .accordion-content { padding: 0 26px 26px 26px !important; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .process-timeline { grid-template-columns: 1fr; }
+      .filter-bar { justify-content: flex-start; overflow-x: auto; padding-bottom: 6px; flex-wrap: nowrap; }
+      .filter-bar::-webkit-scrollbar { height: 4px; }
+      .filter-bar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+      .filter-btn { flex-shrink: 0; }
+    }
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link active" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link active" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو صفحه
+       ============================================================ -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="container">
+      <div class="page-hero-inner">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="navServices">خدمات</span>
+        </div>
+        <h1>
+          <span data-i18n="servicesHeroTitle1">خدمات تخصصی</span>
+          <span class="highlight" data-i18n="servicesHeroTitle2"> نفت، گاز و پیمانکاری</span>
+        </h1>
+        <p data-i18n="servicesHeroDesc">
+          از مشاوره فنی و اجرای عملیات تا مشاوره حقوقی پیمان، تاسیس شرکت‌های فنی و راه‌اندازی تخصص‌های اجرایی — راهکار یکپارچه برای پروژه‌های شما.
+        </p>
+
+        <div class="hero-quick-stats">
+          <div class="quick-stat">
+            <span class="quick-stat-num">+۱۵</span>
+            <span class="quick-stat-label" data-i18n="heroStat1">سال تجربه</span>
+          </div>
+          <div class="quick-stat">
+            <span class="quick-stat-num">+۱۲۰</span>
+            <span class="quick-stat-label" data-i18n="heroStat2">پروژه موفق</span>
+          </div>
+          <div class="quick-stat">
+            <span class="quick-stat-num">۲۴/۷</span>
+            <span class="quick-stat-label" data-i18n="heroStat3">پشتیبانی</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       بخش خدمات اصلی با فیلتر
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="servicesEyebrow">چهار محور تخصصی</span>
+        <h2 class="section-title" data-i18n="servicesTitle">خدمات خود را انتخاب کنید</h2>
+        <p class="section-desc" data-i18n="servicesDesc">
+          برای دسترسی سریع‌تر، از فیلترهای زیر استفاده کنید یا مستقیماً روی هر کارت کلیک کنید.
+        </p>
+      </div>
+
+      <!-- فیلتر -->
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span data-i18n="filterAll">همه خدمات</span>
+        </button>
+        <button class="filter-btn" data-filter="technical">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span data-i18n="filterTechnical">مشاوره فنی</span>
+        </button>
+        <button class="filter-btn" data-filter="legal">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/><path d="M15 7l-2 6a4 4 0 0 0 8 0l-2-6"/><path d="M3 21h18"/></svg>
+          <span data-i18n="filterLegal">مشاوره حقوقی</span>
+        </button>
+        <button class="filter-btn" data-filter="company">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          <span data-i18n="filterCompany">تاسیس شرکت</span>
+        </button>
+        <button class="filter-btn" data-filter="execution">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M22 2l-6 6"/></svg>
+          <span data-i18n="filterExecution">تخصص اجرایی</span>
+        </button>
+      </div>
+
+      <!-- شبکه کارت‌ها -->
+      <div class="services-grid" id="servicesGrid">
+
+        <!-- کارت ۱: مشاوره فنی -->
+        <article class="service-card reveal" data-category="technical">
+          <span class="service-card-num">۰۱</span>
+          <div class="service-icon icon-blue">
+            <svg viewBox="0 0 24 24">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="card1Title">مشاوره فنی و اجرای عملیات</h3>
+          <p data-i18n="card1Desc">
+            متره و برآورد پیمان، تهیه صورت‌وضعیت‌ها، کنترل پروژه و پشتیبانی کامل از عملیات ساختمانی خطوط انتقال نفت و گاز.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card1F1">متره و برآورد دقیق</span>
+            </div>
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card1F2">کنترل پروژه و زمان‌بندی</span>
+            </div>
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card1F3">ضمانت‌نامه بانکی</span>
+            </div>
+          </div>
+          <a href="service-technical.html" class="service-link">
+            <span data-i18n="readMore">بیشتر بدانید</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </article>
+
+        <!-- کارت ۲: مشاوره حقوقی -->
+        <article class="service-card reveal" data-category="legal">
+          <span class="service-card-num">۰۲</span>
+          <div class="service-icon icon-gold">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v18"/>
+              <path d="M3 7l9-4 9 4"/>
+              <path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/>
+              <path d="M15 7l-2 6a4 4 0 0 0 8 0l-2-6"/>
+              <path d="M3 21h18"/>
+            </svg>
+          </div>
+          <h3 data-i18n="card2Title">مشاوره حقوقی پیمان و پروژه</h3>
+          <p data-i18n="card2Desc">
+            تهیه گزارش تاخیرات، مسائل حقوقی فسخ، ضبط ضمانت‌نامه، پیگیری قصور کارفرما و حل اختلاف بین کارفرما و پیمانکار.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card2F1">گزارش تاخیرات</span>
+            </div>
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card2F2">حل اختلاف پیمان</span>
+            </div>
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card2F3">ضبط ضمانت‌نامه</span>
+            </div>
+          </div>
+          <a href="service-legal.html" class="service-link">
+            <span data-i18n="readMore">بیشتر بدانید</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </article>
+
+        <!-- کارت ۳: تاسیس شرکت -->
+        <article class="service-card reveal" data-category="company">
+          <span class="service-card-num">۰۳</span>
+          <div class="service-icon icon-green">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 21h18"/>
+              <path d="M5 21V7l8-4v18"/>
+              <path d="M19 21V11l-6-4"/>
+              <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>
+            </svg>
+          </div>
+          <h3 data-i18n="card3Title">تاسیس و راه‌اندازی شرکت‌های فنی</h3>
+          <p data-i18n="card3Desc">
+            تنظیم صورت‌جلسات، باز کردن حساب‌های بانکی، پیگیری توکن حساب و مزایده، راه‌اندازی دفتر فنی و سامانه مالیاتی.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card3F1">تنظیم صورت‌جلسات</span>
+            </div>
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card3F2">توکن مزایده و مناقصه</span>
+            </div>
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card3F3">آموزش مدیران شرکت</span>
+            </div>
+          </div>
+          <a href="service-company.html" class="service-link">
+            <span data-i18n="readMore">بیشتر بدانید</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </article>
+
+        <!-- کارت ۴: تخصص اجرایی -->
+        <article class="service-card reveal" data-category="execution">
+          <span class="service-card-num">۰۴</span>
+          <div class="service-icon icon-red">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2a10 10 0 1 0 10 10"/>
+              <path d="M12 6v6l4 2"/>
+              <path d="M22 2l-6 6"/>
+            </svg>
+          </div>
+          <h3 data-i18n="card4Title">تخصص‌های اجرایی فنی</h3>
+          <p data-i18n="card4Desc">
+            ایمن‌سازی خطوط انتقال در بسترهای رانشی، سیلابی و رودخانه‌ها، تست هیدرواستاتیک طبق استانداردهای ملی و بین‌المللی.
+          </p>
+          <div class="service-features">
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card4F1">تست هیدرواستاتیک</span>
+            </div>
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card4F2">ایمن‌سازی خطوط انتقال</span>
+            </div>
+            <div class="service-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="card4F3">عملیات ساختمانی خطوط</span>
+            </div>
+          </div>
+          <a href="service-execution.html" class="service-link">
+            <span data-i18n="readMore">بیشتر بدانید</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فرآیند همکاری (Timeline)
+       ============================================================ -->
+  <section class="section process-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="processEyebrow">نحوه کار ما</span>
+        <h2 class="section-title" data-i18n="processTitle">فرآیند همکاری در ۴ گام ساده</h2>
+        <p class="section-desc" data-i18n="processDesc">
+          از اولین تماس تا تحویل نهایی، فرآیندی شفاف و حرفه‌ای را برای شما طراحی کرده‌ایم.
+        </p>
+      </div>
+
+      <div class="process-timeline">
+
+        <div class="process-step reveal">
+          <div class="process-step-num">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h4 data-i18n="step1Title">تماس و مشاوره اولیه</h4>
+          <p data-i18n="step1Desc">بررسی نیاز شما و ارائه پیشنهاد اولیه در جلسه رایگان</p>
+        </div>
+
+        <div class="process-step reveal">
+          <div class="process-step-num">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <h4 data-i18n="step2Title">تنظیم قرارداد</h4>
+          <p data-i18n="step2Desc">تدوین و امضای قرارداد شفاف با جزئیات کامل خدمات</p>
+        </div>
+
+        <div class="process-step reveal">
+          <div class="process-step-num">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h4 data-i18n="step3Title">اجرای پروژه</h4>
+          <p data-i18n="step3Desc">اجرای خدمات با رعایت استانداردهای کیفیت و ایمنی</p>
+        </div>
+
+        <div class="process-step reveal">
+          <div class="process-step-num">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4 data-i18n="step4Title">تحویل و پشتیبانی</h4>
+          <p data-i18n="step4Desc">تحویل نهایی پروژه با گزارش کامل و پشتیبانی پس از آن</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       چرا ما؟
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="whyEyebrow">مزیت‌های ما</span>
+        <h2 class="section-title" data-i18n="whyTitle">چرا ما را انتخاب کنید؟</h2>
+        <p class="section-desc" data-i18n="whyDesc">
+          تجربه، تخصص و تعهد به کیفیت، ما را به انتخاب اول بسیاری از پروژه‌های نفت و گاز تبدیل کرده است.
+        </p>
+      </div>
+
+      <div class="why-grid">
+
+        <article class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h4 data-i18n="why1Title">تخصص و تجربه</h4>
+          <p data-i18n="why1Desc">بیش از ۱۵ سال تجربه در پروژه‌های ملی و بین‌المللی نفت و گاز.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4 data-i18n="why2Title">استانداردهای بین‌المللی</h4>
+          <p data-i18n="why2Desc">اجرای پروژه‌ها طبق استانداردهای API، ASME، ISO و ASTM.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4 data-i18n="why3Title">تیم متخصص</h4>
+          <p data-i18n="why3Desc">مهندسان، مشاوران حقوقی و کارشناسان با تجربه بین‌المللی.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4 data-i18n="why4Title">پشتیبانی ۲۴/۷</h4>
+          <p data-i18n="why4Desc">پاسخگویی سریع و پشتیبانی کامل در تمام مراحل پروژه.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       آکاردئون تخصص‌های کلیدی
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="accEyebrow">جزئیات بیشتر</span>
+        <h2 class="section-title" data-i18n="accTitle">تخصص‌های کلیدی ما</h2>
+        <p class="section-desc" data-i18n="accDesc">
+          برای مشاهده جزئیات هر تخصص، روی عنوان آن کلیک کنید.
+        </p>
+      </div>
+
+      <div class="accordion">
+
+        <div class="accordion-item">
+          <div class="accordion-header" data-accordion>
+            <div class="accordion-title-wrap">
+              <div class="accordion-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <span class="accordion-title" data-i18n="acc1Title">تست هیدرواستاتیک خطوط و لوله‌ها</span>
+            </div>
+            <div class="accordion-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p data-i18n="acc1Desc">
+                اجرای تست فشار هیدرواستاتیک طبق استانداردهای API 1110، ASME B31.4 و B31.8 و دستورالعمل‌های شرکت ملی نفت و گاز ایران.
+              </p>
+              <ul>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc1L1">تست فشار تا ۱.۵ برابر فشار کاری</span></li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc1L2">مانیتورینگ دقیق فشار و دما</span></li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc1L3">گزارش‌دهی کامل و استاندارد</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" data-accordion>
+            <div class="accordion-title-wrap">
+              <div class="accordion-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <span class="accordion-title" data-i18n="acc2Title">ایمن‌سازی خطوط انتقال در بسترهای حساس</span>
+            </div>
+            <div class="accordion-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p data-i18n="acc2Desc">
+                ایمن‌سازی خطوط انتقال در بسترهای رانشی، سیلابی، رودخانه‌ها و مناطق حساس زیست‌محیطی طبق استانداردهای نفت و گاز.
+              </p>
+              <ul>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc2L1">اجرای لوله‌گذاری در بسترهای رانشی</span></li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc2L2">حفاظت کاتدی و پوشش‌های ضد خوردگی</span></li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc2L3">رعایت الزامات زیست‌محیطی</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" data-accordion>
+            <div class="accordion-title-wrap">
+              <div class="accordion-icon">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <span class="accordion-title" data-i18n="acc3Title">متره، برآورد و کنترل پروژه</span>
+            </div>
+            <div class="accordion-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p data-i18n="acc3Desc">
+                ارائه خدمات کامل متره، برآورد و کنترل پروژه بر اساس فهرست‌بهای سازمان برنامه و بودجه و استانداردهای بین‌المللی.
+              </p>
+              <ul>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc3L1">متره دقیق بر اساس نقشه‌های اجرایی</span></li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc3L2">برآورد هزینه با نرم‌افزارهای تخصصی</span></li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc3L3">تهیه صورت‌وضعیت و کنترل پیشرفت</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header" data-accordion>
+            <div class="accordion-title-wrap">
+              <div class="accordion-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/></svg>
+              </div>
+              <span class="accordion-title" data-i18n="acc4Title">مشاوره حقوقی و حل اختلاف پیمان</span>
+            </div>
+            <div class="accordion-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p data-i18n="acc4Desc">
+                ارائه مشاوره تخصصی در قراردادهای نفت و گاز، حل اختلافات پیمانکاری و پیگیری حقوقی قصور کارفرما.
+              </p>
+              <ul>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc4L1">تهیه گزارش تاخیرات پروژه</span></li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc4L2">مسائل حقوقی فسخ و ضبط ضمانت‌نامه</span></li>
+                <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="acc4L3">حل اختلاف در مراجع ذی‌صلاح</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA هوشمند (دو کارت)
+       ============================================================ -->
+  <section class="smart-cta">
+    <div class="container">
+      <div class="smart-cta-grid">
+
+        <div class="cta-card reveal">
+          <div class="cta-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h3 data-i18n="cta1Title">مشاوره تخصصی رایگان</h3>
+          <p data-i18n="cta1Desc">
+            در یک جلسه ۳۰ دقیقه‌ای رایگان، نیاز شما را بررسی و بهترین راهکار را پیشنهاد می‌دهیم.
+          </p>
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="cta1Btn">درخواست مشاوره</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+
+        <div class="cta-card reveal">
+          <div class="cta-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3 data-i18n="cta2Title">دریافت پیش‌فاکتور</h3>
+          <p data-i18n="cta2Desc">
+            برای اطلاع از هزینه دقیق خدمات، درخواست پیش‌فاکتور خود را ارسال کنید.
+          </p>
+          <a href="contact.html" class="btn btn-ghost">
+            <span data-i18n="cta2Btn">درخواست پیش‌فاکتور</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       سیستم چندزبانه
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "خدمات تخصصی | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        servicesHeroTitle1: "خدمات تخصصی",
+        servicesHeroTitle2: " نفت، گاز و پیمانکاری",
+        servicesHeroDesc: "از مشاوره فنی و اجرای عملیات تا مشاوره حقوقی پیمان، تاسیس شرکت‌های فنی و راه‌اندازی تخصص‌های اجرایی — راهکار یکپارچه برای پروژه‌های شما.",
+        heroStat1: "سال تجربه",
+        heroStat2: "پروژه موفق",
+        heroStat3: "پشتیبانی",
+
+        servicesEyebrow: "چهار محور تخصصی",
+        servicesTitle: "خدمات خود را انتخاب کنید",
+        servicesDesc: "برای دسترسی سریع‌تر، از فیلترهای زیر استفاده کنید یا مستقیماً روی هر کارت کلیک کنید.",
+        filterAll: "همه خدمات",
+        filterTechnical: "مشاوره فنی",
+        filterLegal: "مشاوره حقوقی",
+        filterCompany: "تاسیس شرکت",
+        filterExecution: "تخصص اجرایی",
+
+        card1Title: "مشاوره فنی و اجرای عملیات",
+        card1Desc: "متره و برآورد پیمان، تهیه صورت‌وضعیت‌ها، کنترل پروژه و پشتیبانی کامل از عملیات ساختمانی خطوط انتقال نفت و گاز.",
+        card1F1: "متره و برآورد دقیق",
+        card1F2: "کنترل پروژه و زمان‌بندی",
+        card1F3: "ضمانت‌نامه بانکی",
+
+        card2Title: "مشاوره حقوقی پیمان و پروژه",
+        card2Desc: "تهیه گزارش تاخیرات، مسائل حقوقی فسخ، ضبط ضمانت‌نامه، پیگیری قصور کارفرما و حل اختلاف بین کارفرما و پیمانکار.",
+        card2F1: "گزارش تاخیرات",
+        card2F2: "حل اختلاف پیمان",
+        card2F3: "ضبط ضمانت‌نامه",
+
+        card3Title: "تاسیس و راه‌اندازی شرکت‌های فنی",
+        card3Desc: "تنظیم صورت‌جلسات، باز کردن حساب‌های بانکی، پیگیری توکن حساب و مزایده، راه‌اندازی دفتر فنی و سامانه مالیاتی.",
+        card3F1: "تنظیم صورت‌جلسات",
+        card3F2: "توکن مزایده و مناقصه",
+        card3F3: "آموزش مدیران شرکت",
+
+        card4Title: "تخصص‌های اجرایی فنی",
+        card4Desc: "ایمن‌سازی خطوط انتقال در بسترهای رانشی، سیلابی و رودخانه‌ها، تست هیدرواستاتیک طبق استانداردهای ملی و بین‌المللی.",
+        card4F1: "تست هیدرواستاتیک",
+        card4F2: "ایمن‌سازی خطوط انتقال",
+        card4F3: "عملیات ساختمانی خطوط",
+
+        readMore: "بیشتر بدانید",
+
+        processEyebrow: "نحوه کار ما",
+        processTitle: "فرآیند همکاری در ۴ گام ساده",
+        processDesc: "از اولین تماس تا تحویل نهایی، فرآیندی شفاف و حرفه‌ای را برای شما طراحی کرده‌ایم.",
+        step1Title: "تماس و مشاوره اولیه",
+        step1Desc: "بررسی نیاز شما و ارائه پیشنهاد اولیه در جلسه رایگان",
+        step2Title: "تنظیم قرارداد",
+        step2Desc: "تدوین و امضای قرارداد شفاف با جزئیات کامل خدمات",
+        step3Title: "اجرای پروژه",
+        step3Desc: "اجرای خدمات با رعایت استانداردهای کیفیت و ایمنی",
+        step4Title: "تحویل و پشتیبانی",
+        step4Desc: "تحویل نهایی پروژه با گزارش کامل و پشتیبانی پس از آن",
+
+        whyEyebrow: "مزیت‌های ما",
+        whyTitle: "چرا ما را انتخاب کنید؟",
+        whyDesc: "تجربه، تخصص و تعهد به کیفیت، ما را به انتخاب اول بسیاری از پروژه‌های نفت و گاز تبدیل کرده است.",
+        why1Title: "تخصص و تجربه",
+        why1Desc: "بیش از ۱۵ سال تجربه در پروژه‌های ملی و بین‌المللی نفت و گاز.",
+        why2Title: "استانداردهای بین‌المللی",
+        why2Desc: "اجرای پروژه‌ها طبق استانداردهای API، ASME، ISO و ASTM.",
+        why3Title: "تیم متخصص",
+        why3Desc: "مهندسان، مشاوران حقوقی و کارشناسان با تجربه بین‌المللی.",
+        why4Title: "پشتیبانی ۲۴/۷",
+        why4Desc: "پاسخگویی سریع و پشتیبانی کامل در تمام مراحل پروژه.",
+
+        accEyebrow: "جزئیات بیشتر",
+        accTitle: "تخصص‌های کلیدی ما",
+        accDesc: "برای مشاهده جزئیات هر تخصص، روی عنوان آن کلیک کنید.",
+        acc1Title: "تست هیدرواستاتیک خطوط و لوله‌ها",
+        acc1Desc: "اجرای تست فشار هیدرواستاتیک طبق استانداردهای API 1110، ASME B31.4 و B31.8 و دستورالعمل‌های شرکت ملی نفت و گاز ایران.",
+        acc1L1: "تست فشار تا ۱.۵ برابر فشار کاری",
+        acc1L2: "مانیتورینگ دقیق فشار و دما",
+        acc1L3: "گزارش‌دهی کامل و استاندارد",
+        acc2Title: "ایمن‌سازی خطوط انتقال در بسترهای حساس",
+        acc2Desc: "ایمن‌سازی خطوط انتقال در بسترهای رانشی، سیلابی، رودخانه‌ها و مناطق حساس زیست‌محیطی طبق استانداردهای نفت و گاز.",
+        acc2L1: "اجرای لوله‌گذاری در بسترهای رانشی",
+        acc2L2: "حفاظت کاتدی و پوشش‌های ضد خوردگی",
+        acc2L3: "رعایت الزامات زیست‌محیطی",
+        acc3Title: "متره، برآورد و کنترل پروژه",
+        acc3Desc: "ارائه خدمات کامل متره، برآورد و کنترل پروژه بر اساس فهرست‌بهای سازمان برنامه و بودجه و استانداردهای بین‌المللی.",
+        acc3L1: "متره دقیق بر اساس نقشه‌های اجرایی",
+        acc3L2: "برآورد هزینه با نرم‌افزارهای تخصصی",
+        acc3L3: "تهیه صورت‌وضعیت و کنترل پیشرفت",
+        acc4Title: "مشاوره حقوقی و حل اختلاف پیمان",
+        acc4Desc: "ارائه مشاوره تخصصی در قراردادهای نفت و گاز، حل اختلافات پیمانکاری و پیگیری حقوقی قصور کارفرما.",
+        acc4L1: "تهیه گزارش تاخیرات پروژه",
+        acc4L2: "مسائل حقوقی فسخ و ضبط ضمانت‌نامه",
+        acc4L3: "حل اختلاف در مراجع ذی‌صلاح",
+
+        cta1Title: "مشاوره تخصصی رایگان",
+        cta1Desc: "در یک جلسه ۳۰ دقیقه‌ای رایگان، نیاز شما را بررسی و بهترین راهکار را پیشنهاد می‌دهیم.",
+        cta1Btn: "درخواست مشاوره",
+        cta2Title: "دریافت پیش‌فاکتور",
+        cta2Desc: "برای اطلاع از هزینه دقیق خدمات، درخواست پیش‌فاکتور خود را ارسال کنید.",
+        cta2Btn: "درخواست پیش‌فاکتور",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Specialized Services | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        servicesHeroTitle1: "Specialized Services",
+        servicesHeroTitle2: " for Oil, Gas & Contracting",
+        servicesHeroDesc: "From technical consulting and execution to contract legal advisory, engineering company setup, and execution specialties — an integrated solution for your projects.",
+        heroStat1: "Years of Experience",
+        heroStat2: "Successful Projects",
+        heroStat3: "Support",
+
+        servicesEyebrow: "Four Core Areas",
+        servicesTitle: "Choose Your Service",
+        servicesDesc: "Use the filters below for quick access, or click directly on any card.",
+        filterAll: "All Services",
+        filterTechnical: "Technical",
+        filterLegal: "Legal",
+        filterCompany: "Company Setup",
+        filterExecution: "Execution",
+
+        card1Title: "Technical Consulting & Execution",
+        card1Desc: "Contract surveying and estimation, progress reports, project control, and full support for construction operations of oil and gas transmission lines.",
+        card1F1: "Accurate Surveying & Estimation",
+        card1F2: "Project Control & Scheduling",
+        card1F3: "Bank Guarantee",
+
+        card2Title: "Contract & Project Legal Consulting",
+        card2Desc: "Delay reports, termination legal issues, guarantee forfeiture, employer default follow-up, and dispute resolution between employer and contractor.",
+        card2F1: "Delay Reports",
+        card2F2: "Contract Dispute Resolution",
+        card2F3: "Guarantee Forfeiture",
+
+        card3Title: "Engineering Company Setup",
+        card3Desc: "Incorporation minutes, bank account opening, account and tender token issuance, technical office setup, and tax systems.",
+        card3F1: "Incorporation Minutes",
+        card3F2: "Tender & Auction Tokens",
+        card3F3: "Management Training",
+
+        card4Title: "Technical Execution Specialties",
+        card4Desc: "Securing transmission lines in thrust, flood, and riverbeds, hydrostatic testing per national and international standards.",
+        card4F1: "Hydrostatic Testing",
+        card4F2: "Transmission Line Securing",
+        card4F3: "Line Construction Operations",
+
+        readMore: "Learn More",
+
+        processEyebrow: "How We Work",
+        processTitle: "Collaboration Process in 4 Simple Steps",
+        processDesc: "From the first call to final delivery, we've designed a transparent and professional process for you.",
+        step1Title: "Initial Call & Consultation",
+        step1Desc: "Assessing your needs and providing an initial proposal in a free session",
+        step2Title: "Contract Signing",
+        step2Desc: "Drafting and signing a transparent contract with full service details",
+        step3Title: "Project Execution",
+        step3Desc: "Executing services with adherence to quality and safety standards",
+        step4Title: "Delivery & Support",
+        step4Desc: "Final project delivery with a full report and post-delivery support",
+
+        whyEyebrow: "Our Advantages",
+        whyTitle: "Why Choose Us?",
+        whyDesc: "Experience, expertise, and commitment to quality have made us the first choice for many oil and gas projects.",
+        why1Title: "Expertise & Experience",
+        why1Desc: "Over 15 years of experience in national and international oil and gas projects.",
+        why2Title: "International Standards",
+        why2Desc: "Executing projects per API, ASME, ISO, and ASTM standards.",
+        why3Title: "Expert Team",
+        why3Desc: "Engineers, legal consultants, and specialists with international experience.",
+        why4Title: "24/7 Support",
+        why4Desc: "Fast response and full support throughout all project phases.",
+
+        accEyebrow: "More Details",
+        accTitle: "Our Key Specialties",
+        accDesc: "Click on any title to view its details.",
+        acc1Title: "Hydrostatic Testing of Lines and Pipes",
+        acc1Desc: "Performing hydrostatic pressure testing per API 1110, ASME B31.4, and B31.8 standards and National Iranian Oil & Gas Company guidelines.",
+        acc1L1: "Pressure testing up to 1.5x working pressure",
+        acc1L2: "Precise pressure and temperature monitoring",
+        acc1L3: "Complete and standard reporting",
+        acc2Title: "Securing Transmission Lines in Sensitive Beds",
+        acc2Desc: "Securing transmission lines in thrust, flood, riverbeds, and environmentally sensitive areas per oil and gas standards.",
+        acc2L1: "Pipelining in thrust beds",
+        acc2L2: "Cathodic protection and anti-corrosion coatings",
+        acc2L3: "Compliance with environmental requirements",
+        acc3Title: "Surveying, Estimation & Project Control",
+        acc3Desc: "Full surveying, estimation, and project control services based on the Plan and Budget Organization's price list and international standards.",
+        acc3L1: "Accurate surveying based on executive drawings",
+        acc3L2: "Cost estimation with specialized software",
+        acc3L3: "Progress reports and progress control",
+        acc4Title: "Legal Consulting & Contract Dispute Resolution",
+        acc4Desc: "Specialized consulting in oil and gas contracts, contracting dispute resolution, and legal follow-up of employer default.",
+        acc4L1: "Project delay reports",
+        acc4L2: "Termination and guarantee forfeiture legal issues",
+        acc4L3: "Dispute resolution in competent authorities",
+
+        cta1Title: "Free Specialized Consultation",
+        cta1Desc: "In a free 30-minute session, we'll assess your needs and propose the best solution.",
+        cta1Btn: "Request Consultation",
+        cta2Title: "Get a Quotation",
+        cta2Desc: "To know the exact cost of services, submit your quotation request.",
+        cta2Btn: "Request Quotation",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       فیلتر تعاملی خدمات
+       ============================================================ */
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        /* فعال کردن دکمه */
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        /* فیلتر کارت‌ها */
+        serviceCards.forEach(card => {
+          const category = card.dataset.category;
+
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('filtered-out');
+            card.classList.add('filtered-in');
+          } else {
+            card.classList.add('filtered-out');
+            card.classList.remove('filtered-in');
+          }
+        });
+      });
+    });
+
+    /* ============================================================
+       آکاردئون
+       ============================================================ */
+    const accordionHeaders = document.querySelectorAll('[data-accordion]');
+
+    accordionHeaders.forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.closest('.accordion-item');
+        const isOpen = item.classList.contains('open');
+
+        /* بستن بقیه (رفتار آکاردئون کلاسیک) */
+        document.querySelectorAll('.accordion-item').forEach(i => {
+          i.classList.remove('open');
+        });
+
+        /* باز کردن این آیتم اگر بسته بود */
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

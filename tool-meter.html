@@ -1,0 +1,2365 @@
+<!--
+  نام صفحه: tool-meter.html - متره و برآورد آنلاین
+  توضیح: ابزار محاسبه احجام خاکی، برآورد لوله و اتصالات، جمع‌بندی هزینه
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، ماشین‌حساب تعاملی، انتخاب آیتم‌ها، جمع‌بندی زنده،
+            خروجی چاپ، حذف/افزودن ردیف، فرمت اعداد فارسی
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ابزار متره و برآورد آنلاین پروژه‌های خطوط انتقال نفت و گاز" />
+  <title>متره و برآورد | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --purple: #8e44ad;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه ابزار
+       ============================================================ */
+    .tool-hero {
+      position: relative;
+      padding: 60px 0 70px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      overflow: hidden;
+    }
+
+    .tool-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1554224155-1696413565d3?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .tool-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .tool-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .tool-hero-inner { position: relative; z-index: 3; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .tool-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(243, 156, 18, 0.15);
+      border: 1px solid rgba(243, 156, 18, 0.35);
+      color: var(--accent);
+      font-size: 13px; font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .tool-hero-badge svg {
+      width: 15px; height: 15px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .tool-hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 16px;
+      letter-spacing: -0.4px;
+    }
+
+    .tool-hero h1 .highlight { color: var(--accent); }
+
+    .tool-hero p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 720px;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    html[lang="en"] .tool-hero p { line-height: 1.75; }
+
+    .tool-hero-features {
+      display: flex; gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tool-hero-feature {
+      display: flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .tool-hero-feature svg {
+      width: 18px; height: 18px;
+      stroke: var(--accent); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 60px 0; }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 40px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       ظرف ماشین‌حساب
+       ============================================================ */
+    .calculator {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .calculator::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--info), var(--success));
+      z-index: 2;
+    }
+
+    /* تب‌های نوع متره */
+    .calc-tabs {
+      display: flex;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .calc-tab {
+      flex: 1;
+      padding: 18px 20px;
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      position: relative;
+      min-width: 160px;
+    }
+
+    .calc-tab:hover { color: var(--accent); }
+
+    .calc-tab.active {
+      background: var(--bg-card);
+      color: var(--primary);
+    }
+
+    .calc-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .calc-tab svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* پنل‌های محاسبه */
+    .calc-panel {
+      display: none;
+      padding: 36px;
+    }
+
+    .calc-panel.active { display: block; }
+
+    /* توضیحات پنل */
+    .panel-intro {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--accent-soft);
+      border-right: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .panel-intro {
+      border-right: none;
+      border-left: 3px solid var(--accent);
+    }
+
+    .panel-intro svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .panel-intro-text {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .panel-intro-text { line-height: 1.7; }
+
+    /* فرم‌های ورودی */
+    .calc-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .form-field {
+      display: flex; flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-field label small {
+      font-weight: 400;
+      color: var(--text-light);
+      font-size: 11.5px;
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 12px 14px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      width: 100%;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.12);
+    }
+
+    .form-field input::placeholder { color: #a0aec0; font-size: 13px; }
+
+    .form-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: left 16px center;
+      padding-left: 42px;
+      cursor: pointer;
+    }
+
+    html[lang="en"] .form-field select {
+      background-position: right 16px center;
+      padding-left: 14px;
+      padding-right: 42px;
+    }
+
+    /* دکمه محاسبه */
+    .calc-btn {
+      padding: 14px 28px;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px;
+      transition: all var(--transition);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .calc-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .calc-btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* نتیجه محاسبه */
+    .calc-result {
+      display: none;
+      margin-top: 30px;
+      padding: 24px 26px;
+      background: linear-gradient(135deg, rgba(243, 156, 18, 0.06), rgba(52, 152, 219, 0.04));
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .calc-result.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .result-header svg {
+      width: 24px; height: 24px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .result-header h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: all var(--transition);
+    }
+
+    .result-item:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-item-label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .result-item-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+      word-break: break-word;
+    }
+
+    .result-item-value.highlight { color: var(--accent); }
+    .result-item-value.success { color: var(--success); }
+
+    .result-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(52, 152, 219, 0.06);
+      border-right: 3px solid var(--info);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    html[lang="en"] .result-note {
+      border-right: none;
+      border-left: 3px solid var(--info);
+    }
+
+    /* ============================================================
+       جدول اقلام (برآورد)
+       ============================================================ */
+    .items-section {
+      margin-top: 30px;
+    }
+
+    .items-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .items-header h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .items-header h4 svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .add-item-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px;
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .add-item-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(243, 156, 18, 0.3);
+    }
+
+    .add-item-btn svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .items-table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .items-table thead {
+      background: var(--primary);
+    }
+
+    .items-table th {
+      padding: 14px 12px;
+      text-align: right;
+      color: var(--text-on-primary);
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid var(--accent);
+      white-space: nowrap;
+    }
+
+    html[lang="en"] .items-table th { text-align: left; }
+
+    .items-table td {
+      padding: 10px 12px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .items-table tbody tr:last-child td { border-bottom: none; }
+
+    .items-table tbody tr:hover { background: var(--bg-soft); }
+
+    .items-table input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      transition: all var(--transition);
+    }
+
+    .items-table input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+    }
+
+    .items-table input[type="number"] { text-align: left; }
+    html[lang="fa"] .items-table input[type="number"] { text-align: right; }
+
+    .item-row-total {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .remove-btn {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(231, 76, 60, 0.08);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+      cursor: pointer;
+      margin: 0 auto;
+    }
+
+    .remove-btn:hover {
+      background: var(--danger);
+    }
+
+    .remove-btn svg {
+      width: 16px; height: 16px;
+      stroke: var(--danger); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .remove-btn:hover svg { stroke: white; }
+
+    /* جمع‌بندی نهایی */
+    .totals-summary {
+      margin-top: 24px;
+      padding: 24px 26px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: var(--radius-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .totals-summary::before {
+      content: "";
+      position: absolute;
+      top: -50%; right: -5%;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .totals-summary-text {
+      position: relative; z-index: 1;
+      color: var(--text-on-primary);
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    .totals-summary-text svg {
+      width: 30px; height: 30px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .totals-summary-text h4 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .totals-summary-text p {
+      font-size: 12.5px;
+      color: rgba(236, 240, 241, 0.7);
+      margin-top: 2px;
+    }
+
+    .totals-summary-value {
+      position: relative; z-index: 1;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .totals-summary-value span {
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.7);
+      font-weight: 500;
+    }
+
+    .summary-actions {
+      display: flex; gap: 10px;
+      position: relative; z-index: 1;
+      margin-top: 16px;
+      width: 100%;
+    }
+
+    .summary-btn {
+      padding: 11px 20px;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: all var(--transition);
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-on-primary);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .summary-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .summary-btn.primary {
+      background: var(--accent);
+      color: var(--primary);
+      border-color: var(--accent);
+    }
+
+    .summary-btn.primary:hover {
+      background: var(--accent-hover);
+      color: var(--primary);
+    }
+
+    .summary-btn svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       بخش راهنما
+       ============================================================ */
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .help-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all var(--transition);
+    }
+
+    .help-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .help-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .help-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .help-card h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .help-card p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .help-card p { line-height: 1.7; }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 40px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .calc-panel { padding: 24px 20px; }
+      .calc-form { grid-template-columns: 1fr; }
+      .items-table-wrapper { overflow-x: auto; }
+      .items-table { min-width: 640px; }
+      .totals-summary { padding: 20px; flex-direction: column; text-align: center; }
+      .totals-summary-text { justify-content: center; flex-direction: column; text-align: center; }
+      .totals-summary-value { font-size: 22px; }
+      .summary-actions { flex-direction: column; }
+      .summary-btn { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .calc-tabs { flex-direction: column; }
+      .calc-tab { min-width: auto; }
+      .calc-tab.active::after {
+        top: 0; bottom: 0; left: auto; right: 0;
+        width: 3px; height: 100%;
+      }
+      html[lang="fa"] .calc-tab.active::after { right: 0; left: auto; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link active" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link active" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو ابزار
+       ============================================================ -->
+  <section class="tool-hero">
+    <div class="tool-hero-grid"></div>
+    <div class="container">
+      <div class="tool-hero-inner">
+
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="tools.html" data-i18n="navTools">ابزارها</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadMeter">متره و برآورد</span>
+        </div>
+
+        <span class="tool-hero-badge">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span data-i18n="heroBadge">ابزار تخصصی ۰۱</span>
+        </span>
+
+        <h1>
+          <span data-i18n="heroTitle1">متره و</span>
+          <span class="highlight" data-i18n="heroTitle2"> برآورد آنلاین</span>
+        </h1>
+
+        <p data-i18n="heroDesc">
+          محاسبه دقیق احجام خاکی، برآورد لوله و اتصالات و جمع‌بندی هزینه پروژه‌های خطوط انتقال نفت و گاز — طبق فهرست‌بهای سازمان برنامه و بودجه.
+        </p>
+
+        <div class="tool-hero-features">
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF1">محاسبه احجام خاکی</span>
+          </div>
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF2">برآورد لوله و اتصالات</span>
+          </div>
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF3">جمع‌بندی و خروجی</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ماشین‌حساب متره و برآورد
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+
+      <div class="calculator reveal">
+
+        <!-- تب‌ها -->
+        <div class="calc-tabs">
+          <button class="calc-tab active" data-tab="earthwork">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            <span data-i18n="tabEarthwork">احجام خاکی</span>
+          </button>
+          <button class="calc-tab" data-tab="pipe">
+            <svg viewBox="0 0 24 24"><rect x="2" y="10" width="20" height="4" rx="2"/></svg>
+            <span data-i18n="tabPipe">لوله و اتصالات</span>
+          </button>
+          <button class="calc-tab" data-tab="estimation">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="tabEstimation">برآورد اقلام</span>
+          </button>
+        </div>
+
+        <!-- پنل احجام خاکی -->
+        <div class="calc-panel active" id="panel-earthwork">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="earthworkIntro">
+              برای محاسبه حجم خاکبرداری خط لوله، طول مسیر، عرض ترانشه و عمق کانال را وارد کنید. امکان افزودن شیب جداره نیز فراهم است.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="ewLength">
+                <span data-i18n="ewLengthLabel">طول مسیر</span>
+                <small data-i18n="unitMeter">(متر)</small>
+              </label>
+              <input type="number" id="ewLength" placeholder="1000" min="0" step="0.1" />
+            </div>
+            <div class="form-field">
+              <label for="ewWidth">
+                <span data-i18n="ewWidthLabel">عرض ترانشه</span>
+                <small data-i18n="unitMeter">(متر)</small>
+              </label>
+              <input type="number" id="ewWidth" placeholder="1.5" min="0" step="0.1" value="1.5" />
+            </div>
+            <div class="form-field">
+              <label for="ewDepth">
+                <span data-i18n="ewDepthLabel">عمق کانال</span>
+                <small data-i18n="unitMeter">(متر)</small>
+              </label>
+              <input type="number" id="ewDepth" placeholder="2" min="0" step="0.1" value="2" />
+            </div>
+            <div class="form-field">
+              <label for="ewSlope">
+                <span data-i18n="ewSlopeLabel">شیب جداره (اختیاری)</span>
+                <small data-i18n="unitRatio">(نسبت ۱ به n)</small>
+              </label>
+              <input type="number" id="ewSlope" placeholder="0" min="0" step="0.1" value="0" />
+            </div>
+            <div class="form-field">
+              <label for="ewPrice">
+                <span data-i18n="ewPriceLabel">قیمت واحد خاکبرداری</span>
+                <small data-i18n="unitRial">(ریال در متر مکعب)</small>
+              </label>
+              <input type="number" id="ewPrice" placeholder="250000" min="0" step="1000" value="250000" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcEarthwork()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultEarthwork">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resCrossSection">سطح مقطع</div>
+                <div class="result-item-value" id="resEwCross">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resVolume">حجم خاکبرداری</div>
+                <div class="result-item-value highlight" id="resEwVolume">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resCost">هزینه کل</div>
+                <div class="result-item-value success" id="resEwCost">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول ساده هندسی است. برای محاسبه دقیق با در نظر گرفتن شرایط زمین، نوع خاک و ضوابط پروژه، با کارشناسان ما تماس بگیرید.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- پنل لوله و اتصالات -->
+        <div class="calc-panel" id="panel-pipe">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="pipeIntro">
+              محاسبه تعداد شاخه لوله، وزن کل، طول جوش و هزینه تقریبی. قطر و ضخامت لوله را طبق مشخصات پروژه وارد کنید.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="pipeLength">
+                <span data-i18n="pipeLengthLabel">طول کل خط</span>
+                <small data-i18n="unitMeter">(متر)</small>
+              </label>
+              <input type="number" id="pipeLength" placeholder="1000" min="0" step="0.1" />
+            </div>
+            <div class="form-field">
+              <label for="pipeDiameter">
+                <span data-i18n="pipeDiameterLabel">قطر لوله</span>
+                <small data-i18n="unitInch">(اینچ)</small>
+              </label>
+              <input type="number" id="pipeDiameter" placeholder="16" min="0" step="0.1" value="16" />
+            </div>
+            <div class="form-field">
+              <label for="pipeThickness">
+                <span data-i18n="pipeThicknessLabel">ضخامت جدار</span>
+                <small data-i18n="unitMM">(میلی‌متر)</small>
+              </label>
+              <input type="number" id="pipeThickness" placeholder="9.53" min="0" step="0.01" value="9.53" />
+            </div>
+            <div class="form-field">
+              <label for="pipeJointLength">
+                <span data-i18n="pipeJointLengthLabel">طول هر شاخه</span>
+                <small data-i18n="unitMeter">(متر)</small>
+              </label>
+              <input type="number" id="pipeJointLength" placeholder="12" min="0" step="0.1" value="12" />
+            </div>
+            <div class="form-field">
+              <label for="pipePrice">
+                <span data-i18n="pipePriceLabel">قیمت هر کیلو لوله</span>
+                <small data-i18n="unitRialPerKg">(ریال در کیلوگرم)</small>
+              </label>
+              <input type="number" id="pipePrice" placeholder="450000" min="0" step="1000" value="450000" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcPipe()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultPipe">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resJointCount">تعداد شاخه</div>
+                <div class="result-item-value" id="resPipeJoints">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resTotalWeight">وزن کل لوله</div>
+                <div class="result-item-value" id="resPipeWeight">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resWeldCount">تعداد جوش</div>
+                <div class="result-item-value" id="resPipeWelds">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resTotalCost">هزینه کل لوله</div>
+                <div class="result-item-value success" id="resPipeCost">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول ساده هندسی است. برای محاسبه دقیق با در نظر گرفتن شرایط زمین، نوع خاک و ضوابط پروژه، با کارشناسان ما تماس بگیرید.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- پنل برآورد اقلام (جدول) -->
+        <div class="calc-panel" id="panel-estimation">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="estimationIntro">
+              ردیف‌های برآوردی خود را وارد کنید. شرح، مقدار، واحد و قیمت واحد را مشخص کنید تا جمع کل به‌صورت زنده محاسبه شود.
+            </div>
+          </div>
+
+          <div class="items-section">
+
+            <div class="items-header">
+              <h4>
+                <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+                <span data-i18n="itemsTitle">اقلام برآوردی</span>
+              </h4>
+              <button class="add-item-btn" onclick="addItem()">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span data-i18n="addItem">افزودن ردیف</span>
+              </button>
+            </div>
+
+            <div class="items-table-wrapper">
+              <table class="items-table">
+                <thead>
+                  <tr>
+                    <th style="width: 32px;">#</th>
+                    <th data-i18n="colDesc">شرح</th>
+                    <th data-i18n="colQty">مقدار</th>
+                    <th data-i18n="colUnit">واحد</th>
+                    <th data-i18n="colPrice">قیمت واحد (ریال)</th>
+                    <th data-i18n="colTotal">جمع (ریال)</th>
+                    <th style="width: 50px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="itemsBody">
+                  <!-- ردیف‌ها به‌صورت جاوااسکریپت اضافه می‌شوند -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="totals-summary">
+              <div class="totals-summary-text">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+                <div>
+                  <h4 data-i18n="totalLabel">جمع کل برآورد</h4>
+                  <p data-i18n="totalSub">مجموع اقلام وارد شده به ریال</p>
+                </div>
+              </div>
+              <div class="totals-summary-value">
+                <span id="grandTotal">۰</span>
+                <span data-i18n="currency">ریال</span>
+              </div>
+              <div class="summary-actions">
+                <button class="summary-btn primary" onclick="window.print()">
+                  <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span data-i18n="printBtn">چاپ گزارش</span>
+                </button>
+                <button class="summary-btn" onclick="clearAllItems()">
+                  <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  <span data-i18n="clearBtn">پاک کردن همه</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       راهنمای استفاده
+       ============================================================ -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="helpEyebrow">راهنما</span>
+        <h2 class="section-title" data-i18n="helpTitle">چگونه از این ابزار استفاده کنم؟</h2>
+        <p class="section-desc" data-i18n="helpDesc">
+          در سه گام ساده، برآورد دقیق پروژه خود را تهیه کنید.
+        </p>
+      </div>
+
+      <div class="help-grid">
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h4 data-i18n="help1Title">گام ۱: انتخاب نوع محاسبه</h4>
+          <p data-i18n="help1Desc">از بین تب‌های احجام خاکی، لوله و اتصالات یا برآورد اقلام، یکی را انتخاب کنید.</p>
+        </div>
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+          </div>
+          <h4 data-i18n="help2Title">گام ۲: وارد کردن اطلاعات</h4>
+          <p data-i18n="help2Desc">مقادیر مورد نیاز را وارد کنید. برای برآورد اقلام، می‌توانید ردیف‌های دلخواه اضافه کنید.</p>
+        </div>
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </div>
+          <h4 data-i18n="help3Title">گام ۳: دریافت نتیجه</h4>
+          <p data-i18n="help3Desc">پس از محاسبه، نتیجه را ببینید و در صورت نیاز، گزارش را چاپ یا ذخیره کنید.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">نیاز به متره دقیق توسط کارشناسان ما دارید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          اگر به متره تخصصی و برآورد دقیق با در نظر گرفتن تمام شرایط پروژه نیاز دارید، تیم ما آماده همکاری است.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">درخواست متره تخصصی</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="tools.html" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">سایر ابزارها</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "متره و برآورد | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadMeter: "متره و برآورد",
+        heroBadge: "ابزار تخصصی ۰۱",
+        heroTitle1: "متره و",
+        heroTitle2: " برآورد آنلاین",
+        heroDesc: "محاسبه دقیق احجام خاکی، برآورد لوله و اتصالات و جمع‌بندی هزینه پروژه‌های خطوط انتقال نفت و گاز — طبق فهرست‌بهای سازمان برنامه و بودجه.",
+        heroF1: "محاسبه احجام خاکی",
+        heroF2: "برآورد لوله و اتصالات",
+        heroF3: "جمع‌بندی و خروجی",
+
+        tabEarthwork: "احجام خاکی",
+        tabPipe: "لوله و اتصالات",
+        tabEstimation: "برآورد اقلام",
+
+        earthworkIntro: "برای محاسبه حجم خاکبرداری خط لوله، طول مسیر، عرض ترانشه و عمق کانال را وارد کنید. امکان افزودن شیب جداره نیز فراهم است.",
+        ewLengthLabel: "طول مسیر",
+        ewWidthLabel: "عرض ترانشه",
+        ewDepthLabel: "عمق کانال",
+        ewSlopeLabel: "شیب جداره (اختیاری)",
+        ewPriceLabel: "قیمت واحد خاکبرداری",
+
+        pipeIntro: "محاسبه تعداد شاخه لوله، وزن کل، طول جوش و هزینه تقریبی. قطر و ضخامت لوله را طبق مشخصات پروژه وارد کنید.",
+        pipeLengthLabel: "طول کل خط",
+        pipeDiameterLabel: "قطر لوله",
+        pipeThicknessLabel: "ضخامت جدار",
+        pipeJointLengthLabel: "طول هر شاخه",
+        pipePriceLabel: "قیمت هر کیلو لوله",
+
+        estimationIntro: "ردیف‌های برآوردی خود را وارد کنید. شرح، مقدار، واحد و قیمت واحد را مشخص کنید تا جمع کل به‌صورت زنده محاسبه شود.",
+        itemsTitle: "اقلام برآوردی",
+        addItem: "افزودن ردیف",
+        colDesc: "شرح",
+        colQty: "مقدار",
+        colUnit: "واحد",
+        colPrice: "قیمت واحد (ریال)",
+        colTotal: "جمع (ریال)",
+        totalLabel: "جمع کل برآورد",
+        totalSub: "مجموع اقلام وارد شده به ریال",
+        currency: "ریال",
+        printBtn: "چاپ گزارش",
+        clearBtn: "پاک کردن همه",
+
+        helpEyebrow: "راهنما",
+        helpTitle: "چگونه از این ابزار استفاده کنم؟",
+        helpDesc: "در سه گام ساده، برآورد دقیق پروژه خود را تهیه کنید.",
+        help1Title: "گام ۱: انتخاب نوع محاسبه",
+        help1Desc: "از بین تب‌های احجام خاکی، لوله و اتصالات یا برآورد اقلام، یکی را انتخاب کنید.",
+        help2Title: "گام ۲: وارد کردن اطلاعات",
+        help2Desc: "مقادیر مورد نیاز را وارد کنید. برای برآورد اقلام، می‌توانید ردیف‌های دلخواه اضافه کنید.",
+        help3Title: "گام ۳: دریافت نتیجه",
+        help3Desc: "پس از محاسبه، نتیجه را ببینید و در صورت نیاز، گزارش را چاپ یا ذخیره کنید.",
+
+        unitMeter: "(متر)",
+        unitInch: "(اینچ)",
+        unitMM: "(میلی‌متر)",
+        unitRial: "(ریال در متر مکعب)",
+        unitRialPerKg: "(ریال در کیلوگرم)",
+        unitRatio: "(نسبت ۱ به n)",
+
+        calcBtn: "محاسبه",
+        resultTitle: "نتیجه محاسبه",
+        resCrossSection: "سطح مقطع",
+        resVolume: "حجم خاکبرداری",
+        resCost: "هزینه کل",
+        resJointCount: "تعداد شاخه",
+        resTotalWeight: "وزن کل لوله",
+        resWeldCount: "تعداد جوش",
+        resTotalCost: "هزینه کل لوله",
+        resultNote: "⚠️ این محاسبه بر اساس فرمول ساده هندسی است. برای محاسبه دقیق با در نظر گرفتن شرایط زمین، نوع خاک و ضوابط پروژه، با کارشناسان ما تماس بگیرید.",
+
+        finalCtaTitle: "نیاز به متره دقیق توسط کارشناسان ما دارید؟",
+        finalCtaDesc: "اگر به متره تخصصی و برآورد دقیق با در نظر گرفتن تمام شرایط پروژه نیاز دارید، تیم ما آماده همکاری است.",
+        finalCtaBtn1: "درخواست متره تخصصی",
+        finalCtaBtn2: "سایر ابزارها",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Surveying & Estimation | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadMeter: "Surveying & Estimation",
+        heroBadge: "Specialized Tool 01",
+        heroTitle1: "Online Surveying &",
+        heroTitle2: " Estimation",
+        heroDesc: "Accurate earthwork volume calculation, pipe and fitting estimation, and cost summary for oil and gas transmission projects — per the Plan & Budget Organization price list.",
+        heroF1: "Earthwork volume calculation",
+        heroF2: "Pipe and fitting estimation",
+        heroF3: "Summary and export",
+
+        tabEarthwork: "Earthwork",
+        tabPipe: "Pipe & Fittings",
+        tabEstimation: "Items Estimation",
+
+        earthworkIntro: "To calculate pipeline excavation volume, enter route length, trench width, and channel depth. Wall slope can also be added.",
+        ewLengthLabel: "Route Length",
+        ewWidthLabel: "Trench Width",
+        ewDepthLabel: "Channel Depth",
+        ewSlopeLabel: "Wall Slope (Optional)",
+        ewPriceLabel: "Excavation Unit Price",
+
+        pipeIntro: "Calculate pipe joint count, total weight, weld length, and approximate cost. Enter pipe diameter and thickness per project specs.",
+        pipeLengthLabel: "Total Line Length",
+        pipeDiameterLabel: "Pipe Diameter",
+        pipeThicknessLabel: "Wall Thickness",
+        pipeJointLengthLabel: "Joint Length",
+        pipePriceLabel: "Pipe Price per Kg",
+
+        estimationIntro: "Enter your estimation rows. Specify description, quantity, unit, and unit price so the total is calculated live.",
+        itemsTitle: "Estimated Items",
+        addItem: "Add Row",
+        colDesc: "Description",
+        colQty: "Quantity",
+        colUnit: "Unit",
+        colPrice: "Unit Price (Rial)",
+        colTotal: "Total (Rial)",
+        totalLabel: "Grand Total",
+        totalSub: "Sum of entered items in Rials",
+        currency: "Rial",
+        printBtn: "Print Report",
+        clearBtn: "Clear All",
+
+        helpEyebrow: "Guide",
+        helpTitle: "How to Use This Tool?",
+        helpDesc: "In three simple steps, prepare an accurate estimate of your project.",
+        help1Title: "Step 1: Choose Calculation Type",
+        help1Desc: "Choose one from the Earthwork, Pipe & Fittings, or Items Estimation tabs.",
+        help2Title: "Step 2: Enter Information",
+        help2Desc: "Enter the required values. For items estimation, you can add custom rows.",
+        help3Title: "Step 3: Get Results",
+        help3Desc: "After calculation, view the result and print or save the report if needed.",
+
+        unitMeter: "(m)",
+        unitInch: "(inch)",
+        unitMM: "(mm)",
+        unitRial: "(Rial per m³)",
+        unitRialPerKg: "(Rial per kg)",
+        unitRatio: "(ratio 1 to n)",
+
+        calcBtn: "Calculate",
+        resultTitle: "Calculation Result",
+        resCrossSection: "Cross Section",
+        resVolume: "Excavation Volume",
+        resCost: "Total Cost",
+        resJointCount: "Joint Count",
+        resTotalWeight: "Total Pipe Weight",
+        resWeldCount: "Weld Count",
+        resTotalCost: "Total Pipe Cost",
+        resultNote: "⚠️ This calculation is based on a simple geometric formula. For an accurate calculation considering site conditions, soil type, and project regulations, contact our experts.",
+
+        finalCtaTitle: "Need Accurate Surveying by Our Experts?",
+        finalCtaDesc: "If you need specialized surveying and accurate estimation considering all project conditions, our team is ready to help.",
+        finalCtaBtn1: "Request Specialized Surveying",
+        finalCtaBtn2: "Other Tools",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (i18n[lang][key] !== undefined) {
+          el.placeholder = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      /* به‌روزرسانی نتایج نمایش‌داده‌شده */
+      updateAllDisplays();
+      updateGrandTotal();
+
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       توابع کمکی اعداد
+       ============================================================ */
+    function toFa(num) {
+      const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(num).split('').map(d => faDigits[parseInt(d)] || d).join('');
+    }
+
+    function formatNumber(num, decimals = 0) {
+      if (isNaN(num) || !isFinite(num)) return '0';
+      const fixed = Number(num).toFixed(decimals);
+      const parts = fixed.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.');
+    }
+
+    function formatDisplay(num, decimals = 0) {
+      const formatted = formatNumber(num, decimals);
+      return currentLang === 'fa' ? toFa(formatted) : formatted;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       تب‌های محاسبه
+       ============================================================ */
+    const calcTabs = document.querySelectorAll('.calc-tab');
+    const calcPanels = document.querySelectorAll('.calc-panel');
+
+    calcTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabName = tab.dataset.tab;
+
+        calcTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        calcPanels.forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + tabName).classList.add('active');
+      });
+    });
+
+    /* ============================================================
+       محاسبه احجام خاکی
+       ============================================================ */
+    let lastEarthworkResult = null;
+
+    function calcEarthwork() {
+      const length = parseFloat(document.getElementById('ewLength').value) || 0;
+      const width = parseFloat(document.getElementById('ewWidth').value) || 0;
+      const depth = parseFloat(document.getElementById('ewDepth').value) || 0;
+      const slope = parseFloat(document.getElementById('ewSlope').value) || 0;
+      const price = parseFloat(document.getElementById('ewPrice').value) || 0;
+
+      if (length <= 0 || width <= 0 || depth <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً طول، عرض و عمق را وارد کنید.' : 'Please enter length, width, and depth.');
+        return;
+      }
+
+      /* سطح مقطع: اگر شیب باشد از فرمول ذوزنقه استفاده می‌کنیم */
+      let crossSection;
+      if (slope > 0) {
+        const topWidth = width + 2 * slope * depth;
+        crossSection = ((width + topWidth) / 2) * depth;
+      } else {
+        crossSection = width * depth;
+      }
+
+      const volume = crossSection * length;
+      const cost = volume * price;
+
+      lastEarthworkResult = { crossSection, volume, cost };
+
+      const resultEl = document.getElementById('resultEarthwork');
+      document.getElementById('resEwCross').textContent = formatDisplay(crossSection, 2) + ' m²';
+      document.getElementById('resEwVolume').textContent = formatDisplay(volume, 2) + ' m³';
+      document.getElementById('resEwCost').textContent = formatDisplay(cost, 0) + ' ' + (currentLang === 'fa' ? 'ریال' : 'Rial');
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       محاسبه لوله و اتصالات
+       ============================================================ */
+    let lastPipeResult = null;
+
+    function calcPipe() {
+      const length = parseFloat(document.getElementById('pipeLength').value) || 0;
+      const diameterInch = parseFloat(document.getElementById('pipeDiameter').value) || 0;
+      const thicknessMM = parseFloat(document.getElementById('pipeThickness').value) || 0;
+      const jointLength = parseFloat(document.getElementById('pipeJointLength').value) || 12;
+      const price = parseFloat(document.getElementById('pipePrice').value) || 0;
+
+      if (length <= 0 || diameterInch <= 0 || thicknessMM <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً طول، قطر و ضخامت لوله را وارد کنید.' : 'Please enter line length, diameter, and thickness.');
+        return;
+      }
+
+      /* تبدیل اینچ به میلی‌متر */
+      const diameterMM = diameterInch * 25.4;
+
+      /* وزن هر متر لوله (فرمول API): W = 0.02466 × t × (D - t) kg/m */
+      const weightPerMeter = 0.02466 * thicknessMM * (diameterMM - thicknessMM);
+
+      /* تعداد شاخه */
+      const joints = Math.ceil(length / jointLength);
+
+      /* تعداد جوش = تعداد شاخه - 1 */
+      const welds = Math.max(0, joints - 1);
+
+      /* وزن کل */
+      const totalWeight = weightPerMeter * length;
+
+      /* هزینه کل */
+      const cost = totalWeight * price;
+
+      lastPipeResult = { joints, totalWeight, welds, cost };
+
+      const resultEl = document.getElementById('resultPipe');
+      document.getElementById('resPipeJoints').textContent = formatDisplay(joints, 0) + ' ' + (currentLang === 'fa' ? 'شاخه' : 'joints');
+      document.getElementById('resPipeWeight').textContent = formatDisplay(totalWeight, 2) + ' kg';
+      document.getElementById('resPipeWelds').textContent = formatDisplay(welds, 0) + ' ' + (currentLang === 'fa' ? 'جوش' : 'welds');
+      document.getElementById('resPipeCost').textContent = formatDisplay(cost, 0) + ' ' + (currentLang === 'fa' ? 'ریال' : 'Rial');
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       برآورد اقلام (جدول)
+       ============================================================ */
+    let itemCounter = 0;
+
+    function addItem(desc = '', qty = '', unit = '', price = '') {
+      itemCounter++;
+      const tbody = document.getElementById('itemsBody');
+      const tr = document.createElement('tr');
+      tr.dataset.itemId = itemCounter;
+
+      tr.innerHTML = `
+        <td>${itemCounter}</td>
+        <td><input type="text" class="item-desc" value="${desc}" placeholder="${currentLang === 'fa' ? 'شرح قلم...' : 'Item description...'}" /></td>
+        <td><input type="number" class="item-qty" value="${qty}" min="0" step="0.01" placeholder="0" /></td>
+        <td><input type="text" class="item-unit" value="${unit}" placeholder="${currentLang === 'fa' ? 'متر' : 'm'}" /></td>
+        <td><input type="number" class="item-price" value="${price}" min="0" step="1000" placeholder="0" /></td>
+        <td><span class="item-row-total">۰</span></td>
+        <td>
+          <button type="button" class="remove-btn" onclick="removeItem(this)" aria-label="حذف">
+            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+          </button>
+        </td>
+      `;
+
+      tbody.appendChild(tr);
+
+      /* رویدادهای محاسبه زنده */
+      tr.querySelectorAll('input').forEach(input => {
+        input.addEventListener('input', () => {
+          updateItemRow(tr);
+          updateGrandTotal();
+        });
+      });
+
+      updateItemRow(tr);
+      updateGrandTotal();
+
+      /* فوکوس روی فیلد شرح */
+      tr.querySelector('.item-desc').focus();
+    }
+
+    function removeItem(btn) {
+      const tr = btn.closest('tr');
+      tr.remove();
+      updateGrandTotal();
+    }
+
+    function updateItemRow(tr) {
+      const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+      const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+      const total = qty * price;
+      const totalEl = tr.querySelector('.item-row-total');
+      totalEl.textContent = formatDisplay(total, 0);
+    }
+
+    function updateGrandTotal() {
+      let total = 0;
+      document.querySelectorAll('.items-table tbody tr').forEach(tr => {
+        const qty = parseFloat(tr.querySelector('.item-qty').value) || 0;
+        const price = parseFloat(tr.querySelector('.item-price').value) || 0;
+        total += qty * price;
+      });
+      const totalEl = document.getElementById('grandTotal');
+      totalEl.textContent = formatDisplay(total, 0);
+    }
+
+    function clearAllItems() {
+      const confirmMsg = currentLang === 'fa'
+        ? 'آیا از پاک کردن همه ردیف‌ها مطمئن هستید؟'
+        : 'Are you sure you want to clear all rows?';
+      if (!confirm(confirmMsg)) return;
+
+      document.getElementById('itemsBody').innerHTML = '';
+      itemCounter = 0;
+      updateGrandTotal();
+      /* اضافه کردن یک ردیف خالی برای شروع */
+      addItem();
+    }
+
+    /* ============================================================
+       به‌روزرسانی نمایش‌ها هنگام تغییر زبان
+       ============================================================ */
+    function updateAllDisplays() {
+      /* به‌روزرسانی نتایج احجام خاکی */
+      if (lastEarthworkResult) {
+        document.getElementById('resEwCross').textContent = formatDisplay(lastEarthworkResult.crossSection, 2) + ' m²';
+        document.getElementById('resEwVolume').textContent = formatDisplay(lastEarthworkResult.volume, 2) + ' m³';
+        document.getElementById('resEwCost').textContent = formatDisplay(lastEarthworkResult.cost, 0) + ' ' + (currentLang === 'fa' ? 'ریال' : 'Rial');
+      }
+
+      /* به‌روزرسانی نتایج لوله */
+      if (lastPipeResult) {
+        document.getElementById('resPipeJoints').textContent = formatDisplay(lastPipeResult.joints, 0) + ' ' + (currentLang === 'fa' ? 'شاخه' : 'joints');
+        document.getElementById('resPipeWeight').textContent = formatDisplay(lastPipeResult.totalWeight, 2) + ' kg';
+        document.getElementById('resPipeWelds').textContent = formatDisplay(lastPipeResult.welds, 0) + ' ' + (currentLang === 'fa' ? 'جوش' : 'welds');
+        document.getElementById('resPipeCost').textContent = formatDisplay(lastPipeResult.cost, 0) + ' ' + (currentLang === 'fa' ? 'ریال' : 'Rial');
+      }
+
+      /* به‌روزرسانی ردیف‌های جدول */
+      document.querySelectorAll('.items-table tbody tr').forEach(tr => {
+        updateItemRow(tr);
+      });
+    }
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+      /* اضافه کردن ۳ ردیف خالی به جدول برآورد */
+      addItem();
+      addItem();
+      addItem();
+    });
+  </script>
+
+</body>
+</html>

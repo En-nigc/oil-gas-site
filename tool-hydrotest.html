@@ -1,0 +1,2520 @@
+<!--
+  نام صفحه: tool-hydrotest.html - محاسبات هیدرواستاتیک
+  توضیح: ابزار محاسبه فشار تست، حجم آب، زمان نگهداری و افت فشار طبق API 1110
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، تب‌های محاسبه، فرمول‌های استاندارد، خروجی چاپ،
+            انتخاب گرید لوله، محاسبه فشار بر اساس استاندارد، ذخیره محاسبات
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ابزار محاسبات هیدرواستاتیک — فشار تست، حجم آب، زمان نگهداری طبق API 1110 و ASME" />
+  <title>محاسبات هیدرواستاتیک | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --purple: #8e44ad;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه ابزار
+       ============================================================ */
+    .tool-hero {
+      position: relative;
+      padding: 60px 0 70px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      overflow: hidden;
+    }
+
+    .tool-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .tool-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .tool-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .tool-hero-inner { position: relative; z-index: 3; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .tool-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(243, 156, 18, 0.15);
+      border: 1px solid rgba(243, 156, 18, 0.35);
+      color: var(--accent);
+      font-size: 13px; font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .tool-hero-badge svg {
+      width: 15px; height: 15px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .tool-hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 16px;
+      letter-spacing: -0.4px;
+    }
+
+    .tool-hero h1 .highlight { color: var(--accent); }
+
+    .tool-hero p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 720px;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    html[lang="en"] .tool-hero p { line-height: 1.75; }
+
+    .tool-hero-features {
+      display: flex; gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tool-hero-feature {
+      display: flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .tool-hero-feature svg {
+      width: 18px; height: 18px;
+      stroke: var(--accent); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 60px 0; }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 40px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       ظرف ماشین‌حساب
+       ============================================================ */
+    .calculator {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .calculator::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--danger), var(--accent), var(--info));
+      z-index: 2;
+    }
+
+    /* تب‌ها */
+    .calc-tabs {
+      display: flex;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .calc-tab {
+      flex: 1;
+      padding: 18px 20px;
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      position: relative;
+      min-width: 160px;
+    }
+
+    .calc-tab:hover { color: var(--accent); }
+
+    .calc-tab.active {
+      background: var(--bg-card);
+      color: var(--primary);
+    }
+
+    .calc-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .calc-tab svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* پنل‌های محاسبه */
+    .calc-panel {
+      display: none;
+      padding: 36px;
+    }
+
+    .calc-panel.active { display: block; }
+
+    .panel-intro {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--accent-soft);
+      border-right: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .panel-intro {
+      border-right: none;
+      border-left: 3px solid var(--accent);
+    }
+
+    .panel-intro svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .panel-intro-text {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .panel-intro-text { line-height: 1.7; }
+
+    /* فرم‌ها */
+    .calc-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .form-field {
+      display: flex; flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-field label small {
+      font-weight: 400;
+      color: var(--text-light);
+      font-size: 11.5px;
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 12px 14px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      width: 100%;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.12);
+    }
+
+    .form-field input::placeholder { color: #a0aec0; font-size: 13px; }
+
+    .form-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: left 16px center;
+      padding-left: 42px;
+      cursor: pointer;
+    }
+
+    html[lang="en"] .form-field select {
+      background-position: right 16px center;
+      padding-left: 14px;
+      padding-right: 42px;
+    }
+
+    /* دکمه محاسبه */
+    .calc-btn {
+      padding: 14px 28px;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px;
+      transition: all var(--transition);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .calc-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .calc-btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* نتیجه محاسبه */
+    .calc-result {
+      display: none;
+      margin-top: 30px;
+      padding: 24px 26px;
+      background: linear-gradient(135deg, rgba(243, 156, 18, 0.06), rgba(52, 152, 219, 0.04));
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .calc-result.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .result-header svg {
+      width: 24px; height: 24px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .result-header h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: all var(--transition);
+    }
+
+    .result-item:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-item-label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .result-item-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+      word-break: break-word;
+    }
+
+    .result-item-value.highlight { color: var(--accent); }
+    .result-item-value.success { color: var(--success); }
+    .result-item-value.danger { color: var(--danger); }
+
+    /* هشدار */
+    .result-alert {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .result-alert.warning {
+      background: rgba(243, 156, 18, 0.1);
+      border-right: 3px solid var(--accent);
+      color: var(--text);
+    }
+
+    html[lang="en"] .result-alert.warning {
+      border-right: none;
+      border-left: 3px solid var(--accent);
+    }
+
+    .result-alert.danger {
+      background: rgba(231, 76, 60, 0.08);
+      border-right: 3px solid var(--danger);
+      color: var(--text);
+    }
+
+    html[lang="en"] .result-alert.danger {
+      border-right: none;
+      border-left: 3px solid var(--danger);
+    }
+
+    .result-alert.success {
+      background: rgba(22, 160, 133, 0.08);
+      border-right: 3px solid var(--success);
+      color: var(--text);
+    }
+
+    html[lang="en"] .result-alert.success {
+      border-right: none;
+      border-left: 3px solid var(--success);
+    }
+
+    .result-alert svg {
+      width: 20px; height: 20px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .result-alert.warning svg { stroke: var(--accent); }
+    .result-alert.danger svg { stroke: var(--danger); }
+    .result-alert.success svg { stroke: var(--success); }
+
+    .result-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(52, 152, 219, 0.06);
+      border-right: 3px solid var(--info);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    html[lang="en"] .result-note {
+      border-right: none;
+      border-left: 3px solid var(--info);
+    }
+
+    /* ============================================================
+       جدول گرید لوله
+       ============================================================ */
+    .pipe-grid-table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 24px;
+    }
+
+    .pipe-grid-title {
+      padding: 16px 20px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .pipe-grid-title svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .pipe-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .pipe-grid-table thead {
+      background: var(--primary);
+    }
+
+    .pipe-grid-table th {
+      padding: 12px 14px;
+      text-align: right;
+      color: var(--text-on-primary);
+      font-weight: 600;
+      font-size: 12.5px;
+      border-bottom: 2px solid var(--accent);
+      white-space: nowrap;
+    }
+
+    html[lang="en"] .pipe-grid-table th { text-align: left; }
+
+    .pipe-grid-table td {
+      padding: 10px 14px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .pipe-grid-table tbody tr:last-child td { border-bottom: none; }
+    .pipe-grid-table tbody tr:hover { background: var(--bg-soft); }
+    .pipe-grid-table tbody tr.highlight-row {
+      background: rgba(243, 156, 18, 0.08);
+      font-weight: 700;
+    }
+
+    .pipe-grid-table tbody tr.highlight-row td {
+      color: var(--primary);
+    }
+
+    /* ============================================================
+       بخش راهنما
+       ============================================================ */
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .help-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all var(--transition);
+    }
+
+    .help-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .help-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .help-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .help-card h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .help-card p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .help-card p { line-height: 1.7; }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 40px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .calc-panel { padding: 24px 20px; }
+      .calc-form { grid-template-columns: 1fr; }
+      .pipe-grid-table-wrapper { overflow-x: auto; }
+      .pipe-grid-table { min-width: 560px; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .calc-tabs { flex-direction: column; }
+      .calc-tab { min-width: auto; }
+      .calc-tab.active::after {
+        top: 0; bottom: 0; right: 0;
+        width: 3px; height: 100%;
+      }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link active" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link active" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو ابزار
+       ============================================================ -->
+  <section class="tool-hero">
+    <div class="tool-hero-grid"></div>
+    <div class="container">
+      <div class="tool-hero-inner">
+
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="tools.html" data-i18n="navTools">ابزارها</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadHydro">محاسبات هیدرواستاتیک</span>
+        </div>
+
+        <span class="tool-hero-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M22 2l-6 6"/></svg>
+          <span data-i18n="heroBadge">ابزار تخصصی ۰۲</span>
+        </span>
+
+        <h1>
+          <span data-i18n="heroTitle1">محاسبات</span>
+          <span class="highlight" data-i18n="heroTitle2"> هیدرواستاتیک</span>
+        </h1>
+
+        <p data-i18n="heroDesc">
+          محاسبه فشار تست، حجم آب مورد نیاز، زمان نگهداری فشار و افت فشار در تست هیدرواستاتیک خطوط نفت و گاز — طبق استاندارد API 1110 و ASME B31.4/B31.8.
+        </p>
+
+        <div class="tool-hero-features">
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF1">فشار تست طبق API 1110</span>
+          </div>
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF2">حجم آب و زمان نگهداری</span>
+          </div>
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF3">افت فشار مجاز</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ماشین‌حساب هیدرواستاتیک
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+
+      <div class="calculator reveal">
+
+        <!-- تب‌ها -->
+        <div class="calc-tabs">
+          <button class="calc-tab active" data-tab="pressure">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+            <span data-i18n="tabPressure">فشار تست</span>
+          </button>
+          <button class="calc-tab" data-tab="water">
+            <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <span data-i18n="tabWater">حجم آب</span>
+          </button>
+          <button class="calc-tab" data-tab="time">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span data-i18n="tabTime">زمان نگهداری</span>
+          </button>
+          <button class="calc-tab" data-tab="drop">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span data-i18n="tabDrop">افت فشار</span>
+          </button>
+        </div>
+
+        <!-- پنل فشار تست -->
+        <div class="calc-panel active" id="panel-pressure">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="pressureIntro">
+              فشار تست هیدرواستاتیک طبق API 1110 و ASME B31.4 برای خطوط مایعات و B31.8 برای خطوط گاز محاسبه می‌شود. فشار تست معمولاً ۱.۲۵ تا ۱.۵ برابر فشار کاری طراحی است.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="pressureMAOP">
+                <span data-i18n="pressureMAOPLabel">فشار کاری حداکثر مجاز (MAOP)</span>
+                <small data-i18n="unitBar">(bar)</small>
+              </label>
+              <input type="number" id="pressureMAOP" placeholder="70" min="0" step="0.1" value="70" />
+            </div>
+            <div class="form-field">
+              <label for="pressureGrade">
+                <span data-i18n="pressureGradeLabel">گرید لوله (SMYS)</span>
+              </label>
+              <select id="pressureGrade">
+                <option value="241">API 5L A25 (241 MPa)</option>
+                <option value="290">API 5L Gr.B (290 MPa)</option>
+                <option value="359">API 5L X52 (359 MPa)</option>
+                <option value="414" selected>API 5L X60 (414 MPa)</option>
+                <option value="448">API 5L X65 (448 MPa)</option>
+                <option value="483">API 5L X70 (483 MPa)</option>
+                <option value="551">API 5L X80 (551 MPa)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pressureDiameter">
+                <span data-i18n="pressureDiameterLabel">قطر خارجی لوله</span>
+                <small data-i18n="unitMM">(mm)</small>
+              </label>
+              <input type="number" id="pressureDiameter" placeholder="406.4" min="0" step="0.1" value="406.4" />
+            </div>
+            <div class="form-field">
+              <label for="pressureThickness">
+                <span data-i18n="pressureThicknessLabel">ضخامت جدار</span>
+                <small data-i18n="unitMM">(mm)</small>
+              </label>
+              <input type="number" id="pressureThickness" placeholder="9.53" min="0" step="0.01" value="9.53" />
+            </div>
+            <div class="form-field">
+              <label for="pressureFactor">
+                <span data-i18n="pressureFactorLabel">ضریب طراحی (F)</span>
+              </label>
+              <select id="pressureFactor">
+                <option value="0.72" selected>0.72 (کلاس ۱ — مناطق پرجمعیت)</option>
+                <option value="0.6">0.60 (کلاس ۲)</option>
+                <option value="0.5">0.50 (کلاس ۳)</option>
+                <option value="0.4">0.40 (کلاس ۴ — مناطق حساس)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pressureRatio">
+                <span data-i18n="pressureRatioLabel">ضریب تست</span>
+              </label>
+              <select id="pressureRatio">
+                <option value="1.25" selected>۱.۲۵ (استاندارد)</option>
+                <option value="1.4">۱.۴ (سختگیرانه)</option>
+                <option value="1.5">۱.۵ (حداکثر مجاز)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcPressure()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultPressure">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-alert warning" id="pressureAlert">
+              <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span id="pressureAlertText" data-i18n="pressureAlertDefault">
+                فشار تست باید از فشار کاری و فشار طراحی طبق استاندارد بزرگتر باشد.
+              </span>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resDesignedPressure">فشار طراحی (P)</div>
+                <div class="result-item-value" id="resDesignedPressure">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resTestPressure">فشار تست</div>
+                <div class="result-item-value highlight" id="resTestPressure">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resMAOPCompare">مقایسه با MAOP</div>
+                <div class="result-item-value success" id="resMAOPCompare">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول‌های استاندارد API 1110 و ASME B31.4/B31.8 است. برای تایید نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- پنل حجم آب -->
+        <div class="calc-panel" id="panel-water">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="waterIntro">
+              حجم آب مورد نیاز برای تست هیدرواستاتیک برابر با حجم داخلی خط است. با در نظر گرفتن ضریب پرشدگی و ذخیره اضافی، حجم مخزن یا تانکر آب محاسبه می‌شود.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="waterLength">
+                <span data-i18n="waterLengthLabel">طول خط</span>
+                <small data-i18n="unitMeter">(متر)</small>
+              </label>
+              <input type="number" id="waterLength" placeholder="1000" min="0" step="0.1" value="1000" />
+            </div>
+            <div class="form-field">
+              <label for="waterDiameter">
+                <span data-i18n="waterDiameterLabel">قطر داخلی لوله</span>
+                <small data-i18n="unitMM">(میلی‌متر)</small>
+              </label>
+              <input type="number" id="waterDiameter" placeholder="387.4" min="0" step="0.1" value="387.4" />
+            </div>
+            <div class="form-field">
+              <label for="waterFill">
+                <span data-i18n="waterFillLabel">ضریب پرشدگی</span>
+                <small data-i18n="unitPercent">(%)</small>
+              </label>
+              <input type="number" id="waterFill" placeholder="100" min="0" max="100" step="1" value="100" />
+            </div>
+            <div class="form-field">
+              <label for="waterExtra">
+                <span data-i18n="waterExtraLabel">ذخیره اضافی</span>
+                <small data-i18n="unitPercent">(%)</small>
+              </label>
+              <input type="number" id="waterExtra" placeholder="10" min="0" step="1" value="10" />
+            </div>
+            <div class="form-field">
+              <label for="waterTemp">
+                <span data-i18n="waterTempLabel">دمای آب</span>
+                <small data-i18n="unitCelsius">(°C)</small>
+              </label>
+              <input type="number" id="waterTemp" placeholder="20" step="0.1" value="20" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcWater()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultWater">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resInternalVolume">حجم داخلی خط</div>
+                <div class="result-item-value" id="resWaterVolume">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resWaterRequired">آب مورد نیاز (با ذخیره)</div>
+                <div class="result-item-value highlight" id="resWaterRequired">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resWaterWeight">وزن آب</div>
+                <div class="result-item-value success" id="resWaterWeight">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول‌های استاندارد API 1110 و ASME B31.4/B31.8 است. برای تایید نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- پنل زمان نگهداری -->
+        <div class="calc-panel" id="panel-time">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="timeIntro">
+              مدت زمان نگهداری فشار تست طبق API 1110 معمولاً ۸ ساعت (برای خطوط مایعات) یا ۲۴ ساعت (برای خطوط گاز) است. در این مدت، فشار و دمای خط پایش می‌شود.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="timeType">
+                <span data-i18n="timeTypeLabel">نوع خط</span>
+              </label>
+              <select id="timeType">
+                <option value="liquid" selected data-i18n="timeTypeLiquid">خط مایعات (API 1110)</option>
+                <option value="gas" data-i18n="timeTypeGas">خط گاز (ASME B31.8)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="timeDiameter">
+                <span data-i18n="timeDiameterLabel">قطر لوله</span>
+                <small data-i18n="unitInch">(اینچ)</small>
+              </label>
+              <input type="number" id="timeDiameter" placeholder="16" min="0" step="0.1" value="16" />
+            </div>
+            <div class="form-field">
+              <label for="timeVolume">
+                <span data-i18n="timeVolumeLabel">حجم آب خط</span>
+                <small data-i18n="unitM3">(متر مکعب)</small>
+              </label>
+              <input type="number" id="timeVolume" placeholder="100" min="0" step="0.1" value="100" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcTime()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultTime">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resHoldTime">زمان نگهداری فشار</div>
+                <div class="result-item-value highlight" id="resHoldTime">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resTotalTime">زمان کل تست</div>
+                <div class="result-item-value" id="resTotalTime">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resReadingInterval">فاصله قرائت</div>
+                <div class="result-item-value success" id="resReadingInterval">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول‌های استاندارد API 1110 و ASME B31.4/B31.8 است. برای تایید نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- پنل افت فشار -->
+        <div class="calc-panel" id="panel-drop">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="dropIntro">
+              افت فشار مجاز در طول تست هیدرواستاتیک، معمولاً نباید بیش از ۱٪ فشار تست در ۲۴ ساعت باشد. عواملی مانند تغییر دما و انبساط خط بر این مقدار تأثیر می‌گذارند.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="dropStartPressure">
+                <span data-i18n="dropStartPressureLabel">فشار اولیه تست</span>
+                <small data-i18n="unitBar">(bar)</small>
+              </label>
+              <input type="number" id="dropStartPressure" placeholder="87.5" min="0" step="0.1" value="87.5" />
+            </div>
+            <div class="form-field">
+              <label for="dropEndPressure">
+                <span data-i18n="dropEndPressureLabel">فشار نهایی پس از تست</span>
+                <small data-i18n="unitBar">(bar)</small>
+              </label>
+              <input type="number" id="dropEndPressure" placeholder="86.8" min="0" step="0.1" value="86.8" />
+            </div>
+            <div class="form-field">
+              <label for="dropStartTemp">
+                <span data-i18n="dropStartTempLabel">دمای اولیه</span>
+                <small data-i18n="unitCelsius">(°C)</small>
+              </label>
+              <input type="number" id="dropStartTemp" placeholder="20" step="0.1" value="20" />
+            </div>
+            <div class="form-field">
+              <label for="dropEndTemp">
+                <span data-i18n="dropEndTempLabel">دمای نهایی</span>
+                <small data-i18n="unitCelsius">(°C)</small>
+              </label>
+              <input type="number" id="dropEndTemp" placeholder="21" step="0.1" value="21" />
+            </div>
+            <div class="form-field">
+              <label for="dropHoldTime">
+                <span data-i18n="dropHoldTimeLabel">مدت زمان نگهداری</span>
+                <small data-i18n="unitHour">(ساعت)</small>
+              </label>
+              <input type="number" id="dropHoldTime" placeholder="8" min="0" step="0.1" value="8" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcDrop()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultDrop">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-alert" id="dropAlert">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="dropAlertText"></span>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resActualDrop">افت فشار واقعی</div>
+                <div class="result-item-value" id="resActualDrop">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resAllowedDrop">افت فشار مجاز</div>
+                <div class="result-item-value" id="resAllowedDrop">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resDropPercent">درصد افت</div>
+                <div class="result-item-value" id="resDropPercent">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول‌های استاندارد API 1110 و ASME B31.4/B31.8 است. برای تایید نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- جدول گرید لوله -->
+      <div class="pipe-grid-table-wrapper reveal">
+        <div class="pipe-grid-title">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <span data-i18n="pipeGridTitle">جدول گرید لوله‌های فولادی API 5L</span>
+        </div>
+        <table class="pipe-grid-table">
+          <thead>
+            <tr>
+              <th data-i18n="colGrade">گرید</th>
+              <th>SMYS (MPa)</th>
+              <th>SMTS (MPa)</th>
+              <th data-i18n="colApplication">کاربرد</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>API 5L A25</td>
+              <td>۲۴۱</td>
+              <td>۴۱۴</td>
+              <td data-i18n="grade1App">خطوط فشار پایین</td>
+            </tr>
+            <tr>
+              <td>API 5L Gr.B</td>
+              <td>۲۹۰</td>
+              <td>۴۱۵</td>
+              <td data-i18n="grade2App">خطوط عمومی و تأسیسات</td>
+            </tr>
+            <tr>
+              <td>API 5L X42</td>
+              <td>۲۹۰</td>
+              <td>۴۱۴</td>
+              <td data-i18n="grade3App">خطوط انتقال متوسط</td>
+            </tr>
+            <tr>
+              <td>API 5L X52</td>
+              <td>۳۵۹</td>
+              <td>۴۵۵</td>
+              <td data-i18n="grade4App">خطوط انتقال فشار بالا</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>API 5L X60</td>
+              <td>۴۱۴</td>
+              <td>۵۱۷</td>
+              <td data-i18n="grade5App">خطوط نفت و گاز (پرکاربرد)</td>
+            </tr>
+            <tr>
+              <td>API 5L X65</td>
+              <td>۴۴۸</td>
+              <td>۵۳۱</td>
+              <td data-i18n="grade6App">خطوط فشار بالا</td>
+            </tr>
+            <tr>
+              <td>API 5L X70</td>
+              <td>۴۸۳</td>
+              <td>۵۶۵</td>
+              <td data-i18n="grade7App">خطوط انتقال ویژه</td>
+            </tr>
+            <tr>
+              <td>API 5L X80</td>
+              <td>۵۵۱</td>
+              <td>۶۲۰</td>
+              <td data-i18n="grade8App">خطوط فشار بسیار بالا</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       راهنمای استفاده
+       ============================================================ -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="helpEyebrow">راهنما</span>
+        <h2 class="section-title" data-i18n="helpTitle">چگونه از این ابزار استفاده کنم؟</h2>
+        <p class="section-desc" data-i18n="helpDesc">
+          در سه گام ساده، محاسبات هیدرواستاتیک خود را انجام دهید.
+        </p>
+      </div>
+
+      <div class="help-grid">
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h4 data-i18n="help1Title">گام ۱: انتخاب نوع محاسبه</h4>
+          <p data-i18n="help1Desc">از بین تب‌های فشار تست، حجم آب، زمان نگهداری یا افت فشار، یکی را انتخاب کنید.</p>
+        </div>
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+          </div>
+          <h4 data-i18n="help2Title">گام ۲: وارد کردن اطلاعات</h4>
+          <p data-i18n="help2Desc">مشخصات خط و شرایط تست را وارد کنید. می‌توانید از جدول گرید لوله برای انتخاب صحیح استفاده کنید.</p>
+        </div>
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4 data-i18n="help3Title">گام ۳: دریافت نتیجه</h4>
+          <p data-i18n="help3Desc">پس از محاسبه، نتیجه را ببینید و در صورت نیاز، از آن برای گزارش تست استفاده کنید.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">نیاز به اجرای تست هیدرواستاتیک توسط تیم ما دارید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          تیم متخصص ما آماده اجرای تست هیدرواستاتیک خطوط نفت و گاز طبق استانداردهای API 1110 و ASME است.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">درخواست اجرای تست</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="tools.html" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">سایر ابزارها</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "محاسبات هیدرواستاتیک | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadHydro: "محاسبات هیدرواستاتیک",
+        heroBadge: "ابزار تخصصی ۰۲",
+        heroTitle1: "محاسبات",
+        heroTitle2: " هیدرواستاتیک",
+        heroDesc: "محاسبه فشار تست، حجم آب مورد نیاز، زمان نگهداری فشار و افت فشار در تست هیدرواستاتیک خطوط نفت و گاز — طبق استاندارد API 1110 و ASME B31.4/B31.8.",
+        heroF1: "فشار تست طبق API 1110",
+        heroF2: "حجم آب و زمان نگهداری",
+        heroF3: "افت فشار مجاز",
+
+        tabPressure: "فشار تست",
+        tabWater: "حجم آب",
+        tabTime: "زمان نگهداری",
+        tabDrop: "افت فشار",
+
+        pressureIntro: "فشار تست هیدرواستاتیک طبق API 1110 و ASME B31.4 برای خطوط مایعات و B31.8 برای خطوط گاز محاسبه می‌شود. فشار تست معمولاً ۱.۲۵ تا ۱.۵ برابر فشار کاری طراحی است.",
+        pressureMAOPLabel: "فشار کاری حداکثر مجاز (MAOP)",
+        pressureGradeLabel: "گرید لوله (SMYS)",
+        pressureDiameterLabel: "قطر خارجی لوله",
+        pressureThicknessLabel: "ضخامت جدار",
+        pressureFactorLabel: "ضریب طراحی (F)",
+        pressureRatioLabel: "ضریب تست",
+
+        waterIntro: "حجم آب مورد نیاز برای تست هیدرواستاتیک برابر با حجم داخلی خط است. با در نظر گرفتن ضریب پرشدگی و ذخیره اضافی، حجم مخزن یا تانکر آب محاسبه می‌شود.",
+        waterLengthLabel: "طول خط",
+        waterDiameterLabel: "قطر داخلی لوله",
+        waterFillLabel: "ضریب پرشدگی",
+        waterExtraLabel: "ذخیره اضافی",
+        waterTempLabel: "دمای آب",
+
+        timeIntro: "مدت زمان نگهداری فشار تست طبق API 1110 معمولاً ۸ ساعت (برای خطوط مایعات) یا ۲۴ ساعت (برای خطوط گاز) است. در این مدت، فشار و دمای خط پایش می‌شود.",
+        timeTypeLabel: "نوع خط",
+        timeTypeLiquid: "خط مایعات (API 1110)",
+        timeTypeGas: "خط گاز (ASME B31.8)",
+        timeDiameterLabel: "قطر لوله",
+        timeVolumeLabel: "حجم آب خط",
+
+        dropIntro: "افت فشار مجاز در طول تست هیدرواستاتیک، معمولاً نباید بیش از ۱٪ فشار تست در ۲۴ ساعت باشد. عواملی مانند تغییر دما و انبساط خط بر این مقدار تأثیر می‌گذارند.",
+        dropStartPressureLabel: "فشار اولیه تست",
+        dropEndPressureLabel: "فشار نهایی پس از تست",
+        dropStartTempLabel: "دمای اولیه",
+        dropEndTempLabel: "دمای نهایی",
+        dropHoldTimeLabel: "مدت زمان نگهداری",
+
+        pipeGridTitle: "جدول گرید لوله‌های فولادی API 5L",
+        colGrade: "گرید",
+        colApplication: "کاربرد",
+        grade1App: "خطوط فشار پایین",
+        grade2App: "خطوط عمومی و تأسیسات",
+        grade3App: "خطوط انتقال متوسط",
+        grade4App: "خطوط انتقال فشار بالا",
+        grade5App: "خطوط نفت و گاز (پرکاربرد)",
+        grade6App: "خطوط فشار بالا",
+        grade7App: "خطوط انتقال ویژه",
+        grade8App: "خطوط فشار بسیار بالا",
+
+        helpEyebrow: "راهنما",
+        helpTitle: "چگونه از این ابزار استفاده کنم؟",
+        helpDesc: "در سه گام ساده، محاسبات هیدرواستاتیک خود را انجام دهید.",
+        help1Title: "گام ۱: انتخاب نوع محاسبه",
+        help1Desc: "از بین تب‌های فشار تست، حجم آب، زمان نگهداری یا افت فشار، یکی را انتخاب کنید.",
+        help2Title: "گام ۲: وارد کردن اطلاعات",
+        help2Desc: "مشخصات خط و شرایط تست را وارد کنید. می‌توانید از جدول گرید لوله برای انتخاب صحیح استفاده کنید.",
+        help3Title: "گام ۳: دریافت نتیجه",
+        help3Desc: "پس از محاسبه، نتیجه را ببینید و در صورت نیاز، از آن برای گزارش تست استفاده کنید.",
+
+        unitBar: "(bar)",
+        unitMM: "(میلی‌متر)",
+        unitMeter: "(متر)",
+        unitInch: "(اینچ)",
+        unitM3: "(متر مکعب)",
+        unitPercent: "(%)",
+        unitCelsius: "(°C)",
+        unitHour: "(ساعت)",
+
+        calcBtn: "محاسبه",
+        resultTitle: "نتیجه محاسبه",
+        resDesignedPressure: "فشار طراحی (P)",
+        resTestPressure: "فشار تست",
+        resMAOPCompare: "مقایسه با MAOP",
+        resInternalVolume: "حجم داخلی خط",
+        resWaterRequired: "آب مورد نیاز (با ذخیره)",
+        resWaterWeight: "وزن آب",
+        resHoldTime: "زمان نگهداری فشار",
+        resTotalTime: "زمان کل تست",
+        resReadingInterval: "فاصله قرائت",
+        resActualDrop: "افت فشار واقعی",
+        resAllowedDrop: "افت فشار مجاز",
+        resDropPercent: "درصد افت",
+        resultNote: "⚠️ این محاسبه بر اساس فرمول‌های استاندارد API 1110 و ASME B31.4/B31.8 است. برای تایید نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.",
+        pressureAlertDefault: "فشار تست باید از فشار کاری و فشار طراحی طبق استاندارد بزرگ‌تر باشد.",
+        pressureAlertGood: "فشار تست در محدوده مجاز و طبق استاندارد است.",
+        pressureAlertLow: "فشار تست محاسبه‌شده کمتر از فشار کاری است — لطفاً پارامترها را بررسی کنید.",
+        dropAlertGood: "افت فشار در محدوده مجاز است — تست مورد تایید است.",
+        dropAlertBad: "افت فشار بیشتر از حد مجاز است — لطفاً نشتی و پارامترهای تست را بررسی کنید.",
+        dropAlertWarning: "افت فشار نزدیک حد مجاز است — توصیه می‌شود بررسی دقیق‌تری انجام شود.",
+
+        finalCtaTitle: "نیاز به اجرای تست هیدرواستاتیک توسط تیم ما دارید؟",
+        finalCtaDesc: "تیم متخصص ما آماده اجرای تست هیدرواستاتیک خطوط نفت و گاز طبق استانداردهای API 1110 و ASME است.",
+        finalCtaBtn1: "درخواست اجرای تست",
+        finalCtaBtn2: "سایر ابزارها",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Hydrostatic Calculations | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadHydro: "Hydrostatic Calculations",
+        heroBadge: "Specialized Tool 02",
+        heroTitle1: "Hydrostatic",
+        heroTitle2: " Calculations",
+        heroDesc: "Calculate test pressure, required water volume, pressure holding time, and pressure drop in hydrostatic testing of oil and gas lines — per API 1110 and ASME B31.4/B31.8.",
+        heroF1: "Test pressure per API 1110",
+        heroF2: "Water volume and holding time",
+        heroF3: "Allowed pressure drop",
+
+        tabPressure: "Test Pressure",
+        tabWater: "Water Volume",
+        tabTime: "Holding Time",
+        tabDrop: "Pressure Drop",
+
+        pressureIntro: "Hydrostatic test pressure is calculated per API 1110 and ASME B31.4 for liquid lines and B31.8 for gas lines. Test pressure is usually 1.25 to 1.5 times the design working pressure.",
+        pressureMAOPLabel: "Maximum Allowable Operating Pressure (MAOP)",
+        pressureGradeLabel: "Pipe Grade (SMYS)",
+        pressureDiameterLabel: "Pipe Outer Diameter",
+        pressureThicknessLabel: "Wall Thickness",
+        pressureFactorLabel: "Design Factor (F)",
+        pressureRatioLabel: "Test Ratio",
+
+        waterIntro: "The water volume required for hydrostatic testing equals the internal volume of the line. Considering fill factor and extra reserve, the tank or water truck volume is calculated.",
+        waterLengthLabel: "Line Length",
+        waterDiameterLabel: "Pipe Inner Diameter",
+        waterFillLabel: "Fill Factor",
+        waterExtraLabel: "Extra Reserve",
+        waterTempLabel: "Water Temperature",
+
+        timeIntro: "Per API 1110, the pressure holding time is usually 8 hours (for liquid lines) or 24 hours (for gas lines). During this time, line pressure and temperature are monitored.",
+        timeTypeLabel: "Line Type",
+        timeTypeLiquid: "Liquid Line (API 1110)",
+        timeTypeGas: "Gas Line (ASME B31.8)",
+        timeDiameterLabel: "Pipe Diameter",
+        timeVolumeLabel: "Line Water Volume",
+
+        dropIntro: "Allowed pressure drop during hydrostatic testing should typically not exceed 1% of test pressure in 24 hours. Factors such as temperature change and line expansion affect this value.",
+        dropStartPressureLabel: "Initial Test Pressure",
+        dropEndPressureLabel: "Final Pressure After Test",
+        dropStartTempLabel: "Initial Temperature",
+        dropEndTempLabel: "Final Temperature",
+        dropHoldTimeLabel: "Holding Duration",
+
+        pipeGridTitle: "API 5L Steel Pipe Grade Table",
+        colGrade: "Grade",
+        colApplication: "Application",
+        grade1App: "Low pressure lines",
+        grade2App: "General lines and facilities",
+        grade3App: "Medium transmission lines",
+        grade4App: "High pressure transmission lines",
+        grade5App: "Oil and gas lines (most used)",
+        grade6App: "High pressure lines",
+        grade7App: "Special transmission lines",
+        grade8App: "Very high pressure lines",
+
+        helpEyebrow: "Guide",
+        helpTitle: "How to Use This Tool?",
+        helpDesc: "In three simple steps, perform your hydrostatic calculations.",
+        help1Title: "Step 1: Choose Calculation Type",
+        help1Desc: "Choose one from the Test Pressure, Water Volume, Holding Time, or Pressure Drop tabs.",
+        help2Title: "Step 2: Enter Information",
+        help2Desc: "Enter line specifications and test conditions. You can use the pipe grade table for correct selection.",
+        help3Title: "Step 3: Get Results",
+        help3Desc: "After calculation, view the result and use it for the test report if needed.",
+
+        unitBar: "(bar)",
+        unitMM: "(mm)",
+        unitMeter: "(m)",
+        unitInch: "(inch)",
+        unitM3: "(m³)",
+        unitPercent: "(%)",
+        unitCelsius: "(°C)",
+        unitHour: "(hour)",
+
+        calcBtn: "Calculate",
+        resultTitle: "Calculation Result",
+        resDesignedPressure: "Design Pressure (P)",
+        resTestPressure: "Test Pressure",
+        resMAOPCompare: "Comparison with MAOP",
+        resInternalVolume: "Line Internal Volume",
+        resWaterRequired: "Required Water (with reserve)",
+        resWaterWeight: "Water Weight",
+        resHoldTime: "Pressure Holding Time",
+        resTotalTime: "Total Test Time",
+        resReadingInterval: "Reading Interval",
+        resActualDrop: "Actual Pressure Drop",
+        resAllowedDrop: "Allowed Pressure Drop",
+        resDropPercent: "Drop Percentage",
+        resultNote: "⚠️ This calculation is based on standard API 1110 and ASME B31.4/B31.8 formulas. For final approval, it must be reviewed by a qualified engineer.",
+        pressureAlertDefault: "Test pressure must be greater than working and design pressure per standard.",
+        pressureAlertGood: "Test pressure is within the allowed range and per standard.",
+        pressureAlertLow: "Calculated test pressure is less than working pressure — please review the parameters.",
+        dropAlertGood: "Pressure drop is within the allowed range — test is approved.",
+        dropAlertBad: "Pressure drop exceeds allowed limit — please check for leaks and test parameters.",
+        dropAlertWarning: "Pressure drop is near the allowed limit — a more detailed review is recommended.",
+
+        finalCtaTitle: "Need Hydrostatic Testing by Our Team?",
+        finalCtaDesc: "Our expert team is ready to perform hydrostatic testing of oil and gas lines per API 1110 and ASME standards.",
+        finalCtaBtn1: "Request Test Execution",
+        finalCtaBtn2: "Other Tools",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      /* به‌روزرسانی نتایج نمایش‌داده‌شده */
+      updateAllDisplays();
+
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       توابع کمکی اعداد
+       ============================================================ */
+    function toFa(num) {
+      const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(num).split('').map(d => faDigits[parseInt(d)] || d).join('');
+    }
+
+    function formatNumber(num, decimals = 0) {
+      if (isNaN(num) || !isFinite(num)) return '0';
+      const fixed = Number(num).toFixed(decimals);
+      const parts = fixed.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.');
+    }
+
+    function formatDisplay(num, decimals = 0) {
+      const formatted = formatNumber(num, decimals);
+      return currentLang === 'fa' ? toFa(formatted) : formatted;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       تب‌های محاسبه
+       ============================================================ */
+    const calcTabs = document.querySelectorAll('.calc-tab');
+    const calcPanels = document.querySelectorAll('.calc-panel');
+
+    calcTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabName = tab.dataset.tab;
+
+        calcTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        calcPanels.forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + tabName).classList.add('active');
+      });
+    });
+
+    /* ============================================================
+       محاسبه فشار تست (API 1110 / ASME B31.4, B31.8)
+       ============================================================ */
+    let lastPressureResult = null;
+
+    function calcPressure() {
+      const maop = parseFloat(document.getElementById('pressureMAOP').value) || 0;
+      const smys = parseFloat(document.getElementById('pressureGrade').value) || 0;
+      const diameter = parseFloat(document.getElementById('pressureDiameter').value) || 0;
+      const thickness = parseFloat(document.getElementById('pressureThickness').value) || 0;
+      const factor = parseFloat(document.getElementById('pressureFactor').value) || 0.72;
+      const ratio = parseFloat(document.getElementById('pressureRatio').value) || 1.25;
+
+      if (maop <= 0 || smys <= 0 || diameter <= 0 || thickness <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً تمام مقادیر لازم را وارد کنید.' : 'Please enter all required values.');
+        return;
+      }
+
+      /* فشار طراحی طبق Barlow: P = (2 × S × t × F) / D */
+      /* واحدها: S در MPa، t و D در mm → P در MPa */
+      const designPressureMPa = (2 * smys * thickness * factor) / diameter;
+      /* تبدیل MPa به bar (1 MPa = 10 bar) */
+      const designPressureBar = designPressureMPa * 10;
+
+      /* فشار تست */
+      const testPressureBar = designPressureBar * ratio;
+
+      /* آیا فشار تست بزرگتر از MAOP است؟ */
+      const isAboveMAOP = testPressureBar > maop;
+
+      lastPressureResult = {
+        designPressureBar,
+        testPressureBar,
+        maop,
+        isAboveMAOP
+      };
+
+      /* نمایش نتایج */
+      const resultEl = document.getElementById('resultPressure');
+      document.getElementById('resDesignedPressure').textContent = formatDisplay(designPressureBar, 2) + ' bar';
+      document.getElementById('resTestPressure').textContent = formatDisplay(testPressureBar, 2) + ' bar';
+
+      /* مقایسه با MAOP */
+      const compareEl = document.getElementById('resMAOPCompare');
+      compareEl.classList.remove('success', 'danger');
+      if (isAboveMAOP) {
+        compareEl.textContent = formatDisplay(testPressureBar - maop, 2) + ' bar > MAOP';
+        compareEl.classList.add('success');
+      } else {
+        compareEl.textContent = currentLang === 'fa' ? 'کمتر از MAOP' : 'Below MAOP';
+        compareEl.classList.add('danger');
+      }
+
+      /* هشدار */
+      const alertEl = document.getElementById('pressureAlert');
+      const alertText = document.getElementById('pressureAlertText');
+      alertEl.className = 'result-alert';
+
+      if (isAboveMAOP) {
+        alertEl.classList.add('success');
+        alertText.textContent = i18n[currentLang].pressureAlertGood;
+      } else {
+        alertEl.classList.add('danger');
+        alertText.textContent = i18n[currentLang].pressureAlertLow;
+      }
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       محاسبه حجم آب
+       ============================================================ */
+    let lastWaterResult = null;
+
+    function calcWater() {
+      const length = parseFloat(document.getElementById('waterLength').value) || 0;
+      const diameterMM = parseFloat(document.getElementById('waterDiameter').value) || 0;
+      const fill = parseFloat(document.getElementById('waterFill').value) || 100;
+      const extra = parseFloat(document.getElementById('waterExtra').value) || 10;
+      const temp = parseFloat(document.getElementById('waterTemp').value) || 20;
+
+      if (length <= 0 || diameterMM <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً طول و قطر داخلی لوله را وارد کنید.' : 'Please enter line length and internal diameter.');
+        return;
+      }
+
+      /* حجم داخلی = π × (D/2)² × L */
+      const radiusM = (diameterMM / 1000) / 2;
+      const volumeM3 = Math.PI * radiusM * radiusM * length;
+
+      /* حجم مورد نیاز با ضریب پرشدگی و ذخیره */
+      const requiredVolume = volumeM3 * (fill / 100) * (1 + extra / 100);
+
+      /* وزن آب (چگالی آب ۱۰۰۰ kg/m³) */
+      const waterWeight = requiredVolume * 1000;
+
+      lastWaterResult = { volumeM3, requiredVolume, waterWeight };
+
+      const resultEl = document.getElementById('resultWater');
+      document.getElementById('resWaterVolume').textContent = formatDisplay(volumeM3, 2) + ' m³';
+      document.getElementById('resWaterRequired').textContent = formatDisplay(requiredVolume, 2) + ' m³';
+      document.getElementById('resWaterWeight').textContent = formatDisplay(waterWeight, 0) + ' kg';
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       محاسبه زمان نگهداری (API 1110)
+       ============================================================ */
+    let lastTimeResult = null;
+
+    function calcTime() {
+      const lineType = document.getElementById('timeType').value;
+      const diameterInch = parseFloat(document.getElementById('timeDiameter').value) || 0;
+      const volume = parseFloat(document.getElementById('timeVolume').value) || 0;
+
+      if (diameterInch <= 0 || volume <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً قطر و حجم آب را وارد کنید.' : 'Please enter diameter and water volume.');
+        return;
+      }
+
+      /* طبق API 1110: زمان نگهداری ۸ ساعت برای مایعات و ۲۴ ساعت برای گاز */
+      const holdHours = lineType === 'liquid' ? 8 : 24;
+
+      /* زمان کل: شامل مرحله افزایش فشار (حدود ۲ ساعت) + نگهداری + تخلیه */
+      const totalHours = holdHours + 4;
+
+      /* فاصله قرائت: هر ۱۵ دقیقه در ۲ ساعت اول، سپس هر ۳۰ دقیقه */
+      const readingInterval = lineType === 'liquid' ? 30 : 15;
+
+      lastTimeResult = { holdHours, totalHours, readingInterval, lineType };
+
+      const resultEl = document.getElementById('resultTime');
+      document.getElementById('resHoldTime').textContent = formatDisplay(holdHours, 0) + ' ' + (currentLang === 'fa' ? 'ساعت' : 'hours');
+      document.getElementById('resTotalTime').textContent = formatDisplay(totalHours, 0) + ' ' + (currentLang === 'fa' ? 'ساعت' : 'hours');
+      document.getElementById('resReadingInterval').textContent = formatDisplay(readingInterval, 0) + ' ' + (currentLang === 'fa' ? 'دقیقه' : 'min');
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       محاسبه افت فشار
+       ============================================================ */
+    let lastDropResult = null;
+
+    function calcDrop() {
+      const startPressure = parseFloat(document.getElementById('dropStartPressure').value) || 0;
+      const endPressure = parseFloat(document.getElementById('dropEndPressure').value) || 0;
+      const startTemp = parseFloat(document.getElementById('dropStartTemp').value) || 0;
+      const endTemp = parseFloat(document.getElementById('dropEndTemp').value) || 0;
+      const holdTime = parseFloat(document.getElementById('dropHoldTime').value) || 8;
+
+      if (startPressure <= 0 || endPressure <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً فشارهای اولیه و نهایی را وارد کنید.' : 'Please enter initial and final pressures.');
+        return;
+      }
+
+      /* افت فشار واقعی */
+      const actualDrop = startPressure - endPressure;
+
+      /* افت فشار مجاز: ۱٪ فشار تست در ۲۴ ساعت (نرمالیزه شده به مدت تست) */
+      const allowedDrop24h = startPressure * 0.01;
+      const allowedDrop = allowedDrop24h * (holdTime / 24);
+
+      /* درصد افت */
+      const dropPercent = (actualDrop / startPressure) * 100;
+
+      /* تعیین وضعیت */
+      let status; /* good, warning, bad */
+      if (actualDrop <= allowedDrop) {
+        status = 'good';
+      } else if (actualDrop <= allowedDrop * 1.2) {
+        status = 'warning';
+      } else {
+        status = 'bad';
+      }
+
+      lastDropResult = { actualDrop, allowedDrop, dropPercent, status };
+
+      /* نمایش نتایج */
+      const resultEl = document.getElementById('resultDrop');
+      document.getElementById('resActualDrop').textContent = formatDisplay(actualDrop, 2) + ' bar';
+      document.getElementById('resAllowedDrop').textContent = formatDisplay(allowedDrop, 2) + ' bar';
+      document.getElementById('resDropPercent').textContent = formatDisplay(dropPercent, 3) + ' %';
+
+      /* نمایش هشدار */
+      const alertEl = document.getElementById('dropAlert');
+      const alertText = document.getElementById('dropAlertText');
+      alertEl.className = 'result-alert';
+
+      if (status === 'good') {
+        alertEl.classList.add('success');
+        alertText.textContent = i18n[currentLang].dropAlertGood;
+      } else if (status === 'warning') {
+        alertEl.classList.add('warning');
+        alertText.textContent = i18n[currentLang].dropAlertWarning;
+      } else {
+        alertEl.classList.add('danger');
+        alertText.textContent = i18n[currentLang].dropAlertBad;
+      }
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       به‌روزرسانی نمایش‌ها هنگام تغییر زبان
+       ============================================================ */
+    function updateAllDisplays() {
+      /* فشار تست */
+      if (lastPressureResult) {
+        document.getElementById('resDesignedPressure').textContent = formatDisplay(lastPressureResult.designPressureBar, 2) + ' bar';
+        document.getElementById('resTestPressure').textContent = formatDisplay(lastPressureResult.testPressureBar, 2) + ' bar';
+
+        const compareEl = document.getElementById('resMAOPCompare');
+        compareEl.classList.remove('success', 'danger');
+        if (lastPressureResult.isAboveMAOP) {
+          compareEl.textContent = formatDisplay(lastPressureResult.testPressureBar - lastPressureResult.maop, 2) + ' bar > MAOP';
+          compareEl.classList.add('success');
+        } else {
+          compareEl.textContent = currentLang === 'fa' ? 'کمتر از MAOP' : 'Below MAOP';
+          compareEl.classList.add('danger');
+        }
+
+        const alertText = document.getElementById('pressureAlertText');
+        if (lastPressureResult.isAboveMAOP) {
+          alertText.textContent = i18n[currentLang].pressureAlertGood;
+        } else {
+          alertText.textContent = i18n[currentLang].pressureAlertLow;
+        }
+      }
+
+      /* حجم آب */
+      if (lastWaterResult) {
+        document.getElementById('resWaterVolume').textContent = formatDisplay(lastWaterResult.volumeM3, 2) + ' m³';
+        document.getElementById('resWaterRequired').textContent = formatDisplay(lastWaterResult.requiredVolume, 2) + ' m³';
+        document.getElementById('resWaterWeight').textContent = formatDisplay(lastWaterResult.waterWeight, 0) + ' kg';
+      }
+
+      /* زمان نگهداری */
+      if (lastTimeResult) {
+        document.getElementById('resHoldTime').textContent = formatDisplay(lastTimeResult.holdHours, 0) + ' ' + (currentLang === 'fa' ? 'ساعت' : 'hours');
+        document.getElementById('resTotalTime').textContent = formatDisplay(lastTimeResult.totalHours, 0) + ' ' + (currentLang === 'fa' ? 'ساعت' : 'hours');
+        document.getElementById('resReadingInterval').textContent = formatDisplay(lastTimeResult.readingInterval, 0) + ' ' + (currentLang === 'fa' ? 'دقیقه' : 'min');
+      }
+
+      /* افت فشار */
+      if (lastDropResult) {
+        document.getElementById('resActualDrop').textContent = formatDisplay(lastDropResult.actualDrop, 2) + ' bar';
+        document.getElementById('resAllowedDrop').textContent = formatDisplay(lastDropResult.allowedDrop, 2) + ' bar';
+        document.getElementById('resDropPercent').textContent = formatDisplay(lastDropResult.dropPercent, 3) + ' %';
+
+        const alertText = document.getElementById('dropAlertText');
+        if (lastDropResult.status === 'good') {
+          alertText.textContent = i18n[currentLang].dropAlertGood;
+        } else if (lastDropResult.status === 'warning') {
+          alertText.textContent = i18n[currentLang].dropAlertWarning;
+        } else {
+          alertText.textContent = i18n[currentLang].dropAlertBad;
+        }
+      }
+    }
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,2514 @@
+<!--
+  نام صفحه: tool-pipeline.html - محاسبات خطوط انتقال
+  توضیح: ابزار محاسبه افت فشار، قطر بهینه، ضخامت جدار، سرعت سیال، رینولدز و پمپ/کمپرسور
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، ۴ تب محاسبه، فرمول‌های Darcy-Weisbach و Hazen-Williams،
+            انتخاب سیال، جدول قطر لوله، محاسبات پیشرفته
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ابزار محاسبات خطوط انتقال نفت و گاز — افت فشار، قطر بهینه، ضخامت و سرعت سیال طبق ASME B31.4 و B31.8" />
+  <title>محاسبات خطوط انتقال | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --purple: #8e44ad;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه ابزار
+       ============================================================ */
+    .tool-hero {
+      position: relative;
+      padding: 60px 0 70px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      overflow: hidden;
+    }
+
+    .tool-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .tool-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .tool-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .tool-hero-inner { position: relative; z-index: 3; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .tool-hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(243, 156, 18, 0.15);
+      border: 1px solid rgba(243, 156, 18, 0.35);
+      color: var(--accent);
+      font-size: 13px; font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .tool-hero-badge svg {
+      width: 15px; height: 15px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .tool-hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 16px;
+      letter-spacing: -0.4px;
+    }
+
+    .tool-hero h1 .highlight { color: var(--accent); }
+
+    .tool-hero p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 720px;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    html[lang="en"] .tool-hero p { line-height: 1.75; }
+
+    .tool-hero-features {
+      display: flex; gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tool-hero-feature {
+      display: flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .tool-hero-feature svg {
+      width: 18px; height: 18px;
+      stroke: var(--accent); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 60px 0; }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 40px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       ظرف ماشین‌حساب
+       ============================================================ */
+    .calculator {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .calculator::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--success), var(--info), var(--accent));
+      z-index: 2;
+    }
+
+    /* تب‌ها */
+    .calc-tabs {
+      display: flex;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .calc-tab {
+      flex: 1;
+      padding: 18px 20px;
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      position: relative;
+      min-width: 160px;
+    }
+
+    .calc-tab:hover { color: var(--accent); }
+
+    .calc-tab.active {
+      background: var(--bg-card);
+      color: var(--primary);
+    }
+
+    .calc-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .calc-tab svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* پنل‌ها */
+    .calc-panel {
+      display: none;
+      padding: 36px;
+    }
+
+    .calc-panel.active { display: block; }
+
+    .panel-intro {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--accent-soft);
+      border-right: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .panel-intro {
+      border-right: none;
+      border-left: 3px solid var(--accent);
+    }
+
+    .panel-intro svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .panel-intro-text {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .panel-intro-text { line-height: 1.7; }
+
+    /* فرم‌ها */
+    .calc-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .form-field {
+      display: flex; flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-field label small {
+      font-weight: 400;
+      color: var(--text-light);
+      font-size: 11.5px;
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 12px 14px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      width: 100%;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.12);
+    }
+
+    .form-field input::placeholder { color: #a0aec0; font-size: 13px; }
+
+    .form-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: left 16px center;
+      padding-left: 42px;
+      cursor: pointer;
+    }
+
+    html[lang="en"] .form-field select {
+      background-position: right 16px center;
+      padding-left: 14px;
+      padding-right: 42px;
+    }
+
+    /* دکمه محاسبه */
+    .calc-btn {
+      padding: 14px 28px;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px;
+      transition: all var(--transition);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .calc-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .calc-btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* نتیجه */
+    .calc-result {
+      display: none;
+      margin-top: 30px;
+      padding: 24px 26px;
+      background: linear-gradient(135deg, rgba(243, 156, 18, 0.06), rgba(52, 152, 219, 0.04));
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .calc-result.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .result-header svg {
+      width: 24px; height: 24px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .result-header h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .result-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: all var(--transition);
+    }
+
+    .result-item:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-item-label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    .result-item-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+      word-break: break-word;
+    }
+
+    .result-item-value.highlight { color: var(--accent); }
+    .result-item-value.success { color: var(--success); }
+    .result-item-value.danger { color: var(--danger); }
+    .result-item-value.info { color: var(--info); }
+
+    /* هشدار */
+    .result-alert {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .result-alert.warning {
+      background: rgba(243, 156, 18, 0.1);
+      border-right: 3px solid var(--accent);
+      color: var(--text);
+    }
+
+    html[lang="en"] .result-alert.warning {
+      border-right: none;
+      border-left: 3px solid var(--accent);
+    }
+
+    .result-alert.danger {
+      background: rgba(231, 76, 60, 0.08);
+      border-right: 3px solid var(--danger);
+      color: var(--text);
+    }
+
+    html[lang="en"] .result-alert.danger {
+      border-right: none;
+      border-left: 3px solid var(--danger);
+    }
+
+    .result-alert.success {
+      background: rgba(22, 160, 133, 0.08);
+      border-right: 3px solid var(--success);
+      color: var(--text);
+    }
+
+    html[lang="en"] .result-alert.success {
+      border-right: none;
+      border-left: 3px solid var(--success);
+    }
+
+    .result-alert.info {
+      background: rgba(52, 152, 219, 0.08);
+      border-right: 3px solid var(--info);
+      color: var(--text);
+    }
+
+    html[lang="en"] .result-alert.info {
+      border-right: none;
+      border-left: 3px solid var(--info);
+    }
+
+    .result-alert svg {
+      width: 20px; height: 20px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .result-alert.warning svg { stroke: var(--accent); }
+    .result-alert.danger svg { stroke: var(--danger); }
+    .result-alert.success svg { stroke: var(--success); }
+    .result-alert.info svg { stroke: var(--info); }
+
+    .result-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(52, 152, 219, 0.06);
+      border-right: 3px solid var(--info);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    html[lang="en"] .result-note {
+      border-right: none;
+      border-left: 3px solid var(--info);
+    }
+
+    /* ============================================================
+       جدول مرجع قطر لوله
+       ============================================================ */
+    .pipe-size-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 24px;
+    }
+
+    .pipe-size-title {
+      padding: 16px 20px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .pipe-size-title svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .pipe-size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .pipe-size-table thead {
+      background: var(--primary);
+    }
+
+    .pipe-size-table th {
+      padding: 12px 14px;
+      text-align: right;
+      color: var(--text-on-primary);
+      font-weight: 600;
+      font-size: 12.5px;
+      border-bottom: 2px solid var(--accent);
+      white-space: nowrap;
+    }
+
+    html[lang="en"] .pipe-size-table th { text-align: left; }
+
+    .pipe-size-table td {
+      padding: 10px 14px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .pipe-size-table tbody tr:last-child td { border-bottom: none; }
+    .pipe-size-table tbody tr:hover { background: var(--bg-soft); }
+
+    /* ============================================================
+       راهنما
+       ============================================================ */
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .help-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all var(--transition);
+    }
+
+    .help-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .help-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .help-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .help-card h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .help-card p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .help-card p { line-height: 1.7; }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 40px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .calc-panel { padding: 24px 20px; }
+      .calc-form { grid-template-columns: 1fr; }
+      .pipe-size-wrapper { overflow-x: auto; }
+      .pipe-size-table { min-width: 560px; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .calc-tabs { flex-direction: column; }
+      .calc-tab { min-width: auto; }
+      .calc-tab.active::after {
+        top: 0; bottom: 0; right: 0;
+        width: 3px; height: 100%;
+      }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link active" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link active" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو ابزار
+       ============================================================ -->
+  <section class="tool-hero">
+    <div class="tool-hero-grid"></div>
+    <div class="container">
+      <div class="tool-hero-inner">
+
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="tools.html" data-i18n="navTools">ابزارها</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadPipeline">محاسبات خطوط</span>
+        </div>
+
+        <span class="tool-hero-badge">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <span data-i18n="heroBadge">ابزار تخصصی ۰۳</span>
+        </span>
+
+        <h1>
+          <span data-i18n="heroTitle1">محاسبات</span>
+          <span class="highlight" data-i18n="heroTitle2"> خطوط انتقال</span>
+        </h1>
+
+        <p data-i18n="heroDesc">
+          محاسبه افت فشار، قطر بهینه لوله، ضخامت جدار، سرعت سیال، عدد رینولدز و انتخاب پمپ یا کمپرسور مناسب — طبق استانداردهای ASME B31.4 و B31.8.
+        </p>
+
+        <div class="tool-hero-features">
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF1">افت فشار Darcy-Weisbach</span>
+          </div>
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF2">قطر بهینه لوله</span>
+          </div>
+          <div class="tool-hero-feature">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="heroF3">عدد رینولدز و رژیم جریان</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ماشین‌حساب خطوط
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+
+      <div class="calculator reveal">
+
+        <!-- تب‌ها -->
+        <div class="calc-tabs">
+          <button class="calc-tab active" data-tab="drop">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span data-i18n="tabDrop">افت فشار</span>
+          </button>
+          <button class="calc-tab" data-tab="diameter">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+            <span data-i18n="tabDiameter">قطر بهینه</span>
+          </button>
+          <button class="calc-tab" data-tab="velocity">
+            <svg viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+            <span data-i18n="tabVelocity">سرعت و رینولدز</span>
+          </button>
+          <button class="calc-tab" data-tab="pump">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v10l7 4"/></svg>
+            <span data-i18n="tabPump">قدرت پمپ</span>
+          </button>
+        </div>
+
+        <!-- پنل افت فشار -->
+        <div class="calc-panel active" id="panel-drop">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="dropIntro">
+              افت فشار در خط لوله بر اساس فرمول Darcy-Weisbach محاسبه می‌شود. برای محاسبه دقیق، دبی، قطر داخلی، طول، چگالی و ویسکوزیته سیال را وارد کنید.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="dropFluid">
+                <span data-i18n="dropFluidLabel">نوع سیال</span>
+              </label>
+              <select id="dropFluid">
+                <option value="water" data-i18n="fluidWater">آب (Water)</option>
+                <option value="crude" selected data-i18n="fluidCrude">نفت خام (Crude Oil)</option>
+                <option value="gas" data-i18n="fluidGas">گاز طبیعی (Natural Gas)</option>
+                <option value="gasoline" data-i18n="fluidGasoline">بنزین (Gasoline)</option>
+                <option value="diesel" data-i18n="fluidDiesel">دیزل (Diesel)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="dropFlowRate">
+                <span data-i18n="dropFlowRateLabel">دبی</span>
+                <small data-i18n="unitM3h">(m³/h)</small>
+              </label>
+              <input type="number" id="dropFlowRate" placeholder="500" min="0" step="0.1" value="500" />
+            </div>
+            <div class="form-field">
+              <label for="dropInnerDiameter">
+                <span data-i18n="dropInnerDiameterLabel">قطر داخلی لوله</span>
+                <small data-i18n="unitMM">(mm)</small>
+              </label>
+              <input type="number" id="dropInnerDiameter" placeholder="387.4" min="0" step="0.1" value="387.4" />
+            </div>
+            <div class="form-field">
+              <label for="dropLength">
+                <span data-i18n="dropLengthLabel">طول خط</span>
+                <small data-i18n="unitMeter">(متر)</small>
+              </label>
+              <input type="number" id="dropLength" placeholder="10000" min="0" step="1" value="10000" />
+            </div>
+            <div class="form-field">
+              <label for="dropRoughness">
+                <span data-i18n="dropRoughnessLabel">زبری لوله</span>
+                <small data-i18n="unitMM">(mm)</small>
+              </label>
+              <input type="number" id="dropRoughness" placeholder="0.045" min="0" step="0.001" value="0.045" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcDrop()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultDrop">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-alert" id="dropAlert">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="dropAlertText"></span>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resVelocity">سرعت سیال</div>
+                <div class="result-item-value" id="resVelocity">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resReynolds">عدد رینولدز</div>
+                <div class="result-item-value info" id="resReynolds">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resFrictionFactor">ضریب اصطکاک</div>
+                <div class="result-item-value" id="resFrictionFactor">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resHeadLoss">افت هد</div>
+                <div class="result-item-value highlight" id="resHeadLoss">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resPressureDrop">افت فشار</div>
+                <div class="result-item-value highlight" id="resPressureDrop">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resFlowRegime">رژیم جریان</div>
+                <div class="result-item-value success" id="resFlowRegime">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول Darcy-Weisbach با ضریب اصطکاک Colebrook-White است. برای طراحی نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- پنل قطر بهینه -->
+        <div class="calc-panel" id="panel-diameter">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="diameterIntro">
+              قطر بهینه لوله، قطری است که در آن مجموع هزینه‌های سرمایه‌گذاری و هزینه‌های پمپاژ در طول عمر پروژه کمینه باشد. سرعت اقتصادی معمولاً بین ۱ تا ۳ m/s است.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="diaFlowRate">
+                <span data-i18n="diaFlowRateLabel">دبی طراحی</span>
+                <small data-i18n="unitM3h">(m³/h)</small>
+              </label>
+              <input type="number" id="diaFlowRate" placeholder="500" min="0" step="0.1" value="500" />
+            </div>
+            <div class="form-field">
+              <label for="diaVelocity">
+                <span data-i18n="diaVelocityLabel">سرعت اقتصادی هدف</span>
+                <small data-i18n="unitMs">(m/s)</small>
+              </label>
+              <input type="number" id="diaVelocity" placeholder="1.5" min="0.1" step="0.1" value="1.5" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcDiameter()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultDiameter">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resTheoreticalDiameter">قطر تئوری</div>
+                <div class="result-item-value" id="resTheoreticalDiameter">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resNominalDiameter">قطر اسمی پیشنهادی</div>
+                <div class="result-item-value highlight" id="resNominalDiameter">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resActualVelocity">سرعت واقعی</div>
+                <div class="result-item-value success" id="resActualVelocity">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول Darcy-Weisbach با ضریب اصطکاک Colebrook-White است. برای طراحی نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- پنل سرعت و رینولدز -->
+        <div class="calc-panel" id="panel-velocity">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="velocityIntro">
+              عدد رینولدز، رژیم جریان را تعیین می‌کند: کمتر از ۲۰۰۰ آرام، بین ۲۰۰۰ تا ۴۰۰۰ گذرا و بیشتر از ۴۰۰۰ متلاطم. سرعت توصیه شده برای مایعات ۱ تا ۳ m/s و برای گازها ۱۰ تا ۲۰ m/s است.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="velFluid">
+                <span data-i18n="velFluidLabel">نوع سیال</span>
+              </label>
+              <select id="velFluid">
+                <option value="water" data-i18n="fluidWater">آب (Water)</option>
+                <option value="crude" selected data-i18n="fluidCrude">نفت خام (Crude Oil)</option>
+                <option value="gas" data-i18n="fluidGas">گاز طبیعی (Natural Gas)</option>
+                <option value="gasoline" data-i18n="fluidGasoline">بنزین (Gasoline)</option>
+                <option value="diesel" data-i18n="fluidDiesel">دیزل (Diesel)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="velFlowRate">
+                <span data-i18n="velFlowRateLabel">دبی</span>
+                <small data-i18n="unitM3h">(m³/h)</small>
+              </label>
+              <input type="number" id="velFlowRate" placeholder="500" min="0" step="0.1" value="500" />
+            </div>
+            <div class="form-field">
+              <label for="velInnerDiameter">
+                <span data-i18n="velInnerDiameterLabel">قطر داخلی</span>
+                <small data-i18n="unitMM">(mm)</small>
+              </label>
+              <input type="number" id="velInnerDiameter" placeholder="387.4" min="0" step="0.1" value="387.4" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcVelocity()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultVelocity">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-alert" id="velocityAlert">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="velocityAlertText"></span>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resVelocity2">سرعت سیال</div>
+                <div class="result-item-value" id="resVelocity2">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resReynolds2">عدد رینولدز</div>
+                <div class="result-item-value info" id="resReynolds2">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resFlowRegime2">رژیم جریان</div>
+                <div class="result-item-value success" id="resFlowRegime2">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول Darcy-Weisbach با ضریب اصطکاک Colebrook-White است. برای طراحی نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- پنل قدرت پمپ -->
+        <div class="calc-panel" id="panel-pump">
+
+          <div class="panel-intro">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="panel-intro-text" data-i18n="pumpIntro">
+              قدرت پمپ بر اساس دبی، ارتفاع کل و بازدهی پمپ محاسبه می‌شود. ارتفاع کل شامل ارتفاع استاتیکی، افت اصطکاکی و افت‌های موضعی است.
+            </div>
+          </div>
+
+          <div class="calc-form">
+            <div class="form-field">
+              <label for="pumpFlowRate">
+                <span data-i18n="pumpFlowRateLabel">دبی</span>
+                <small data-i18n="unitM3h">(m³/h)</small>
+              </label>
+              <input type="number" id="pumpFlowRate" placeholder="500" min="0" step="0.1" value="500" />
+            </div>
+            <div class="form-field">
+              <label for="pumpHead">
+                <span data-i18n="pumpHeadLabel">ارتفاع کل</span>
+                <small data-i18n="unitMeter">(متر)</small>
+              </label>
+              <input type="number" id="pumpHead" placeholder="150" min="0" step="0.1" value="150" />
+            </div>
+            <div class="form-field">
+              <label for="pumpFluid">
+                <span data-i18n="pumpFluidLabel">نوع سیال</span>
+              </label>
+              <select id="pumpFluid">
+                <option value="water" data-i18n="fluidWater">آب (Water)</option>
+                <option value="crude" selected data-i18n="fluidCrude">نفت خام (Crude Oil)</option>
+                <option value="gasoline" data-i18n="fluidGasoline">بنزین (Gasoline)</option>
+                <option value="diesel" data-i18n="fluidDiesel">دیزل (Diesel)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pumpEfficiency">
+                <span data-i18n="pumpEfficiencyLabel">بازدهی پمپ</span>
+                <small data-i18n="unitPercent">(%)</small>
+              </label>
+              <input type="number" id="pumpEfficiency" placeholder="75" min="1" max="100" step="1" value="75" />
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="calcPump()">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+            <span data-i18n="calcBtn">محاسبه</span>
+          </button>
+
+          <div class="calc-result" id="resultPump">
+            <div class="result-header">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <h4 data-i18n="resultTitle">نتیجه محاسبه</h4>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resHydraulicPower">قدرت هیدرولیکی</div>
+                <div class="result-item-value" id="resHydraulicPower">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resShaftPower">قدرت محور پمپ</div>
+                <div class="result-item-value highlight" id="resShaftPower">-</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label" data-i18n="resMotorPower">قدرت موتور پیشنهادی</div>
+                <div class="result-item-value success" id="resMotorPower">-</div>
+              </div>
+            </div>
+            <div class="result-note" data-i18n="resultNote">
+              ⚠️ این محاسبه بر اساس فرمول Darcy-Weisbach با ضریب اصطکاک Colebrook-White است. برای طراحی نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- جدول مرجع قطر لوله -->
+      <div class="pipe-size-wrapper reveal">
+        <div class="pipe-size-title">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+          <span data-i18n="pipeSizeTitle">جدول مرجع قطر لوله‌های فولادی (Schedule 40)</span>
+        </div>
+        <table class="pipe-size-table">
+          <thead>
+            <tr>
+              <th data-i18n="colNPS">NPS (اینچ)</th>
+              <th data-i18n="colOD">قطر خارجی (mm)</th>
+              <th data-i18n="colID">قطر داخلی (mm)</th>
+              <th data-i18n="colWall">ضخامت (mm)</th>
+              <th data-i18n="colFlow">دبی توصیه‌شده (m³/h)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>۴"</td>
+              <td>۱۱۴.۳</td>
+              <td>۱۰۲.۳</td>
+              <td>۶.۰</td>
+              <td>۲۰ - ۵۰</td>
+            </tr>
+            <tr>
+              <td>۶"</td>
+              <td>۱۶۸.۳</td>
+              <td>۱۵۴.۱</td>
+              <td>۷.۱</td>
+              <td>۵۰ - ۱۲۰</td>
+            </tr>
+            <tr>
+              <td>۸"</td>
+              <td>۲۱۹.۱</td>
+              <td>۲۰۲.۷</td>
+              <td>۸.۲</td>
+              <td>۱۲۰ - ۲۵۰</td>
+            </tr>
+            <tr>
+              <td>۱۰"</td>
+              <td>۲۷۳.۰</td>
+              <td>۲۵۴.۵</td>
+              <td>۹.۳</td>
+              <td>۲۵۰ - ۴۵۰</td>
+            </tr>
+            <tr>
+              <td>۱۲"</td>
+              <td>۳۲۳.۹</td>
+              <td>۳۰۳.۴</td>
+              <td>۱۰.۳</td>
+              <td>۴۵۰ - ۷۵۰</td>
+            </tr>
+            <tr>
+              <td>۱۶"</td>
+              <td>۴۰۶.۴</td>
+              <td>۳۸۷.۴</td>
+              <td>۹.۵</td>
+              <td>۷۵۰ - ۱۵۰۰</td>
+            </tr>
+            <tr>
+              <td>۲۰"</td>
+              <td>۵۰۸.۰</td>
+              <td>۴۸۸.۹</td>
+              <td>۹.۵</td>
+              <td>۱۵۰۰ - ۲۸۰۰</td>
+            </tr>
+            <tr>
+              <td>۲۴"</td>
+              <td>۶۱۰.۰</td>
+              <td>۵۹۰.۶</td>
+              <td>۹.۵</td>
+              <td>۲۸۰۰ - ۴۸۰۰</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       راهنما
+       ============================================================ -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="helpEyebrow">راهنما</span>
+        <h2 class="section-title" data-i18n="helpTitle">چگونه از این ابزار استفاده کنم؟</h2>
+        <p class="section-desc" data-i18n="helpDesc">
+          در سه گام ساده، محاسبات خطوط انتقال خود را انجام دهید.
+        </p>
+      </div>
+
+      <div class="help-grid">
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h4 data-i18n="help1Title">گام ۱: انتخاب نوع محاسبه</h4>
+          <p data-i18n="help1Desc">از بین تب‌های افت فشار، قطر بهینه، سرعت و رینولدز یا قدرت پمپ، یکی را انتخاب کنید.</p>
+        </div>
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4"/><polyline points="9 11 12 14 15 11"/><line x1="12" y1="2" x2="12" y2="14"/></svg>
+          </div>
+          <h4 data-i18n="help2Title">گام ۲: وارد کردن مشخصات خط</h4>
+          <p data-i18n="help2Desc">دبی، قطر، طول، نوع سیال و سایر پارامترها را وارد کنید. می‌توانید از جدول مرجع قطر لوله استفاده کنید.</p>
+        </div>
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4 data-i18n="help3Title">گام ۳: دریافت نتیجه</h4>
+          <p data-i18n="help3Desc">پس از محاسبه، نتایج شامل افت فشار، رژیم جریان و توصیه‌های طراحی را ببینید.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">نیاز به طراحی تخصصی خطوط انتقال دارید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          تیم مهندسی ما آماده طراحی، محاسبه و اجرای خطوط انتقال نفت و گاز طبق استانداردهای ASME B31.4 و B31.8 است.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">درخواست طراحی تخصصی</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="tools.html" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">سایر ابزارها</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "محاسبات خطوط انتقال | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadPipeline: "محاسبات خطوط",
+        heroBadge: "ابزار تخصصی ۰۳",
+        heroTitle1: "محاسبات",
+        heroTitle2: " خطوط انتقال",
+        heroDesc: "محاسبه افت فشار، قطر بهینه لوله، ضخامت جدار، سرعت سیال، عدد رینولدز و انتخاب پمپ یا کمپرسور مناسب — طبق استانداردهای ASME B31.4 و B31.8.",
+        heroF1: "افت فشار Darcy-Weisbach",
+        heroF2: "قطر بهینه لوله",
+        heroF3: "عدد رینولدز و رژیم جریان",
+
+        tabDrop: "افت فشار",
+        tabDiameter: "قطر بهینه",
+        tabVelocity: "سرعت و رینولدز",
+        tabPump: "قدرت پمپ",
+
+        dropIntro: "افت فشار در خط لوله بر اساس فرمول Darcy-Weisbach محاسبه می‌شود. برای محاسبه دقیق، دبی، قطر داخلی، طول، چگالی و ویسکوزیته سیال را وارد کنید.",
+        dropFluidLabel: "نوع سیال",
+        dropFlowRateLabel: "دبی",
+        dropInnerDiameterLabel: "قطر داخلی لوله",
+        dropLengthLabel: "طول خط",
+        dropRoughnessLabel: "زبری لوله",
+
+        diameterIntro: "قطر بهینه لوله، قطری است که در آن مجموع هزینه‌های سرمایه‌گذاری و هزینه‌های پمپاژ در طول عمر پروژه کمینه باشد. سرعت اقتصادی معمولاً بین ۱ تا ۳ m/s است.",
+        diaFlowRateLabel: "دبی طراحی",
+        diaVelocityLabel: "سرعت اقتصادی هدف",
+
+        velocityIntro: "عدد رینولدز، رژیم جریان را تعیین می‌کند: کمتر از ۲۰۰۰ آرام، بین ۲۰۰۰ تا ۴۰۰۰ گذرا و بیشتر از ۴۰۰۰ متلاطم. سرعت توصیه شده برای مایعات ۱ تا ۳ m/s و برای گازها ۱۰ تا ۲۰ m/s است.",
+        velFluidLabel: "نوع سیال",
+        velFlowRateLabel: "دبی",
+        velInnerDiameterLabel: "قطر داخلی",
+
+        pumpIntro: "قدرت پمپ بر اساس دبی، ارتفاع کل و بازدهی پمپ محاسبه می‌شود. ارتفاع کل شامل ارتفاع استاتیکی، افت اصطکاکی و افت‌های موضعی است.",
+        pumpFlowRateLabel: "دبی",
+        pumpHeadLabel: "ارتفاع کل",
+        pumpFluidLabel: "نوع سیال",
+        pumpEfficiencyLabel: "بازدهی پمپ",
+
+        fluidWater: "آب (Water)",
+        fluidCrude: "نفت خام (Crude Oil)",
+        fluidGas: "گاز طبیعی (Natural Gas)",
+        fluidGasoline: "بنزین (Gasoline)",
+        fluidDiesel: "دیزل (Diesel)",
+
+        pipeSizeTitle: "جدول مرجع قطر لوله‌های فولادی (Schedule 40)",
+        colNPS: "NPS (اینچ)",
+        colOD: "قطر خارجی (mm)",
+        colID: "قطر داخلی (mm)",
+        colWall: "ضخامت (mm)",
+        colFlow: "دبی توصیه‌شده (m³/h)",
+
+        helpEyebrow: "راهنما",
+        helpTitle: "چگونه از این ابزار استفاده کنم؟",
+        helpDesc: "در سه گام ساده، محاسبات خطوط انتقال خود را انجام دهید.",
+        help1Title: "گام ۱: انتخاب نوع محاسبه",
+        help1Desc: "از بین تب‌های افت فشار، قطر بهینه، سرعت و رینولدز یا قدرت پمپ، یکی را انتخاب کنید.",
+        help2Title: "گام ۲: وارد کردن مشخصات خط",
+        help2Desc: "دبی، قطر، طول، نوع سیال و سایر پارامترها را وارد کنید. می‌توانید از جدول مرجع قطر لوله استفاده کنید.",
+        help3Title: "گام ۳: دریافت نتیجه",
+        help3Desc: "پس از محاسبه، نتایج شامل افت فشار، رژیم جریان و توصیه‌های طراحی را ببینید.",
+
+        unitM3h: "(m³/h)",
+        unitMM: "(mm)",
+        unitMeter: "(متر)",
+        unitMs: "(m/s)",
+        unitPercent: "(%)",
+
+        calcBtn: "محاسبه",
+        resultTitle: "نتیجه محاسبه",
+        resVelocity: "سرعت سیال",
+        resVelocity2: "سرعت سیال",
+        resReynolds: "عدد رینولدز",
+        resReynolds2: "عدد رینولدز",
+        resFrictionFactor: "ضریب اصطکاک",
+        resHeadLoss: "افت هد",
+        resPressureDrop: "افت فشار",
+        resFlowRegime: "رژیم جریان",
+        resFlowRegime2: "رژیم جریان",
+        resTheoreticalDiameter: "قطر تئوری",
+        resNominalDiameter: "قطر اسمی پیشنهادی",
+        resActualVelocity: "سرعت واقعی",
+        resHydraulicPower: "قدرت هیدرولیکی",
+        resShaftPower: "قدرت محور پمپ",
+        resMotorPower: "قدرت موتور پیشنهادی",
+        resultNote: "⚠️ این محاسبه بر اساس فرمول Darcy-Weisbach با ضریب اصطکاک Colebrook-White است. برای طراحی نهایی، باید توسط مهندس دارای صلاحیت بررسی شود.",
+
+        flowLaminar: "آرام (Laminar)",
+        flowTransitional: "گذرا (Transitional)",
+        flowTurbulent: "متلاطم (Turbulent)",
+
+        velocityGood: "سرعت در محدوده توصیه‌شده است.",
+        velocityHigh: "سرعت بالاتر از حد توصیه‌شده است — احتمال فرسایش و افت فشار زیاد.",
+        velocityLow: "سرعت پایین‌تر از حد اقتصادی است — ممکن است هزینه سرمایه‌گذاری بالا برود.",
+
+        finalCtaTitle: "نیاز به طراحی تخصصی خطوط انتقال دارید؟",
+        finalCtaDesc: "تیم مهندسی ما آماده طراحی، محاسبه و اجرای خطوط انتقال نفت و گاز طبق استانداردهای ASME B31.4 و B31.8 است.",
+        finalCtaBtn1: "درخواست طراحی تخصصی",
+        finalCtaBtn2: "سایر ابزارها",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Pipeline Calculations | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadPipeline: "Pipeline Calculations",
+        heroBadge: "Specialized Tool 03",
+        heroTitle1: "Pipeline",
+        heroTitle2: " Calculations",
+        heroDesc: "Calculate pressure drop, optimal pipe diameter, wall thickness, fluid velocity, Reynolds number, and proper pump or compressor selection — per ASME B31.4 and B31.8 standards.",
+        heroF1: "Darcy-Weisbach pressure drop",
+        heroF2: "Optimal pipe diameter",
+        heroF3: "Reynolds number and flow regime",
+
+        tabDrop: "Pressure Drop",
+        tabDiameter: "Optimal Diameter",
+        tabVelocity: "Velocity & Reynolds",
+        tabPump: "Pump Power",
+
+        dropIntro: "Pressure drop in a pipeline is calculated using the Darcy-Weisbach formula. For accurate calculation, enter flow rate, inner diameter, length, density, and viscosity of the fluid.",
+        dropFluidLabel: "Fluid Type",
+        dropFlowRateLabel: "Flow Rate",
+        dropInnerDiameterLabel: "Pipe Inner Diameter",
+        dropLengthLabel: "Line Length",
+        dropRoughnessLabel: "Pipe Roughness",
+
+        diameterIntro: "The optimal pipe diameter is the one at which the sum of investment costs and pumping costs over the project life is minimized. Economic velocity is usually between 1 and 3 m/s.",
+        diaFlowRateLabel: "Design Flow Rate",
+        diaVelocityLabel: "Target Economic Velocity",
+
+        velocityIntro: "Reynolds number determines the flow regime: below 2000 laminar, between 2000 and 4000 transitional, and above 4000 turbulent. Recommended velocity for liquids is 1 to 3 m/s and for gases 10 to 20 m/s.",
+        velFluidLabel: "Fluid Type",
+        velFlowRateLabel: "Flow Rate",
+        velInnerDiameterLabel: "Inner Diameter",
+
+        pumpIntro: "Pump power is calculated based on flow rate, total head, and pump efficiency. Total head includes static head, friction loss, and minor losses.",
+        pumpFlowRateLabel: "Flow Rate",
+        pumpHeadLabel: "Total Head",
+        pumpFluidLabel: "Fluid Type",
+        pumpEfficiencyLabel: "Pump Efficiency",
+
+        fluidWater: "Water",
+        fluidCrude: "Crude Oil",
+        fluidGas: "Natural Gas",
+        fluidGasoline: "Gasoline",
+        fluidDiesel: "Diesel",
+
+        pipeSizeTitle: "Steel Pipe Size Reference Table (Schedule 40)",
+        colNPS: "NPS (inch)",
+        colOD: "Outer Diameter (mm)",
+        colID: "Inner Diameter (mm)",
+        colWall: "Wall Thickness (mm)",
+        colFlow: "Recommended Flow (m³/h)",
+
+        helpEyebrow: "Guide",
+        helpTitle: "How to Use This Tool?",
+        helpDesc: "In three simple steps, perform your pipeline calculations.",
+        help1Title: "Step 1: Choose Calculation Type",
+        help1Desc: "Choose one from the Pressure Drop, Optimal Diameter, Velocity & Reynolds, or Pump Power tabs.",
+        help2Title: "Step 2: Enter Line Specifications",
+        help2Desc: "Enter flow rate, diameter, length, fluid type, and other parameters. You can use the pipe size reference table.",
+        help3Title: "Step 3: Get Results",
+        help3Desc: "After calculation, view results including pressure drop, flow regime, and design recommendations.",
+
+        unitM3h: "(m³/h)",
+        unitMM: "(mm)",
+        unitMeter: "(m)",
+        unitMs: "(m/s)",
+        unitPercent: "(%)",
+
+        calcBtn: "Calculate",
+        resultTitle: "Calculation Result",
+        resVelocity: "Fluid Velocity",
+        resVelocity2: "Fluid Velocity",
+        resReynolds: "Reynolds Number",
+        resReynolds2: "Reynolds Number",
+        resFrictionFactor: "Friction Factor",
+        resHeadLoss: "Head Loss",
+        resPressureDrop: "Pressure Drop",
+        resFlowRegime: "Flow Regime",
+        resFlowRegime2: "Flow Regime",
+        resTheoreticalDiameter: "Theoretical Diameter",
+        resNominalDiameter: "Suggested Nominal Diameter",
+        resActualVelocity: "Actual Velocity",
+        resHydraulicPower: "Hydraulic Power",
+        resShaftPower: "Pump Shaft Power",
+        resMotorPower: "Suggested Motor Power",
+        resultNote: "⚠️ This calculation is based on the Darcy-Weisbach formula with the Colebrook-White friction factor. For final design, it must be reviewed by a qualified engineer.",
+
+        flowLaminar: "Laminar",
+        flowTransitional: "Transitional",
+        flowTurbulent: "Turbulent",
+
+        velocityGood: "Velocity is within the recommended range.",
+        velocityHigh: "Velocity is above the recommended limit — risk of erosion and high pressure drop.",
+        velocityLow: "Velocity is below the economic limit — capital cost may be higher.",
+
+        finalCtaTitle: "Need Specialized Pipeline Design?",
+        finalCtaDesc: "Our engineering team is ready to design, calculate, and execute oil and gas pipelines per ASME B31.4 and B31.8 standards.",
+        finalCtaBtn1: "Request Specialized Design",
+        finalCtaBtn2: "Other Tools",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    /* ============================================================
+       دیتابیس خواص سیالات
+       ============================================================ */
+    const fluidProperties = {
+      water: { density: 998, viscosity: 0.001, name: 'water' },
+      crude: { density: 870, viscosity: 0.010, name: 'crude' },
+      gas: { density: 0.7, viscosity: 0.000011, name: 'gas' },
+      gasoline: { density: 740, viscosity: 0.0006, name: 'gasoline' },
+      diesel: { density: 840, viscosity: 0.003, name: 'diesel' }
+    };
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      updateAllDisplays();
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       توابع کمکی اعداد
+       ============================================================ */
+    function toFa(num) {
+      const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(num).split('').map(d => faDigits[parseInt(d)] || d).join('');
+    }
+
+    function formatNumber(num, decimals = 0) {
+      if (isNaN(num) || !isFinite(num)) return '0';
+      const fixed = Number(num).toFixed(decimals);
+      const parts = fixed.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.');
+    }
+
+    function formatDisplay(num, decimals = 0) {
+      const formatted = formatNumber(num, decimals);
+      return currentLang === 'fa' ? toFa(formatted) : formatted;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       تب‌های محاسبه
+       ============================================================ */
+    const calcTabs = document.querySelectorAll('.calc-tab');
+    const calcPanels = document.querySelectorAll('.calc-panel');
+
+    calcTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabName = tab.dataset.tab;
+        calcTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        calcPanels.forEach(p => p.classList.remove('active'));
+        document.getElementById('panel-' + tabName).classList.add('active');
+      });
+    });
+
+    /* ============================================================
+       محاسبه ضریب اصطکاک (Colebrook-White)
+       ============================================================ */
+    function calcFrictionFactor(reynolds, relativeRoughness) {
+      if (reynolds < 2000) {
+        /* جریان آرام: f = 64 / Re */
+        return 64 / reynolds;
+      }
+      /* Colebrook-White با تکرار */
+      let f = 0.02;
+      for (let i = 0; i < 20; i++) {
+        const left = -2 * Math.log10((relativeRoughness / 3.7) + (2.51 / (reynolds * Math.sqrt(f))));
+        const newF = 1 / (left * left);
+        if (Math.abs(newF - f) < 1e-6) break;
+        f = newF;
+      }
+      return f;
+    }
+
+    /* ============================================================
+       محاسبه افت فشار
+       ============================================================ */
+    let lastDropResult = null;
+
+    function calcDrop() {
+      const fluidKey = document.getElementById('dropFluid').value;
+      const flowRate = parseFloat(document.getElementById('dropFlowRate').value) || 0;
+      const innerDiameterMM = parseFloat(document.getElementById('dropInnerDiameter').value) || 0;
+      const length = parseFloat(document.getElementById('dropLength').value) || 0;
+      const roughnessMM = parseFloat(document.getElementById('dropRoughness').value) || 0.045;
+
+      if (flowRate <= 0 || innerDiameterMM <= 0 || length <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً دبی، قطر و طول را وارد کنید.' : 'Please enter flow rate, diameter, and length.');
+        return;
+      }
+
+      const fluid = fluidProperties[fluidKey];
+      const innerDiameterM = innerDiameterMM / 1000;
+      const areaM2 = Math.PI * (innerDiameterM / 2) ** 2;
+      const flowRateM3s = flowRate / 3600;
+
+      /* سرعت سیال */
+      const velocity = flowRateM3s / areaM2;
+
+      /* عدد رینولدز */
+      const reynolds = (fluid.density * velocity * innerDiameterM) / fluid.viscosity;
+
+      /* زبری نسبی */
+      const relativeRoughness = roughnessMM / innerDiameterMM;
+
+      /* ضریب اصطکاک */
+      const frictionFactor = calcFrictionFactor(reynolds, relativeRoughness);
+
+      /* افت هد (Darcy-Weisbach) */
+      const g = 9.81;
+      const headLoss = frictionFactor * (length / innerDiameterM) * (velocity ** 2 / (2 * g));
+
+      /* افت فشار */
+      const pressureDropPa = fluid.density * g * headLoss;
+      const pressureDropBar = pressureDropPa / 100000;
+
+      /* رژیم جریان */
+      let regime;
+      if (reynolds < 2000) regime = i18n[currentLang].flowLaminar;
+      else if (reynolds < 4000) regime = i18n[currentLang].flowTransitional;
+      else regime = i18n[currentLang].flowTurbulent;
+
+      lastDropResult = {
+        velocity, reynolds, frictionFactor, headLoss, pressureDropBar, regime
+      };
+
+      /* نمایش نتایج */
+      const resultEl = document.getElementById('resultDrop');
+      document.getElementById('resVelocity').textContent = formatDisplay(velocity, 2) + ' m/s';
+      document.getElementById('resReynolds').textContent = formatDisplay(reynolds, 0);
+      document.getElementById('resFrictionFactor').textContent = formatDisplay(frictionFactor, 4);
+      document.getElementById('resHeadLoss').textContent = formatDisplay(headLoss, 2) + ' m';
+      document.getElementById('resPressureDrop').textContent = formatDisplay(pressureDropBar, 2) + ' bar';
+      document.getElementById('resFlowRegime').textContent = regime;
+
+      /* هشدار سرعت */
+      const alertEl = document.getElementById('dropAlert');
+      const alertText = document.getElementById('dropAlertText');
+      alertEl.className = 'result-alert';
+
+      const isGas = fluidKey === 'gas';
+      const velMin = isGas ? 10 : 1;
+      const velMax = isGas ? 20 : 3;
+
+      if (velocity < velMin) {
+        alertEl.classList.add('warning');
+        alertText.textContent = i18n[currentLang].velocityLow;
+      } else if (velocity > velMax) {
+        alertEl.classList.add('danger');
+        alertText.textContent = i18n[currentLang].velocityHigh;
+      } else {
+        alertEl.classList.add('success');
+        alertText.textContent = i18n[currentLang].velocityGood;
+      }
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       محاسبه قطر بهینه
+       ============================================================ */
+    let lastDiameterResult = null;
+
+    function calcDiameter() {
+      const flowRate = parseFloat(document.getElementById('diaFlowRate').value) || 0;
+      const targetVelocity = parseFloat(document.getElementById('diaVelocity').value) || 1.5;
+
+      if (flowRate <= 0 || targetVelocity <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً دبی و سرعت هدف را وارد کنید.' : 'Please enter flow rate and target velocity.');
+        return;
+      }
+
+      const flowRateM3s = flowRate / 3600;
+
+      /* D = sqrt(4Q / (π × V)) */
+      const theoreticalDiameterM = Math.sqrt((4 * flowRateM3s) / (Math.PI * targetVelocity));
+      const theoreticalDiameterMM = theoreticalDiameterM * 1000;
+
+      /* نزدیک‌ترین قطر اسمی */
+      const nominalSizes = [50, 80, 100, 150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800];
+      const nominalMM = nominalSizes.find(s => s >= theoreticalDiameterMM) || 800;
+
+      /* سرعت واقعی با قطر اسمی */
+      const nominalM = nominalMM / 1000;
+      const nominalArea = Math.PI * (nominalM / 2) ** 2;
+      const actualVelocity = flowRateM3s / nominalArea;
+
+      lastDiameterResult = { theoreticalDiameterMM, nominalMM, actualVelocity };
+
+      const resultEl = document.getElementById('resultDiameter');
+      document.getElementById('resTheoreticalDiameter').textContent = formatDisplay(theoreticalDiameterMM, 1) + ' mm';
+      document.getElementById('resNominalDiameter').textContent = formatDisplay(nominalMM, 0) + ' mm (' + formatDisplay(nominalMM / 25.4, 1) + '")';
+      document.getElementById('resActualVelocity').textContent = formatDisplay(actualVelocity, 2) + ' m/s';
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       محاسبه سرعت و رینولدز
+       ============================================================ */
+    let lastVelocityResult = null;
+
+    function calcVelocity() {
+      const fluidKey = document.getElementById('velFluid').value;
+      const flowRate = parseFloat(document.getElementById('velFlowRate').value) || 0;
+      const innerDiameterMM = parseFloat(document.getElementById('velInnerDiameter').value) || 0;
+
+      if (flowRate <= 0 || innerDiameterMM <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً دبی و قطر را وارد کنید.' : 'Please enter flow rate and diameter.');
+        return;
+      }
+
+      const fluid = fluidProperties[fluidKey];
+      const innerDiameterM = innerDiameterMM / 1000;
+      const areaM2 = Math.PI * (innerDiameterM / 2) ** 2;
+      const flowRateM3s = flowRate / 3600;
+
+      const velocity = flowRateM3s / areaM2;
+      const reynolds = (fluid.density * velocity * innerDiameterM) / fluid.viscosity;
+
+      let regime;
+      if (reynolds < 2000) regime = i18n[currentLang].flowLaminar;
+      else if (reynolds < 4000) regime = i18n[currentLang].flowTransitional;
+      else regime = i18n[currentLang].flowTurbulent;
+
+      lastVelocityResult = { velocity, reynolds, regime, fluidKey };
+
+      const resultEl = document.getElementById('resultVelocity');
+      document.getElementById('resVelocity2').textContent = formatDisplay(velocity, 2) + ' m/s';
+      document.getElementById('resReynolds2').textContent = formatDisplay(reynolds, 0);
+      document.getElementById('resFlowRegime2').textContent = regime;
+
+      /* هشدار */
+      const alertEl = document.getElementById('velocityAlert');
+      const alertText = document.getElementById('velocityAlertText');
+      alertEl.className = 'result-alert';
+
+      const isGas = fluidKey === 'gas';
+      const velMin = isGas ? 10 : 1;
+      const velMax = isGas ? 20 : 3;
+
+      if (velocity < velMin) {
+        alertEl.classList.add('warning');
+        alertText.textContent = i18n[currentLang].velocityLow;
+      } else if (velocity > velMax) {
+        alertEl.classList.add('danger');
+        alertText.textContent = i18n[currentLang].velocityHigh;
+      } else {
+        alertEl.classList.add('success');
+        alertText.textContent = i18n[currentLang].velocityGood;
+      }
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       محاسبه قدرت پمپ
+       ============================================================ */
+    let lastPumpResult = null;
+
+    function calcPump() {
+      const flowRate = parseFloat(document.getElementById('pumpFlowRate').value) || 0;
+      const head = parseFloat(document.getElementById('pumpHead').value) || 0;
+      const fluidKey = document.getElementById('pumpFluid').value;
+      const efficiency = parseFloat(document.getElementById('pumpEfficiency').value) || 75;
+
+      if (flowRate <= 0 || head <= 0) {
+        alert(currentLang === 'fa' ? 'لطفاً دبی و ارتفاع را وارد کنید.' : 'Please enter flow rate and head.');
+        return;
+      }
+
+      const fluid = fluidProperties[fluidKey];
+      const flowRateM3s = flowRate / 3600;
+      const g = 9.81;
+      const eff = efficiency / 100;
+
+      /* قدرت هیدرولیکی (W) = ρ × g × Q × H */
+      const hydraulicPowerW = fluid.density * g * flowRateM3s * head;
+      const hydraulicPowerKW = hydraulicPowerW / 1000;
+
+      /* قدرت محور پمپ */
+      const shaftPowerKW = hydraulicPowerKW / eff;
+
+      /* قدرت موتور پیشنهادی (با ۱۵٪ حاشیه) */
+      const motorPowerKW = shaftPowerKW * 1.15;
+
+      lastPumpResult = { hydraulicPowerKW, shaftPowerKW, motorPowerKW };
+
+      const resultEl = document.getElementById('resultPump');
+      document.getElementById('resHydraulicPower').textContent = formatDisplay(hydraulicPowerKW, 2) + ' kW';
+      document.getElementById('resShaftPower').textContent = formatDisplay(shaftPowerKW, 2) + ' kW';
+      document.getElementById('resMotorPower').textContent = formatDisplay(motorPowerKW, 2) + ' kW';
+
+      resultEl.classList.add('show');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ============================================================
+       به‌روزرسانی نمایش‌ها هنگام تغییر زبان
+       ============================================================ */
+    function updateAllDisplays() {
+      if (lastDropResult) {
+        document.getElementById('resVelocity').textContent = formatDisplay(lastDropResult.velocity, 2) + ' m/s';
+        document.getElementById('resReynolds').textContent = formatDisplay(lastDropResult.reynolds, 0);
+        document.getElementById('resFrictionFactor').textContent = formatDisplay(lastDropResult.frictionFactor, 4);
+        document.getElementById('resHeadLoss').textContent = formatDisplay(lastDropResult.headLoss, 2) + ' m';
+        document.getElementById('resPressureDrop').textContent = formatDisplay(lastDropResult.pressureDropBar, 2) + ' bar';
+        document.getElementById('resFlowRegime').textContent = lastDropResult.regime;
+      }
+      if (lastDiameterResult) {
+        document.getElementById('resTheoreticalDiameter').textContent = formatDisplay(lastDiameterResult.theoreticalDiameterMM, 1) + ' mm';
+        document.getElementById('resNominalDiameter').textContent = formatDisplay(lastDiameterResult.nominalMM, 0) + ' mm';
+        document.getElementById('resActualVelocity').textContent = formatDisplay(lastDiameterResult.actualVelocity, 2) + ' m/s';
+      }
+      if (lastVelocityResult) {
+        document.getElementById('resVelocity2').textContent = formatDisplay(lastVelocityResult.velocity, 2) + ' m/s';
+        document.getElementById('resReynolds2').textContent = formatDisplay(lastVelocityResult.reynolds, 0);
+        document.getElementById('resFlowRegime2').textContent = lastVelocityResult.regime;
+      }
+      if (lastPumpResult) {
+        document.getElementById('resHydraulicPower').textContent = formatDisplay(lastPumpResult.hydraulicPowerKW, 2) + ' kW';
+        document.getElementById('resShaftPower').textContent = formatDisplay(lastPumpResult.shaftPowerKW, 2) + ' kW';
+        document.getElementById('resMotorPower').textContent = formatDisplay(lastPumpResult.motorPowerKW, 2) + ' kW';
+      }
+    }
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => revealElements.forEach(el => el.classList.add('visible')));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

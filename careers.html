@@ -1,0 +1,2393 @@
+<!--
+  نام صفحه: careers.html - فرصت‌های شغلی
+  توضیح: هاب اصلی فرصت‌های شغلی داخلی و بین‌المللی صنعت نفت و گاز
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، جستجو و فیلتر، دسته‌بندی، کارت‌های شغلی، آمار، CTA
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="فرصت‌های شغلی نفت و گاز — داخلی و بین‌المللی، پیمانکاری، مهندسی و مدیریت" />
+  <title>فرصت‌های شغلی | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --purple: #8e44ad;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه
+       ============================================================ */
+    .page-hero {
+      position: relative;
+      padding: 80px 0 100px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #1e4a6f 100%);
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-inner { position: relative; z-index: 3; text-align: center; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 20px;
+      letter-spacing: -0.4px;
+    }
+
+    .page-hero h1 .highlight { color: var(--accent); }
+
+    .page-hero p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 720px; margin: 0 auto 32px;
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .page-hero p { line-height: 1.75; }
+
+    .hero-quick-stats {
+      display: flex; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .quick-stat {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 4px;
+      position: relative;
+    }
+
+    .quick-stat:not(:last-child)::after {
+      content: "";
+      position: absolute; top: 20%;
+      left: -20px;
+      width: 1px; height: 60%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    html[lang="en"] .quick-stat:not(:last-child)::after {
+      left: auto; right: -20px;
+    }
+
+    .quick-stat-num {
+      font-size: 26px; font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .quick-stat-label {
+      font-size: 12.5px;
+      color: rgba(236, 240, 241, 0.75);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg-card); }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 50px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       مسیرهای شغلی (کارت‌های بزرگ)
+       ============================================================ */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+      margin-bottom: 50px;
+    }
+
+    .path-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 30px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .path-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: var(--border);
+      transition: background var(--transition);
+    }
+
+    .path-card.domestic::before {
+      background: linear-gradient(90deg, var(--info), #2980b9);
+    }
+    .path-card.international::before {
+      background: linear-gradient(90deg, var(--success), #138d75);
+    }
+    .path-card.remote::before {
+      background: linear-gradient(90deg, var(--purple), #6c3483);
+    }
+
+    .path-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(243, 156, 18, 0.35);
+    }
+
+    .path-icon {
+      width: 66px; height: 66px;
+      border-radius: 17px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+      transition: transform 0.4s ease;
+    }
+
+    .path-card:hover .path-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .path-icon svg {
+      width: 32px; height: 32px;
+      stroke-width: 1.7; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .path-card.domestic .path-icon { background: rgba(52, 152, 219, 0.1); }
+    .path-card.domestic .path-icon svg { stroke: var(--info); }
+    .path-card.international .path-icon { background: rgba(22, 160, 133, 0.1); }
+    .path-card.international .path-icon svg { stroke: var(--success); }
+    .path-card.remote .path-icon { background: rgba(142, 68, 173, 0.1); }
+    .path-card.remote .path-icon svg { stroke: var(--purple); }
+
+    .path-card h3 {
+      font-size: 22px; font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .path-card > p {
+      font-size: 14.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    html[lang="en"] .path-card > p { line-height: 1.7; }
+
+    .path-features {
+      display: flex; flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .path-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .path-feature svg {
+      width: 16px; height: 16px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .path-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px;
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-radius: var(--radius);
+      font-size: 14px; font-weight: 700;
+      align-self: flex-start;
+      transition: all var(--transition);
+    }
+
+    .path-link:hover {
+      background: var(--accent);
+      color: var(--primary);
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.3);
+    }
+
+    .path-link svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .path-link svg { transform: rotate(180deg); }
+
+    /* ============================================================
+       جستجو و فیلتر
+       ============================================================ */
+    .search-filter-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box svg {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      width: 20px; height: 20px;
+      stroke: var(--text-light); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    html[lang="en"] .search-box svg { right: auto; left: 16px; }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 46px 13px 16px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    html[lang="en"] .search-input { padding: 13px 16px 13px 46px; }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.12);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 10px 18px;
+      border-radius: 100px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 13px; font-weight: 600;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-color: var(--primary);
+    }
+
+    .filter-chip svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       کارت‌های شغلی
+       ============================================================ */
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .job-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .job-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: var(--border);
+      transition: background var(--transition);
+    }
+
+    .job-card.domestic::before { background: linear-gradient(90deg, var(--info), #2980b9); }
+    .job-card.international::before { background: linear-gradient(90deg, var(--success), #138d75); }
+    .job-card.remote::before { background: linear-gradient(90deg, var(--purple), #6c3483); }
+
+    .job-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.35);
+    }
+
+    .job-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .job-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .job-card:hover .job-icon {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .job-icon svg {
+      width: 26px; height: 26px;
+      stroke-width: 1.8; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .job-card.domestic .job-icon { background: rgba(52, 152, 219, 0.1); }
+    .job-card.domestic .job-icon svg { stroke: var(--info); }
+    .job-card.international .job-icon { background: rgba(22, 160, 133, 0.1); }
+    .job-card.international .job-icon svg { stroke: var(--success); }
+    .job-card.remote .job-icon { background: rgba(142, 68, 173, 0.1); }
+    .job-card.remote .job-icon svg { stroke: var(--purple); }
+
+    .job-meta-top {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .job-type-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      width: fit-content;
+    }
+
+    .badge-domestic { background: rgba(52, 152, 219, 0.1); color: var(--info); }
+    .badge-international { background: rgba(22, 160, 133, 0.1); color: var(--success); }
+    .badge-remote { background: rgba(142, 68, 173, 0.1); color: var(--purple); }
+
+    .job-time {
+      font-size: 11.5px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .job-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .job-card > p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.85;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    html[lang="en"] .job-card > p { line-height: 1.7; }
+
+    .job-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 14px;
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+    }
+
+    .job-detail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 500;
+      min-width: 0;
+    }
+
+    .job-detail svg {
+      width: 15px; height: 15px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .job-detail span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .job-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .job-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .job-tag {
+      padding: 3px 10px;
+      background: var(--bg-soft);
+      color: var(--text-light);
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .job-apply {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: var(--radius);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all var(--transition);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .job-apply:hover {
+      background: var(--accent-hover);
+      gap: 10px;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .job-apply svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .job-apply svg { transform: rotate(180deg); }
+
+    /* حالت خالی */
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+    }
+
+    .empty-state.show { display: block; }
+
+    .empty-state svg {
+      width: 60px; height: 60px;
+      stroke: var(--text-light); stroke-width: 1.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      margin: 0 auto 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h4 {
+      font-size: 18px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p { font-size: 14px; }
+
+    .job-card.hidden { display: none; }
+
+    /* ============================================================
+       مزیت‌های همکاری با ما
+       ============================================================ */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .why-card::before {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      transition: transform 0.5s ease;
+    }
+
+    .why-card:hover::before { transform: scale(1.8); }
+
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.3);
+    }
+
+    .why-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      position: relative; z-index: 1;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition);
+    }
+
+    .why-card:hover .why-icon { transform: scale(1.1) rotate(-5deg); }
+
+    .why-icon svg {
+      width: 26px; height: 26px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .why-card h4 {
+      font-size: 16.5px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      position: relative; z-index: 1;
+      line-height: 1.5;
+    }
+
+    .why-card p {
+      font-size: 13.5px; color: var(--text-light);
+      line-height: 1.85;
+      position: relative; z-index: 1;
+      flex: 1;
+    }
+
+    html[lang="en"] .why-card p { line-height: 1.7; }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 60px 0; }
+      .hero-quick-stats { gap: 25px; }
+      .quick-stat:not(:last-child)::after { display: none; }
+      .quick-stat-num { font-size: 22px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .search-filter-bar { padding: 16px; }
+      .filter-chips { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+      .filter-chip { flex-shrink: 0; }
+      .jobs-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .job-details { grid-template-columns: 1fr; }
+      .path-link { width: 100%; justify-content: center; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link active" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link active" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو صفحه
+       ============================================================ -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="container">
+      <div class="page-hero-inner">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="navCareers">فرصت‌های شغلی</span>
+        </div>
+        <h1>
+          <span data-i18n="careersHeroTitle1">فرصت‌های شغلی در</span>
+          <span class="highlight" data-i18n="careersHeroTitle2"> صنعت نفت و گاز</span>
+        </h1>
+        <p data-i18n="careersHeroDesc">
+          فرصت‌های شغلی داخلی و بین‌المللی در حوزه‌های مهندسی، پیمانکاری، مشاوره و مدیریت پروژه — همراه با پشتیبانی کامل برای متقاضیان.
+        </p>
+
+        <div class="hero-quick-stats">
+          <div class="quick-stat">
+            <span class="quick-stat-num">+۵۰</span>
+            <span class="quick-stat-label" data-i18n="heroStat1">فرصت شغلی فعال</span>
+          </div>
+          <div class="quick-stat">
+            <span class="quick-stat-num">+۲۰</span>
+            <span class="quick-stat-label" data-i18n="heroStat2">کشور همکار</span>
+          </div>
+          <div class="quick-stat">
+            <span class="quick-stat-num">۲۴/۷</span>
+            <span class="quick-stat-label" data-i18n="heroStat3">پشتیبانی</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       مسیرهای شغلی
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="pathEyebrow">مسیرهای شغلی</span>
+        <h2 class="section-title" data-i18n="pathTitle">سه مسیر برای همکاری با ما</h2>
+        <p class="section-desc" data-i18n="pathDesc">
+          بر اساس موقعیت و ترجیحات خود، یکی از سه مسیر زیر را انتخاب کنید.
+        </p>
+      </div>
+
+      <div class="paths-grid">
+
+        <article class="path-card domestic reveal">
+          <div class="path-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 21h18"/>
+              <path d="M5 21V7l8-4v18"/>
+              <path d="M19 21V11l-6-4"/>
+            </svg>
+          </div>
+          <h3 data-i18n="path1Title">فرصت‌های داخلی</h3>
+          <p data-i18n="path1Desc">
+            فرصت‌های شغلی در شرکت‌های نفت و گاز، پالایشگاه‌ها و پروژه‌های ملی در سراسر ایران.
+          </p>
+          <div class="path-features">
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path1F1">پروژه‌های ملی نفت و گاز</span>
+            </div>
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path1F2">پالایشگاه‌ها و پتروشیمی</span>
+            </div>
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path1F3">شرکت‌های پیمانکاری</span>
+            </div>
+          </div>
+          <a href="#jobs" class="path-link">
+            <span data-i18n="viewJobs">مشاهده فرصت‌ها</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </article>
+
+        <article class="path-card international reveal">
+          <div class="path-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="path2Title">فرصت‌های بین‌المللی</h3>
+          <p data-i18n="path2Desc">
+            فرصت‌های شغلی در پروژه‌های نفت و گاز کشورهای همکار — همراه با پشتیبانی ویزا و مهاجرت کاری.
+          </p>
+          <div class="path-features">
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path2F1">پروژه‌های بین‌المللی</span>
+            </div>
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path2F2">پشتیبانی ویزا و مهاجرت</span>
+            </div>
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path2F3">قراردادهای بین‌المللی</span>
+            </div>
+          </div>
+          <a href="careers-international.html" class="path-link">
+            <span data-i18n="viewJobs">مشاهده فرصت‌ها</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </article>
+
+        <article class="path-card remote reveal">
+          <div class="path-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3 data-i18n="path3Title">همکاری از راه دور</h3>
+          <p data-i18n="path3Desc">
+            فرصت‌های همکاری دورکار و پروژه‌ای در حوزه‌های مشاوره، طراحی و تحلیل — مناسب متخصصان سراسر کشور.
+          </p>
+          <div class="path-features">
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path3F1">مشاوره و طراحی دورکار</span>
+            </div>
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path3F2">پروژه‌های تحلیل داده</span>
+            </div>
+            <div class="path-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="path3F3">همکاری پروژه‌ای</span>
+            </div>
+          </div>
+          <a href="#jobs" class="path-link">
+            <span data-i18n="viewJobs">مشاهده فرصت‌ها</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فرصت‌های شغلی با جستجو و فیلتر
+       ============================================================ -->
+  <section class="section section-alt" id="jobs">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="jobsEyebrow">فرصت‌های شغلی</span>
+        <h2 class="section-title" data-i18n="jobsTitle">فرصت‌های فعال ما</h2>
+        <p class="section-desc" data-i18n="jobsDesc">
+          از جستجو و فیلترهای زیر برای پیدا کردن شغل مناسب خود استفاده کنید.
+        </p>
+      </div>
+
+      <!-- نوار جستجو و فیلتر -->
+      <div class="search-filter-bar reveal">
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="جستجوی موقعیت شغلی..."
+            data-i18n-placeholder="searchPlaceholder"
+          />
+        </div>
+
+        <div class="filter-chips">
+          <button class="filter-chip active" data-filter="all">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span data-i18n="filterAll">همه</span>
+          </button>
+          <button class="filter-chip" data-filter="domestic">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/></svg>
+            <span data-i18n="filterDomestic">داخلی</span>
+          </button>
+          <button class="filter-chip" data-filter="international">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            <span data-i18n="filterInternational">بین‌المللی</span>
+          </button>
+          <button class="filter-chip" data-filter="remote">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+            <span data-i18n="filterRemote">دورکار</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- شبکه فرصت‌های شغلی -->
+      <div class="jobs-grid" id="jobsGrid">
+
+        <!-- شغل ۱: مهندس خطوط انتقال -->
+        <article class="job-card domestic reveal"
+                 data-category="domestic"
+                 data-title-fa="مهندس خطوط انتقال نفت و گاز"
+                 data-title-en="Oil and Gas Pipeline Engineer">
+          <div class="job-header">
+            <div class="job-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            </div>
+            <div class="job-meta-top">
+              <span class="job-type-badge badge-domestic" data-i18n="badgeDomestic">داخلی</span>
+              <span class="job-time" data-i18n="job1Time">۲ روز پیش منتشر شده</span>
+            </div>
+          </div>
+          <h3 data-i18n="job1Title">مهندس خطوط انتقال نفت و گاز</h3>
+          <p data-i18n="job1Desc">
+            طراحی، محاسبه و نظارت بر اجرای خطوط انتقال نفت و گاز طبق استانداردهای ASME B31.4 و B31.8.
+          </p>
+          <div class="job-details">
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="job1Location">تهران</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="job1Type">تمام‌وقت</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span data-i18n="job1Level">ارشد</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="job1Exp">۵+ سال</span>
+            </div>
+          </div>
+          <div class="job-footer">
+            <div class="job-tags">
+              <span class="job-tag">Pipeline</span>
+              <span class="job-tag">ASME</span>
+            </div>
+            <a href="careers-apply.html" class="job-apply">
+              <span data-i18n="applyNow">درخواست</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- شغل ۲: مهندس جوشکاری -->
+        <article class="job-card domestic reveal"
+                 data-category="domestic"
+                 data-title-fa="مهندس جوشکاری و بازرسی NDT"
+                 data-title-en="Welding Engineer and NDT">
+          <div class="job-header">
+            <div class="job-icon">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div class="job-meta-top">
+              <span class="job-type-badge badge-domestic" data-i18n="badgeDomestic">داخلی</span>
+              <span class="job-time" data-i18n="job2Time">۵ روز پیش منتشر شده</span>
+            </div>
+          </div>
+          <h3 data-i18n="job2Title">مهندس جوشکاری و بازرسی NDT</h3>
+          <p data-i18n="job2Desc">
+            نظارت بر جوشکاری خطوط لوله طبق API 1104 و انجام تست‌های غیرمخرب (RT, UT, MT, PT).
+          </p>
+          <div class="job-details">
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="job2Location">اصفهان</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="job2Type">تمام‌وقت</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span data-i18n="job2Level">متوسط</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="job2Exp">۳+ سال</span>
+            </div>
+          </div>
+          <div class="job-footer">
+            <div class="job-tags">
+              <span class="job-tag">Welding</span>
+              <span class="job-tag">NDT</span>
+            </div>
+            <a href="careers-apply.html" class="job-apply">
+              <span data-i18n="applyNow">درخواست</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- شغل ۳: کارشناس کنترل پروژه -->
+        <article class="job-card domestic reveal"
+                 data-category="domestic"
+                 data-title-fa="کارشناس کنترل پروژه"
+                 data-title-en="Project Control Specialist">
+          <div class="job-header">
+            <div class="job-icon">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="job-meta-top">
+              <span class="job-type-badge badge-domestic" data-i18n="badgeDomestic">داخلی</span>
+              <span class="job-time" data-i18n="job3Time">۱ هفته پیش منتشر شده</span>
+            </div>
+          </div>
+          <h3 data-i18n="job3Title">کارشناس کنترل پروژه</h3>
+          <p data-i18n="job3Desc">
+            کنترل زمان، هزینه و پیشرفت پروژه‌های نفت و گاز با استفاده از Primavera P6 و MS Project.
+          </p>
+          <div class="job-details">
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="job3Location">تهران</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="job3Type">تمام‌وقت</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span data-i18n="job3Level">متوسط</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="job3Exp">۲+ سال</span>
+            </div>
+          </div>
+          <div class="job-footer">
+            <div class="job-tags">
+              <span class="job-tag">Primavera</span>
+              <span class="job-tag">EVM</span>
+            </div>
+            <a href="careers-apply.html" class="job-apply">
+              <span data-i18n="applyNow">درخواست</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- شغل ۴: مهندس خطوط بین‌المللی -->
+        <article class="job-card international reveal"
+                 data-category="international"
+                 data-title-fa="مهندس ارشد خطوط انتقال پروژه بین‌المللی"
+                 data-title-en="Senior Pipeline Engineer International">
+          <div class="job-header">
+            <div class="job-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+            </div>
+            <div class="job-meta-top">
+              <span class="job-type-badge badge-international" data-i18n="badgeInternational">بین‌المللی</span>
+              <span class="job-time" data-i18n="job4Time">۳ روز پیش منتشر شده</span>
+            </div>
+          </div>
+          <h3 data-i18n="job4Title">مهندس ارشد خطوط انتقال</h3>
+          <p data-i18n="job4Desc">
+            همکاری در پروژه‌های بزرگ خطوط انتقال نفت و گاز در کشورهای همکار — همراه با اقامت و بیمه بین‌المللی.
+          </p>
+          <div class="job-details">
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="job4Location">امارات / قطر</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="job4Type">قراردادی</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span data-i18n="job4Level">ارشد</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="job4Exp">۱۰+ سال</span>
+            </div>
+          </div>
+          <div class="job-footer">
+            <div class="job-tags">
+              <span class="job-tag">International</span>
+              <span class="job-tag">Senior</span>
+            </div>
+            <a href="careers-international.html" class="job-apply">
+              <span data-i18n="applyNow">درخواست</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- شغل ۵: مشاور حقوقی -->
+        <article class="job-card domestic reveal"
+                 data-category="domestic"
+                 data-title-fa="مشاور حقوقی پیمان و قرارداد"
+                 data-title-en="Contract Legal Consultant">
+          <div class="job-header">
+            <div class="job-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M3 21h18"/></svg>
+            </div>
+            <div class="job-meta-top">
+              <span class="job-type-badge badge-domestic" data-i18n="badgeDomestic">داخلی</span>
+              <span class="job-time" data-i18n="job5Time">۴ روز پیش منتشر شده</span>
+            </div>
+          </div>
+          <h3 data-i18n="job5Title">مشاور حقوقی پیمان و قرارداد</h3>
+          <p data-i18n="job5Desc">
+            بررسی و تنظیم قراردادهای پیمانکاری، حل اختلافات پیمان و پیگیری حقوقی پرونده‌های نفت و گاز.
+          </p>
+          <div class="job-details">
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="job5Location">تهران</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="job5Type">تمام‌وقت</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span data-i18n="job5Level">ارشد</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="job5Exp">۵+ سال</span>
+            </div>
+          </div>
+          <div class="job-footer">
+            <div class="job-tags">
+              <span class="job-tag">Legal</span>
+              <span class="job-tag">Contract</span>
+            </div>
+            <a href="careers-apply.html" class="job-apply">
+              <span data-i18n="applyNow">درخواست</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- شغل ۶: مشاور دورکار -->
+        <article class="job-card remote reveal"
+                 data-category="remote"
+                 data-title-fa="مشاور فنی دورکار — تحلیل داده"
+                 data-title-en="Remote Technical Consultant - Data Analysis">
+          <div class="job-header">
+            <div class="job-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+            </div>
+            <div class="job-meta-top">
+              <span class="job-type-badge badge-remote" data-i18n="badgeRemote">دورکار</span>
+              <span class="job-time" data-i18n="job6Time">۱ روز پیش منتشر شده</span>
+            </div>
+          </div>
+          <h3 data-i18n="job6Title">مشاور فنی دورکار — تحلیل داده</h3>
+          <p data-i18n="job6Desc">
+            تحلیل داده‌های پروژه‌های نفت و گاز و تهیه گزارش‌های تخصصی به‌صورت دورکار و پروژه‌ای.
+          </p>
+          <div class="job-details">
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="job6Location">دورکار</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="job6Type">پروژه‌ای</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span data-i18n="job6Level">متوسط</span>
+            </div>
+            <div class="job-detail">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="job6Exp">۳+ سال</span>
+            </div>
+          </div>
+          <div class="job-footer">
+            <div class="job-tags">
+              <span class="job-tag">Remote</span>
+              <span class="job-tag">Data</span>
+            </div>
+            <a href="careers-apply.html" class="job-apply">
+              <span data-i18n="applyNow">درخواست</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- حالت خالی -->
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <h4 data-i18n="emptyTitle">فرصتی یافت نشد</h4>
+          <p data-i18n="emptyDesc">لطفاً عبارت جستجو را تغییر دهید یا فیلترها را بازنشانی کنید.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       مزیت‌های همکاری با ما
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="whyEyebrow">مزیت‌های ما</span>
+        <h2 class="section-title" data-i18n="whyTitle">چرا با ما همکاری کنید؟</h2>
+        <p class="section-desc" data-i18n="whyDesc">
+          مزیت‌های منحصر به فردی که تجربه کاری شما را متمایز می‌کند.
+        </p>
+      </div>
+
+      <div class="why-grid">
+
+        <article class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h4 data-i18n="why1Title">پروژه‌های بزرگ</h4>
+          <p data-i18n="why1Desc">همکاری در پروژه‌های ملی و بین‌المللی نفت و گاز با استانداردهای جهانی.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h4 data-i18n="why2Title">رشد حرفه‌ای</h4>
+          <p data-i18n="why2Desc">فرصت‌های آموزش و توسعه مهارت‌های تخصصی در طول همکاری.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4 data-i18n="why3Title">تیم متخصص</h4>
+          <p data-i18n="why3Desc">همکاری با مهندسان و متخصصان با تجربه بین‌المللی.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h4 data-i18n="why4Title">پشتیبانی کامل</h4>
+          <p data-i18n="why4Desc">پشتیبانی در تمام مراحل استخدام، ویزا و مهاجرت کاری.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">فرصت مناسب خود را پیدا نکردید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          رزومه خود را برای ما ارسال کنید تا در صورت وجود فرصت مناسب، با شما تماس بگیریم.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="careers-apply.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">ارسال رزومه</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="careers-international.html" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">فرصت‌های بین‌المللی</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "فرصت‌های شغلی | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        careersHeroTitle1: "فرصت‌های شغلی در",
+        careersHeroTitle2: " صنعت نفت و گاز",
+        careersHeroDesc: "فرصت‌های شغلی داخلی و بین‌المللی در حوزه‌های مهندسی، پیمانکاری، مشاوره و مدیریت پروژه — همراه با پشتیبانی کامل برای متقاضیان.",
+        heroStat1: "فرصت شغلی فعال",
+        heroStat2: "کشور همکار",
+        heroStat3: "پشتیبانی",
+
+        pathEyebrow: "مسیرهای شغلی",
+        pathTitle: "سه مسیر برای همکاری با ما",
+        pathDesc: "بر اساس موقعیت و ترجیحات خود، یکی از سه مسیر زیر را انتخاب کنید.",
+
+        path1Title: "فرصت‌های داخلی",
+        path1Desc: "فرصت‌های شغلی در شرکت‌های نفت و گاز، پالایشگاه‌ها و پروژه‌های ملی در سراسر ایران.",
+        path1F1: "پروژه‌های ملی نفت و گاز",
+        path1F2: "پالایشگاه‌ها و پتروشیمی",
+        path1F3: "شرکت‌های پیمانکاری",
+
+        path2Title: "فرصت‌های بین‌المللی",
+        path2Desc: "فرصت‌های شغلی در پروژه‌های نفت و گاز کشورهای همکار — همراه با پشتیبانی ویزا و مهاجرت کاری.",
+        path2F1: "پروژه‌های بین‌المللی",
+        path2F2: "پشتیبانی ویزا و مهاجرت",
+        path2F3: "قراردادهای بین‌المللی",
+
+        path3Title: "همکاری از راه دور",
+        path3Desc: "فرصت‌های همکاری دورکار و پروژه‌ای در حوزه‌های مشاوره، طراحی و تحلیل — مناسب متخصصان سراسر کشور.",
+        path3F1: "مشاوره و طراحی دورکار",
+        path3F2: "پروژه‌های تحلیل داده",
+        path3F3: "همکاری پروژه‌ای",
+
+        viewJobs: "مشاهده فرصت‌ها",
+
+        jobsEyebrow: "فرصت‌های شغلی",
+        jobsTitle: "فرصت‌های فعال ما",
+        jobsDesc: "از جستجو و فیلترهای زیر برای پیدا کردن شغل مناسب خود استفاده کنید.",
+        searchPlaceholder: "جستجوی موقعیت شغلی...",
+        filterAll: "همه",
+        filterDomestic: "داخلی",
+        filterInternational: "بین‌المللی",
+        filterRemote: "دورکار",
+
+        badgeDomestic: "داخلی",
+        badgeInternational: "بین‌المللی",
+        badgeRemote: "دورکار",
+
+        job1Title: "مهندس خطوط انتقال نفت و گاز",
+        job1Desc: "طراحی، محاسبه و نظارت بر اجرای خطوط انتقال نفت و گاز طبق استانداردهای ASME B31.4 و B31.8.",
+        job1Location: "تهران",
+        job1Type: "تمام‌وقت",
+        job1Level: "ارشد",
+        job1Exp: "۵+ سال",
+        job1Time: "۲ روز پیش منتشر شده",
+
+        job2Title: "مهندس جوشکاری و بازرسی NDT",
+        job2Desc: "نظارت بر جوشکاری خطوط لوله طبق API 1104 و انجام تست‌های غیرمخرب (RT, UT, MT, PT).",
+        job2Location: "اصفهان",
+        job2Type: "تمام‌وقت",
+        job2Level: "متوسط",
+        job2Exp: "۳+ سال",
+        job2Time: "۵ روز پیش منتشر شده",
+
+        job3Title: "کارشناس کنترل پروژه",
+        job3Desc: "کنترل زمان، هزینه و پیشرفت پروژه‌های نفت و گاز با استفاده از Primavera P6 و MS Project.",
+        job3Location: "تهران",
+        job3Type: "تمام‌وقت",
+        job3Level: "متوسط",
+        job3Exp: "۲+ سال",
+        job3Time: "۱ هفته پیش منتشر شده",
+
+        job4Title: "مهندس ارشد خطوط انتقال",
+        job4Desc: "همکاری در پروژه‌های بزرگ خطوط انتقال نفت و گاز در کشورهای همکار — همراه با اقامت و بیمه بین‌المللی.",
+        job4Location: "امارات / قطر",
+        job4Type: "قراردادی",
+        job4Level: "ارشد",
+        job4Exp: "۱۰+ سال",
+        job4Time: "۳ روز پیش منتشر شده",
+
+        job5Title: "مشاور حقوقی پیمان و قرارداد",
+        job5Desc: "بررسی و تنظیم قراردادهای پیمانکاری، حل اختلافات پیمان و پیگیری حقوقی پرونده‌های نفت و گاز.",
+        job5Location: "تهران",
+        job5Type: "تمام‌وقت",
+        job5Level: "ارشد",
+        job5Exp: "۵+ سال",
+        job5Time: "۴ روز پیش منتشر شده",
+
+        job6Title: "مشاور فنی دورکار — تحلیل داده",
+        job6Desc: "تحلیل داده‌های پروژه‌های نفت و گاز و تهیه گزارش‌های تخصصی به‌صورت دورکار و پروژه‌ای.",
+        job6Location: "دورکار",
+        job6Type: "پروژه‌ای",
+        job6Level: "متوسط",
+        job6Exp: "۳+ سال",
+        job6Time: "۱ روز پیش منتشر شده",
+
+        applyNow: "درخواست",
+
+        emptyTitle: "فرصتی یافت نشد",
+        emptyDesc: "لطفاً عبارت جستجو را تغییر دهید یا فیلترها را بازنشانی کنید.",
+
+        whyEyebrow: "مزیت‌های ما",
+        whyTitle: "چرا با ما همکاری کنید؟",
+        whyDesc: "مزیت‌های منحصر به فردی که تجربه کاری شما را متمایز می‌کند.",
+        why1Title: "پروژه‌های بزرگ",
+        why1Desc: "همکاری در پروژه‌های ملی و بین‌المللی نفت و گاز با استانداردهای جهانی.",
+        why2Title: "رشد حرفه‌ای",
+        why2Desc: "فرصت‌های آموزش و توسعه مهارت‌های تخصصی در طول همکاری.",
+        why3Title: "تیم متخصص",
+        why3Desc: "همکاری با مهندسان و متخصصان با تجربه بین‌المللی.",
+        why4Title: "پشتیبانی کامل",
+        why4Desc: "پشتیبانی در تمام مراحل استخدام، ویزا و مهاجرت کاری.",
+
+        finalCtaTitle: "فرصت مناسب خود را پیدا نکردید؟",
+        finalCtaDesc: "رزومه خود را برای ما ارسال کنید تا در صورت وجود فرصت مناسب، با شما تماس بگیریم.",
+        finalCtaBtn1: "ارسال رزومه",
+        finalCtaBtn2: "فرصت‌های بین‌المللی",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Career Opportunities | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        careersHeroTitle1: "Career Opportunities in the",
+        careersHeroTitle2: " Oil & Gas Industry",
+        careersHeroDesc: "Domestic and international career opportunities in engineering, contracting, consulting, and project management — with full support for applicants.",
+        heroStat1: "Active Job Openings",
+        heroStat2: "Partner Countries",
+        heroStat3: "Support",
+
+        pathEyebrow: "Career Paths",
+        pathTitle: "Three Paths to Work With Us",
+        pathDesc: "Choose one of the three paths below based on your situation and preferences.",
+
+        path1Title: "Domestic Opportunities",
+        path1Desc: "Job opportunities in oil and gas companies, refineries, and national projects across Iran.",
+        path1F1: "National oil and gas projects",
+        path1F2: "Refineries and petrochemicals",
+        path1F3: "Contracting companies",
+
+        path2Title: "International Opportunities",
+        path2Desc: "Job opportunities in oil and gas projects of partner countries — with visa and work immigration support.",
+        path2F1: "International projects",
+        path2F2: "Visa and immigration support",
+        path2F3: "International contracts",
+
+        path3Title: "Remote Collaboration",
+        path3Desc: "Remote and project-based collaboration opportunities in consulting, design, and analysis — suitable for specialists nationwide.",
+        path3F1: "Remote consulting and design",
+        path3F2: "Data analysis projects",
+        path3F3: "Project-based collaboration",
+
+        viewJobs: "View Opportunities",
+
+        jobsEyebrow: "Career Opportunities",
+        jobsTitle: "Our Active Opportunities",
+        jobsDesc: "Use the search and filters below to find the right job for you.",
+        searchPlaceholder: "Search job position...",
+        filterAll: "All",
+        filterDomestic: "Domestic",
+        filterInternational: "International",
+        filterRemote: "Remote",
+
+        badgeDomestic: "Domestic",
+        badgeInternational: "International",
+        badgeRemote: "Remote",
+
+        job1Title: "Oil and Gas Pipeline Engineer",
+        job1Desc: "Design, calculation, and supervision of oil and gas pipeline construction per ASME B31.4 and B31.8 standards.",
+        job1Location: "Tehran",
+        job1Type: "Full-time",
+        job1Level: "Senior",
+        job1Exp: "5+ years",
+        job1Time: "Posted 2 days ago",
+
+        job2Title: "Welding and NDT Engineer",
+        job2Desc: "Supervision of pipeline welding per API 1104 and performing non-destructive testing (RT, UT, MT, PT).",
+        job2Location: "Isfahan",
+        job2Type: "Full-time",
+        job2Level: "Mid-level",
+        job2Exp: "3+ years",
+        job2Time: "Posted 5 days ago",
+
+        job3Title: "Project Control Specialist",
+        job3Desc: "Controlling time, cost, and progress of oil and gas projects using Primavera P6 and MS Project.",
+        job3Location: "Tehran",
+        job3Type: "Full-time",
+        job3Level: "Mid-level",
+        job3Exp: "2+ years",
+        job3Time: "Posted 1 week ago",
+
+        job4Title: "Senior Pipeline Engineer",
+        job4Desc: "Collaboration on large oil and gas pipeline projects in partner countries — with international residency and insurance.",
+        job4Location: "UAE / Qatar",
+        job4Type: "Contract",
+        job4Level: "Senior",
+        job4Exp: "10+ years",
+        job4Time: "Posted 3 days ago",
+
+        job5Title: "Contract Legal Consultant",
+        job5Desc: "Reviewing and drafting contracting agreements, dispute resolution, and legal follow-up of oil and gas cases.",
+        job5Location: "Tehran",
+        job5Type: "Full-time",
+        job5Level: "Senior",
+        job5Exp: "5+ years",
+        job5Time: "Posted 4 days ago",
+
+        job6Title: "Remote Technical Consultant - Data Analysis",
+        job6Desc: "Analyzing oil and gas project data and preparing specialized reports remotely and on a project basis.",
+        job6Location: "Remote",
+        job6Type: "Project-based",
+        job6Level: "Mid-level",
+        job6Exp: "3+ years",
+        job6Time: "Posted 1 day ago",
+
+        applyNow: "Apply Now",
+
+        emptyTitle: "No Opportunities Found",
+        emptyDesc: "Please change your search term or reset the filters.",
+
+        whyEyebrow: "Our Advantages",
+        whyTitle: "Why Work With Us?",
+        whyDesc: "Unique advantages that make your work experience stand out.",
+        why1Title: "Large Projects",
+        why1Desc: "Collaboration on national and international oil and gas projects with global standards.",
+        why2Title: "Professional Growth",
+        why2Desc: "Training opportunities and development of specialized skills during collaboration.",
+        why3Title: "Expert Team",
+        why3Desc: "Collaboration with engineers and specialists with international experience.",
+        why4Title: "Full Support",
+        why4Desc: "Support through all stages of hiring, visa, and work immigration.",
+
+        finalCtaTitle: "Didn't Find the Right Opportunity?",
+        finalCtaDesc: "Send us your resume so we can contact you if a suitable opportunity arises.",
+        finalCtaBtn1: "Send Resume",
+        finalCtaBtn2: "International Opportunities",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (i18n[lang][key] !== undefined) {
+          el.placeholder = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      filterJobs();
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       جستجو و فیلتر
+       ============================================================ */
+    const searchInput = document.getElementById('searchInput');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const jobCards = document.querySelectorAll('.job-card');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    function normalizeText(text) {
+      return text.toLowerCase()
+        .replace(/[يى]/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/[\u064B-\u065F]/g, '')
+        .trim();
+    }
+
+    function filterJobs() {
+      let visibleCount = 0;
+      const searchNorm = normalizeText(searchTerm);
+
+      jobCards.forEach(card => {
+        const category = card.dataset.category;
+        const titleFa = card.dataset.titleFa || '';
+        const titleEn = card.dataset.titleEn || '';
+        const cardText = normalizeText(titleFa + ' ' + titleEn + ' ' + card.textContent);
+
+        const matchesFilter = activeFilter === 'all' || category === activeFilter;
+        const matchesSearch = searchNorm === '' || cardText.includes(searchNorm);
+
+        if (matchesFilter && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.add('show');
+      } else {
+        emptyState.classList.remove('show');
+      }
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      filterJobs();
+    });
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = chip.dataset.filter;
+        filterJobs();
+      });
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

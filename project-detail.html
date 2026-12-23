@@ -1,0 +1,2088 @@
+<!--
+  نام صفحه: project-detail.html - جزئیات پروژه
+  توضیح: صفحه نمایش جزئیات کامل یک پروژه نمونه‌کار
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، گالری تصاویر، مشخصات پروژه، تایم‌لاین مراحل،
+            نتایج کلیدی، پروژه‌های مشابه
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="جزئیات پروژه خط انتقال نفت ۳۶ اینچ جنوب به مرکز — مرکز جامع نفت و گاز" />
+  <title>جزئیات پروژه | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --purple: #8e44ad;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو پروژه
+       ============================================================ */
+    .project-hero {
+      position: relative;
+      padding: 60px 0 0;
+      background: var(--primary);
+      overflow: hidden;
+    }
+
+    .project-hero-inner { position: relative; z-index: 3; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .project-hero-content {
+      padding: 20px 0 40px;
+      max-width: 780px;
+    }
+
+    .project-category-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(52, 152, 219, 0.15);
+      border: 1px solid rgba(52, 152, 219, 0.35);
+      color: #6cb8f0;
+      font-size: 13px; font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .project-category-badge svg {
+      width: 15px; height: 15px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .project-hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 20px;
+      letter-spacing: -0.4px;
+    }
+
+    .project-hero h1 .highlight { color: var(--accent); }
+
+    .project-hero-desc {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.82);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .project-hero-desc { line-height: 1.75; }
+
+    /* نوار اطلاعات سریع */
+    .project-quick-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .quick-info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quick-info-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(243, 156, 18, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quick-info-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .quick-info-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .quick-info-label {
+      font-size: 11.5px;
+      color: rgba(236, 240, 241, 0.6);
+      font-weight: 500;
+    }
+
+    .quick-info-value {
+      font-size: 14.5px;
+      color: var(--text-on-primary);
+      font-weight: 700;
+    }
+
+    /* گالری تصاویر هیرو */
+    .hero-gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .hero-gallery-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      position: relative;
+    }
+
+    .hero-gallery-main img,
+    .hero-gallery-side img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-gallery-main:hover img,
+    .hero-gallery-side:hover img {
+      transform: scale(1.05);
+    }
+
+    .hero-gallery-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hero-gallery-side > div {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 70px 0; }
+    .section-alt { background: var(--bg-card); }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 40px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       شبکه محتوا: توضیحات + مشخصات
+       ============================================================ */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .content-main h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .content-main p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.95;
+      margin-bottom: 18px;
+    }
+
+    html[lang="en"] .content-main p { line-height: 1.8; }
+
+    .content-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .content-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .content-list li svg {
+      width: 20px; height: 20px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* کارت مشخصات */
+    .specs-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .specs-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--info));
+    }
+
+    .specs-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .specs-card h3 svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 12px;
+    }
+
+    .spec-row:last-child { border-bottom: none; }
+
+    .spec-label {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .spec-label svg {
+      width: 15px; height: 15px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .spec-value {
+      font-size: 13.5px;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    html[lang="en"] .spec-value { text-align: right; }
+
+    /* ============================================================
+       تایم‌لاین مراحل پروژه
+       ============================================================ */
+    .timeline {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      padding-right: 40px;
+    }
+
+    html[lang="en"] .timeline {
+      padding-right: 0;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 20px; bottom: 20px;
+      right: 20px;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), var(--info), var(--success));
+      border-radius: 2px;
+    }
+
+    html[lang="en"] .timeline::before {
+      right: auto;
+      left: 20px;
+    }
+
+    .timeline-step {
+      position: relative;
+      padding-bottom: 36px;
+    }
+
+    .timeline-step:last-child { padding-bottom: 0; }
+
+    .timeline-num {
+      position: absolute;
+      top: 4px;
+      right: 0;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 800;
+      color: var(--primary);
+      box-shadow: 0 0 0 4px var(--bg);
+      z-index: 1;
+      transition: all var(--transition);
+      font-family: var(--font-en);
+    }
+
+    html[lang="en"] .timeline-num {
+      right: auto;
+      left: 0;
+    }
+
+    .timeline-step:hover .timeline-num {
+      background: var(--accent);
+      transform: scale(1.08) rotate(-5deg);
+      box-shadow: 0 0 0 4px var(--bg), 0 10px 25px rgba(243, 156, 18, 0.35);
+    }
+
+    .timeline-content {
+      padding-right: 68px;
+    }
+
+    html[lang="en"] .timeline-content {
+      padding-right: 0;
+      padding-left: 68px;
+    }
+
+    .timeline-content h4 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-duration {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+    }
+
+    .timeline-duration svg {
+      width: 11px; height: 11px;
+      stroke: currentColor; stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .timeline-content p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.85;
+    }
+
+    html[lang="en"] .timeline-content p { line-height: 1.7; }
+
+    /* ============================================================
+       نتایج کلیدی
+       ============================================================ */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .result-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      transition: all var(--transition);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.35);
+    }
+
+    .result-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      transition: transform var(--transition);
+    }
+
+    .result-card:hover .result-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .result-icon svg {
+      width: 26px; height: 26px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .result-number {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .result-label {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       پروژه‌های مشابه
+       ============================================================ */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .related-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+      display: flex; flex-direction: column;
+    }
+
+    .related-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.35);
+    }
+
+    .related-image {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      position: relative;
+      background: var(--primary);
+    }
+
+    .related-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .related-card:hover .related-image img {
+      transform: scale(1.08);
+    }
+
+    .related-body {
+      padding: 22px;
+      display: flex; flex-direction: column;
+      flex: 1;
+    }
+
+    .related-body h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .related-body p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    html[lang="en"] .related-body p { line-height: 1.7; }
+
+    .related-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      transition: gap var(--transition);
+      align-self: flex-start;
+    }
+
+    .related-link:hover { gap: 10px; }
+
+    .related-link svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .related-link svg { transform: rotate(180deg); }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .content-grid { grid-template-columns: 1fr; gap: 30px; }
+      .specs-card { position: static; }
+      .hero-gallery { grid-template-columns: 1fr; }
+      .hero-gallery-side { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 50px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .timeline { padding-right: 30px; }
+      html[lang="en"] .timeline { padding-right: 0; padding-left: 30px; }
+      .timeline-content { padding-right: 56px; }
+      html[lang="en"] .timeline-content { padding-right: 0; padding-left: 56px; }
+      .timeline-num { width: 40px; height: 40px; font-size: 15px; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .quick-info-item { flex-direction: column; text-align: center; gap: 8px; }
+      .quick-info-icon { margin: 0 auto; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link active" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link active" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو پروژه
+       ============================================================ -->
+  <section class="project-hero">
+    <div class="container">
+      <div class="project-hero-inner">
+
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadDetail">جزئیات پروژه</span>
+        </div>
+
+        <div class="project-hero-content">
+
+          <span class="project-category-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            <span data-i18n="projCategory">خطوط انتقال نفت و گاز</span>
+          </span>
+
+          <h1>
+            <span data-i18n="projTitle1">خط انتقال نفت ۳۶ اینچ</span>
+            <span class="highlight" data-i18n="projTitle2"> جنوب به مرکز</span>
+          </h1>
+
+          <p class="project-hero-desc" data-i18n="projHeroDesc">
+            اجرای ۱۸۰ کیلومتر خط انتقال نفت خام از پالایشگاه جنوب به مرکز کشور — شامل لوله‌گذاری، جوشکاری، تست هیدرواستاتیک و راه‌اندازی طبق استانداردهای بین‌المللی API و ASME.
+          </p>
+
+          <div class="project-quick-info">
+
+            <div class="quick-info-item">
+              <div class="quick-info-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="quick-info-text">
+                <span class="quick-info-label" data-i18n="qLabelLocation">موقعیت</span>
+                <span class="quick-info-value" data-i18n="qValueLocation">جنوب ایران</span>
+              </div>
+            </div>
+
+            <div class="quick-info-item">
+              <div class="quick-info-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="quick-info-text">
+                <span class="quick-info-label" data-i18n="qLabelDuration">مدت زمان</span>
+                <span class="quick-info-value" data-i18n="qValueDuration">۱۸ ماه</span>
+              </div>
+            </div>
+
+            <div class="quick-info-item">
+              <div class="quick-info-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/></svg>
+              </div>
+              <div class="quick-info-text">
+                <span class="quick-info-label" data-i18n="qLabelLength">طول خط</span>
+                <span class="quick-info-value" data-i18n="qValueLength">۱۸۰ کیلومتر</span>
+              </div>
+            </div>
+
+            <div class="quick-info-item">
+              <div class="quick-info-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="quick-info-text">
+                <span class="quick-info-label" data-i18n="qLabelStatus">وضعیت</span>
+                <span class="quick-info-value" data-i18n="qValueStatus">تحویل موفق</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- گالری تصاویر -->
+          <div class="hero-gallery">
+            <div class="hero-gallery-main">
+              <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80" alt="خط انتقال نفت" loading="lazy" />
+            </div>
+            <div class="hero-gallery-side">
+              <div>
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600&q=80" alt="جوشکاری خط" loading="lazy" />
+              </div>
+              <div>
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="نظارت فنی" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       توضیحات + مشخصات
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+
+      <div class="content-grid">
+
+        <div class="content-main reveal">
+          <h2 data-i18n="aboutProjectTitle">درباره پروژه</h2>
+
+          <p data-i18n="aboutProjectP1">
+            این پروژه یکی از بزرگ‌ترین پروژه‌های خطوط انتقال نفت خام در کشور بود که با هدف انتقال نفت خام از پالایشگاه جنوب به مرکز کشور و افزایش ظرفیت انتقال نفت طراحی و اجرا شد. پروژه با رعایت کامل استانداردهای بین‌المللی API 5L، API 1104، ASME B31.4 و NACE انجام شد.
+          </p>
+
+          <p data-i18n="aboutProjectP2">
+            در طول اجرای پروژه، تیم ما مسئولیت کامل لوله‌گذاری، جوشکاری، بازرسی غیرمخرب، حفاظت کاتدی و تست هیدرواستاتیک را بر عهده داشت. این پروژه با موفقیت و در زمان‌بندی مشخص به کارفرما تحویل داده شد.
+          </p>
+
+          <h2 style="margin-top: 30px;" data-i18n="scopeTitle">حوزه خدمات</h2>
+
+          <ul class="content-list">
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="scope1">تسطیح و آماده‌سازی مسیر به طول ۱۸۰ کیلومتر</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="scope2">کانال‌کنی و لوله‌گذاری در بسترهای مختلف</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="scope3">جوشکاری طبق API 1104 و بازرسی NDT کامل</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="scope4">اجرای حفاظت کاتدی طبق استاندارد NACE SP0169</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="scope5">تست هیدرواستاتیک طبق API 1110</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="scope6">راه‌اندازی و تحویل نهایی پروژه</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="specs-card reveal">
+          <h3>
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="specsTitle">مشخصات پروژه</span>
+          </h3>
+
+          <div class="spec-row">
+            <span class="spec-label">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+              <span data-i18n="specCategoryLabel">دسته‌بندی</span>
+            </span>
+            <span class="spec-value" data-i18n="specCategoryValue">خطوط انتقال</span>
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-label">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/></svg>
+              <span data-i18n="specLengthLabel">طول خط</span>
+            </span>
+            <span class="spec-value" data-i18n="specLengthValue">۱۸۰ کیلومتر</span>
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-label">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+              <span data-i18n="specDiameterLabel">قطر لوله</span>
+            </span>
+            <span class="spec-value" data-i18n="specDiameterValue">۳۶ اینچ</span>
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-label">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="specGradeLabel">گرید لوله</span>
+            </span>
+            <span class="spec-value" data-i18n="specGradeValue">API 5L X60</span>
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-label">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="specLocationLabel">موقعیت</span>
+            </span>
+            <span class="spec-value" data-i18n="specLocationValue">جنوب ایران</span>
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-label">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="specDurationLabel">مدت زمان</span>
+            </span>
+            <span class="spec-value" data-i18n="specDurationValue">۱۸ ماه</span>
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-label">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span data-i18n="specYearLabel">سال اجرا</span>
+            </span>
+            <span class="spec-value" data-i18n="specYearValue">۱۴۰۲</span>
+          </div>
+
+          <div class="spec-row">
+            <span class="spec-label">
+              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span data-i18n="specStatusLabel">وضعیت</span>
+            </span>
+            <span class="spec-value" data-i18n="specStatusValue">تحویل موفق</span>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       تایم‌لاین مراحل پروژه
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="timelineEyebrow">مراحل اجرا</span>
+        <h2 class="section-title" data-i18n="timelineTitle">مسیر اجرای پروژه در ۶ مرحله</h2>
+        <p class="section-desc" data-i18n="timelineDesc">
+          از مطالعات اولیه تا تحویل نهایی، هر مرحله با دقت و طبق استانداردهای بین‌المللی اجرا شد.
+        </p>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-step reveal">
+          <div class="timeline-num">۰۱</div>
+          <div class="timeline-content">
+            <h4>
+              <span data-i18n="phase1Title">مطالعات و طراحی اولیه</span>
+              <span class="timeline-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="phase1Duration">۳ ماه</span>
+              </span>
+            </h4>
+            <p data-i18n="phase1Desc">
+              مطالعات مسیریابی، بررسی شرایط زمین‌شناسی، طراحی هیدرولیکی خط و تهیه نقشه‌های اجرایی طبق استاندارد ASME B31.4.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-num">۰۲</div>
+          <div class="timeline-content">
+            <h4>
+              <span data-i18n="phase2Title">تسطیح و آماده‌سازی مسیر</span>
+              <span class="timeline-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="phase2Duration">۴ ماه</span>
+              </span>
+            </h4>
+            <p data-i18n="phase2Desc">
+              تسطیح و آماده‌سازی مسیر به طول ۱۸۰ کیلومتر، شامل پاک‌سازی، تسطیح و ایجاد دسترسی‌های لازم برای عملیات اجرایی.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-num">۰۳</div>
+          <div class="timeline-content">
+            <h4>
+              <span data-i18n="phase3Title">کانال‌کنی و لوله‌گذاری</span>
+              <span class="timeline-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="phase3Duration">۵ ماه</span>
+              </span>
+            </h4>
+            <p data-i18n="phase3Desc">
+              کانال‌کنی طبق مشخصات طراحی، آماده‌سازی ترانشه، خم‌کاری لوله‌ها و لوله‌گذاری در بسترهای مختلف از جمله بسترهای سخت و سنگی.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-num">۰۴</div>
+          <div class="timeline-content">
+            <h4>
+              <span data-i18n="phase4Title">جوشکاری و بازرسی NDT</span>
+              <span class="timeline-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="phase4Duration">۴ ماه</span>
+              </span>
+            </h4>
+            <p data-i18n="phase4Desc">
+              جوشکاری خطوط طبق API 1104 توسط جوشکاران دارای گواهینامه، انجام تست‌های غیرمخرب (RT, UT, MT, PT) و مستندسازی کامل جوش‌ها.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-num">۰۵</div>
+          <div class="timeline-content">
+            <h4>
+              <span data-i18n="phase5Title">حفاظت کاتدی و تست هیدرواستاتیک</span>
+              <span class="timeline-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="phase5Duration">۳ ماه</span>
+              </span>
+            </h4>
+            <p data-i18n="phase5Desc">
+              اجرای سیستم حفاظت کاتدی طبق NACE SP0169، پوشش‌های ضد خوردگی و اجرای تست هیدرواستاتیک طبق API 1110 با مانیتورینگ دقیق فشار و دما.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-num">۰۶</div>
+          <div class="timeline-content">
+            <h4>
+              <span data-i18n="phase6Title">راه‌اندازی و تحویل نهایی</span>
+              <span class="timeline-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="phase6Duration">۲ ماه</span>
+              </span>
+            </h4>
+            <p data-i18n="phase6Desc">
+              راه‌اندازی خط، انجام تست‌های نهایی، تهیه مستندات As-Built و تحویل کامل پروژه به کارفرما با گزارش‌های تفصیلی.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       نتایج کلیدی
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="resultsEyebrow">نتایج کلیدی</span>
+        <h2 class="section-title" data-i18n="resultsTitle">دستاوردهای این پروژه</h2>
+        <p class="section-desc" data-i18n="resultsDesc">
+          اعداد و شاخص‌های کلیدی که موفقیت این پروژه را نشان می‌دهند.
+        </p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result-card reveal">
+          <div class="result-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/></svg>
+          </div>
+          <div class="result-number">۱۸۰</div>
+          <div class="result-label" data-i18n="result1">کیلومتر خط اجرا شده</div>
+        </div>
+
+        <div class="result-card reveal">
+          <div class="result-icon">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="result-number">+۱۵,۰۰۰</div>
+          <div class="result-label" data-i18n="result2">جوش اجرا شده</div>
+        </div>
+
+        <div class="result-card reveal">
+          <div class="result-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="result-number">۱۰۰٪</div>
+          <div class="result-label" data-i18n="result3">موفقیت در تست هیدرواستاتیک</div>
+        </div>
+
+        <div class="result-card reveal">
+          <div class="result-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="result-number">+۳۰۰</div>
+          <div class="result-label" data-i18n="result4">نیروی متخصص به‌کار گرفته شده</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       پروژه‌های مشابه
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="relatedEyebrow">پروژه‌های مشابه</span>
+        <h2 class="section-title" data-i18n="relatedTitle">نمونه‌کارهای مرتبط</h2>
+        <p class="section-desc" data-i18n="relatedDesc">
+          سایر پروژه‌های ما در حوزه خطوط انتقال، تست هیدرواستاتیک و مشاوره.
+        </p>
+      </div>
+
+      <div class="related-grid">
+
+        <article class="related-card reveal">
+          <div class="related-image">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" alt="تست هیدرواستاتیک" loading="lazy" />
+          </div>
+          <div class="related-body">
+            <h3 data-i18n="related1Title">تست هیدرواستاتیک خط گاز ۲۴ اینچ</h3>
+            <p data-i18n="related1Desc">
+              اجرای تست هیدرواستاتیک روی ۹۵ کیلومتر خط لوله گاز طبق API 1110 و ASME B31.8.
+            </p>
+            <a href="project-detail.html" class="related-link">
+              <span data-i18n="viewProject">مشاهده پروژه</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="related-card reveal">
+          <div class="related-image">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="مشاوره فنی" loading="lazy" />
+          </div>
+          <div class="related-body">
+            <h3 data-i18n="related2Title">مشاوره فنی پروژه پالایشگاهی</h3>
+            <p data-i18n="related2Desc">
+              مشاوره فنی کامل شامل متره، کنترل پروژه و مدیریت پیمان در پروژه توسعه پالایشگاه.
+            </p>
+            <a href="project-detail.html" class="related-link">
+              <span data-i18n="viewProject">مشاهده پروژه</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="related-card reveal">
+          <div class="related-image">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="ایمن‌سازی" loading="lazy" />
+          </div>
+          <div class="related-body">
+            <h3 data-i18n="related3Title">ایمن‌سازی خط انتقال در بستر رودخانه</h3>
+            <p data-i18n="related3Desc">
+              ایمن‌سازی خط انتقال نفت در بستر رودخانه کارون با روش HDD و حفاظت کاتدی.
+            </p>
+            <a href="project-detail.html" class="related-link">
+              <span data-i18n="viewProject">مشاهده پروژه</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">پروژه مشابهی در دست دارید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          تیم متخصص ما آماده ارائه مشاوره تخصصی و اجرای پروژه‌های خطوط انتقال نفت و گاز با بالاترین استانداردها است.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">درخواست مشاوره</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="portfolio.html" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">مشاهده سایر پروژه‌ها</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "جزئیات پروژه | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadDetail: "جزئیات پروژه",
+        projCategory: "خطوط انتقال نفت و گاز",
+        projTitle1: "خط انتقال نفت ۳۶ اینچ",
+        projTitle2: " جنوب به مرکز",
+        projHeroDesc: "اجرای ۱۸۰ کیلومتر خط انتقال نفت خام از پالایشگاه جنوب به مرکز کشور — شامل لوله‌گذاری، جوشکاری، تست هیدرواستاتیک و راه‌اندازی طبق استانداردهای بین‌المللی API و ASME.",
+
+        qLabelLocation: "موقعیت",
+        qValueLocation: "جنوب ایران",
+        qLabelDuration: "مدت زمان",
+        qValueDuration: "۱۸ ماه",
+        qLabelLength: "طول خط",
+        qValueLength: "۱۸۰ کیلومتر",
+        qLabelStatus: "وضعیت",
+        qValueStatus: "تحویل موفق",
+
+        aboutProjectTitle: "درباره پروژه",
+        aboutProjectP1: "این پروژه یکی از بزرگ‌ترین پروژه‌های خطوط انتقال نفت خام در کشور بود که با هدف انتقال نفت خام از پالایشگاه جنوب به مرکز کشور و افزایش ظرفیت انتقال نفت طراحی و اجرا شد. پروژه با رعایت کامل استانداردهای بین‌المللی API 5L، API 1104، ASME B31.4 و NACE انجام شد.",
+        aboutProjectP2: "در طول اجرای پروژه، تیم ما مسئولیت کامل لوله‌گذاری، جوشکاری، بازرسی غیرمخرب، حفاظت کاتدی و تست هیدرواستاتیک را بر عهده داشت. این پروژه با موفقیت و در زمان‌بندی مشخص به کارفرما تحویل داده شد.",
+
+        scopeTitle: "حوزه خدمات",
+        scope1: "تسطیح و آماده‌سازی مسیر به طول ۱۸۰ کیلومتر",
+        scope2: "کانال‌کنی و لوله‌گذاری در بسترهای مختلف",
+        scope3: "جوشکاری طبق API 1104 و بازرسی NDT کامل",
+        scope4: "اجرای حفاظت کاتدی طبق استاندارد NACE SP0169",
+        scope5: "تست هیدرواستاتیک طبق API 1110",
+        scope6: "راه‌اندازی و تحویل نهایی پروژه",
+
+        specsTitle: "مشخصات پروژه",
+        specCategoryLabel: "دسته‌بندی",
+        specCategoryValue: "خطوط انتقال",
+        specLengthLabel: "طول خط",
+        specLengthValue: "۱۸۰ کیلومتر",
+        specDiameterLabel: "قطر لوله",
+        specDiameterValue: "۳۶ اینچ",
+        specGradeLabel: "گرید لوله",
+        specGradeValue: "API 5L X60",
+        specLocationLabel: "موقعیت",
+        specLocationValue: "جنوب ایران",
+        specDurationLabel: "مدت زمان",
+        specDurationValue: "۱۸ ماه",
+        specYearLabel: "سال اجرا",
+        specYearValue: "۱۴۰۲",
+        specStatusLabel: "وضعیت",
+        specStatusValue: "تحویل موفق",
+
+        timelineEyebrow: "مراحل اجرا",
+        timelineTitle: "مسیر اجرای پروژه در ۶ مرحله",
+        timelineDesc: "از مطالعات اولیه تا تحویل نهایی، هر مرحله با دقت و طبق استانداردهای بین‌المللی اجرا شد.",
+
+        phase1Title: "مطالعات و طراحی اولیه",
+        phase1Duration: "۳ ماه",
+        phase1Desc: "مطالعات مسیریابی، بررسی شرایط زمین‌شناسی، طراحی هیدرولیکی خط و تهیه نقشه‌های اجرایی طبق استاندارد ASME B31.4.",
+
+        phase2Title: "تسطیح و آماده‌سازی مسیر",
+        phase2Duration: "۴ ماه",
+        phase2Desc: "تسطیح و آماده‌سازی مسیر به طول ۱۸۰ کیلومتر، شامل پاک‌سازی، تسطیح و ایجاد دسترسی‌های لازم برای عملیات اجرایی.",
+
+        phase3Title: "کانال‌کنی و لوله‌گذاری",
+        phase3Duration: "۵ ماه",
+        phase3Desc: "کانال‌کنی طبق مشخصات طراحی، آماده‌سازی ترانشه، خم‌کاری لوله‌ها و لوله‌گذاری در بسترهای مختلف از جمله بسترهای سخت و سنگی.",
+
+        phase4Title: "جوشکاری و بازرسی NDT",
+        phase4Duration: "۴ ماه",
+        phase4Desc: "جوشکاری خطوط طبق API 1104 توسط جوشکاران دارای گواهینامه، انجام تست‌های غیرمخرب (RT, UT, MT, PT) و مستندسازی کامل جوش‌ها.",
+
+        phase5Title: "حفاظت کاتدی و تست هیدرواستاتیک",
+        phase5Duration: "۳ ماه",
+        phase5Desc: "اجرای سیستم حفاظت کاتدی طبق NACE SP0169، پوشش‌های ضد خوردگی و اجرای تست هیدرواستاتیک طبق API 1110 با مانیتورینگ دقیق فشار و دما.",
+
+        phase6Title: "راه‌اندازی و تحویل نهایی",
+        phase6Duration: "۲ ماه",
+        phase6Desc: "راه‌اندازی خط، انجام تست‌های نهایی، تهیه مستندات As-Built و تحویل کامل پروژه به کارفرما با گزارش‌های تفصیلی.",
+
+        resultsEyebrow: "نتایج کلیدی",
+        resultsTitle: "دستاوردهای این پروژه",
+        resultsDesc: "اعداد و شاخص‌های کلیدی که موفقیت این پروژه را نشان می‌دهند.",
+        result1: "کیلومتر خط اجرا شده",
+        result2: "جوش اجرا شده",
+        result3: "موفقیت در تست هیدرواستاتیک",
+        result4: "نیروی متخصص به‌کار گرفته شده",
+
+        relatedEyebrow: "پروژه‌های مشابه",
+        relatedTitle: "نمونه‌کارهای مرتبط",
+        relatedDesc: "سایر پروژه‌های ما در حوزه خطوط انتقال، تست هیدرواستاتیک و مشاوره.",
+        related1Title: "تست هیدرواستاتیک خط گاز ۲۴ اینچ",
+        related1Desc: "اجرای تست هیدرواستاتیک روی ۹۵ کیلومتر خط لوله گاز طبق API 1110 و ASME B31.8.",
+        related2Title: "مشاوره فنی پروژه پالایشگاهی",
+        related2Desc: "مشاوره فنی کامل شامل متره، کنترل پروژه و مدیریت پیمان در پروژه توسعه پالایشگاه.",
+        related3Title: "ایمن‌سازی خط انتقال در بستر رودخانه",
+        related3Desc: "ایمن‌سازی خط انتقال نفت در بستر رودخانه کارون با روش HDD و حفاظت کاتدی.",
+        viewProject: "مشاهده پروژه",
+
+        finalCtaTitle: "پروژه مشابهی در دست دارید؟",
+        finalCtaDesc: "تیم متخصص ما آماده ارائه مشاوره تخصصی و اجرای پروژه‌های خطوط انتقال نفت و گاز با بالاترین استانداردها است.",
+        finalCtaBtn1: "درخواست مشاوره",
+        finalCtaBtn2: "مشاهده سایر پروژه‌ها",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Project Details | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadDetail: "Project Details",
+        projCategory: "Oil and Gas Pipelines",
+        projTitle1: "36-inch Oil Pipeline",
+        projTitle2: " South to Center",
+        projHeroDesc: "Execution of 180 km crude oil pipeline from southern refinery to the center of the country — including pipelining, welding, hydrostatic testing, and commissioning per API and ASME international standards.",
+
+        qLabelLocation: "Location",
+        qValueLocation: "Southern Iran",
+        qLabelDuration: "Duration",
+        qValueDuration: "18 months",
+        qLabelLength: "Line Length",
+        qValueLength: "180 km",
+        qLabelStatus: "Status",
+        qValueStatus: "Delivered Successfully",
+
+        aboutProjectTitle: "About the Project",
+        aboutProjectP1: "This project was one of the largest crude oil pipeline projects in the country, designed and executed with the aim of transferring crude oil from the southern refinery to the center and increasing oil transmission capacity. The project was executed in full compliance with international standards API 5L, API 1104, ASME B31.4, and NACE.",
+        aboutProjectP2: "During project execution, our team was fully responsible for pipelining, welding, non-destructive testing, cathodic protection, and hydrostatic testing. The project was successfully delivered to the client on schedule.",
+
+        scopeTitle: "Scope of Services",
+        scope1: "Leveling and preparing 180 km of route",
+        scope2: "Trenching and pipelining in various beds",
+        scope3: "Welding per API 1104 and full NDT inspection",
+        scope4: "Cathodic protection per NACE SP0169 standard",
+        scope5: "Hydrostatic testing per API 1110",
+        scope6: "Commissioning and final project delivery",
+
+        specsTitle: "Project Specifications",
+        specCategoryLabel: "Category",
+        specCategoryValue: "Pipelines",
+        specLengthLabel: "Line Length",
+        specLengthValue: "180 km",
+        specDiameterLabel: "Pipe Diameter",
+        specDiameterValue: "36 inch",
+        specGradeLabel: "Pipe Grade",
+        specGradeValue: "API 5L X60",
+        specLocationLabel: "Location",
+        specLocationValue: "Southern Iran",
+        specDurationLabel: "Duration",
+        specDurationValue: "18 months",
+        specYearLabel: "Year",
+        specYearValue: "2023",
+        specStatusLabel: "Status",
+        specStatusValue: "Delivered Successfully",
+
+        timelineEyebrow: "Execution Phases",
+        timelineTitle: "Project Execution Path in 6 Phases",
+        timelineDesc: "From initial studies to final delivery, each phase was executed precisely per international standards.",
+
+        phase1Title: "Initial Studies and Design",
+        phase1Duration: "3 months",
+        phase1Desc: "Route studies, geological condition assessment, hydraulic design of the line, and preparation of executive drawings per ASME B31.4 standard.",
+
+        phase2Title: "Leveling and Route Preparation",
+        phase2Duration: "4 months",
+        phase2Desc: "Leveling and preparing 180 km of route, including clearing, leveling, and creating necessary accesses for execution operations.",
+
+        phase3Title: "Trenching and Pipelining",
+        phase3Duration: "5 months",
+        phase3Desc: "Trenching per design specifications, trench preparation, pipe bending, and pipelining in various beds including hard and rocky beds.",
+
+        phase4Title: "Welding and NDT Inspection",
+        phase4Duration: "4 months",
+        phase4Desc: "Line welding per API 1104 by certified welders, performing non-destructive testing (RT, UT, MT, PT), and complete weld documentation.",
+
+        phase5Title: "Cathodic Protection and Hydrostatic Testing",
+        phase5Duration: "3 months",
+        phase5Desc: "Implementation of cathodic protection system per NACE SP0169, anti-corrosion coatings, and hydrostatic testing per API 1110 with precise pressure and temperature monitoring.",
+
+        phase6Title: "Commissioning and Final Delivery",
+        phase6Duration: "2 months",
+        phase6Desc: "Line commissioning, final testing, preparation of As-Built documentation, and complete delivery of the project to the client with detailed reports.",
+
+        resultsEyebrow: "Key Results",
+        resultsTitle: "Achievements of This Project",
+        resultsDesc: "Key numbers and indicators that demonstrate the success of this project.",
+        result1: "Kilometers of Line Executed",
+        result2: "Welds Executed",
+        result3: "Success in Hydrostatic Testing",
+        result4: "Specialized Workforce Deployed",
+
+        relatedEyebrow: "Related Projects",
+        relatedTitle: "Similar Projects",
+        relatedDesc: "Our other projects in pipelines, hydrostatic testing, and consulting.",
+        related1Title: "24-inch Gas Pipeline Hydrostatic Test",
+        related1Desc: "Hydrostatic testing on 95 km of gas pipeline per API 1110 and ASME B31.8.",
+        related2Title: "Refinery Project Technical Consulting",
+        related2Desc: "Complete technical consulting including surveying, project control, and contract management in refinery expansion project.",
+        related3Title: "Pipeline Securing in Riverbed",
+        related3Desc: "Securing oil pipeline in Karun riverbed using HDD method and cathodic protection.",
+        viewProject: "View Project",
+
+        finalCtaTitle: "Have a Similar Project in Hand?",
+        finalCtaDesc: "Our expert team is ready to provide specialized consulting and execute oil and gas pipeline projects to the highest standards.",
+        finalCtaBtn1: "Request Consultation",
+        finalCtaBtn2: "View Other Projects",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

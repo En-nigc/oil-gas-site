@@ -1,0 +1,3136 @@
+<!--
+  نام صفحه: service-legal.html - مشاوره حقوقی پیمان و پروژه
+  توضیح: صفحه تخصصی خدمت دوم — گزارش تاخیرات، فسخ، ضبط ضمانت‌نامه، قصور کارفرما، حل اختلاف
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، تب‌های تعاملی، تایم‌لاین پرونده حقوقی، جدول تفصیلی،
+            ماشین‌حساب خسارت تاخیر، چک‌لیست تعاملی، CTA چندگانه
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="مشاوره حقوقی پیمان و پروژه — گزارش تاخیرات، فسخ قرارداد، ضبط ضمانت‌نامه، پیگیری قصور کارفرما و حل اختلاف" />
+  <title>مشاوره حقوقی پیمان و پروژه | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه
+       ============================================================ */
+    .page-hero {
+      position: relative;
+      padding: 80px 0 100px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #1e4a6f 100%);
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-inner { position: relative; z-index: 3; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .hero-content-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(243, 156, 18, 0.15);
+      border: 1px solid rgba(243, 156, 18, 0.35);
+      color: var(--accent);
+      font-size: 13px; font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge svg {
+      width: 15px; height: 15px;
+      fill: none; stroke: var(--accent); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 20px;
+      letter-spacing: -0.4px;
+    }
+
+    .page-hero h1 .highlight { color: var(--accent); }
+
+    .page-hero p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 620px;
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    html[lang="en"] .page-hero p { line-height: 1.75; }
+
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* کارت‌های شناور در هیرو */
+    .hero-side-cards {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .side-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; gap: 16px;
+      transition: all var(--transition);
+    }
+
+    .side-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(243, 156, 18, 0.3);
+      transform: translateX(-6px);
+    }
+
+    html[lang="en"] .side-card:hover { transform: translateX(6px); }
+
+    .side-card-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: rgba(243, 156, 18, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .side-card-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .side-card-content h4 {
+      color: var(--text-on-primary);
+      font-size: 14.5px; font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .side-card-content p {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg-card); }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 50px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       بخش معرفی + تصویر
+       ============================================================ */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .intro-image {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      aspect-ratio: 4 / 5;
+    }
+
+    .intro-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .intro-image:hover img { transform: scale(1.05); }
+
+    .intro-image::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(13, 37, 63, 0.6));
+      pointer-events: none;
+    }
+
+    .intro-badge {
+      position: absolute;
+      bottom: 24px; right: 24px;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 16px 22px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(243, 156, 18, 0.4);
+      z-index: 2;
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    html[lang="en"] .intro-badge { right: auto; left: 24px; }
+
+    .intro-badge svg {
+      width: 26px; height: 26px;
+      stroke: var(--primary); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .intro-badge-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .intro-badge-num {
+      font-size: 22px; font-weight: 800;
+    }
+
+    .intro-badge-label {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-content .section-eyebrow { text-align: right; }
+    html[lang="en"] .intro-content .section-eyebrow { text-align: left; }
+
+    .intro-content .section-title { text-align: right; }
+    html[lang="en"] .intro-content .section-title { text-align: left; }
+
+    .intro-content > p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.95;
+      margin-bottom: 20px;
+    }
+
+    html[lang="en"] .intro-content > p { line-height: 1.8; }
+
+    .intro-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .intro-highlight {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 16px;
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .intro-highlight:hover {
+      border-color: var(--accent);
+      background: var(--bg-card);
+      transform: translateY(-2px);
+    }
+
+    .intro-highlight svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .intro-highlight span {
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       بخش خدمات (تب‌های تعاملی)
+       ============================================================ */
+    .services-tabs {
+      display: flex; justify-content: center;
+      gap: 8px; flex-wrap: wrap;
+      margin-bottom: 50px;
+      padding: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      max-width: 880px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tab-btn {
+      padding: 12px 22px;
+      border-radius: 100px;
+      color: var(--text-light);
+      font-size: 13.5px; font-weight: 600;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .tab-btn:hover { color: var(--accent); }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--text-on-primary);
+      box-shadow: 0 6px 18px rgba(13, 37, 63, 0.2);
+    }
+
+    .tab-btn svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeInTab 0.4s ease;
+    }
+
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition);
+    }
+
+    .panel-grid:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.25);
+    }
+
+    .panel-content h3 {
+      font-size: 24px; font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .panel-content > p {
+      font-size: 14.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    html[lang="en"] .panel-content > p { line-height: 1.75; }
+
+    .panel-features {
+      display: flex; flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .panel-feature {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .panel-feature svg {
+      width: 20px; height: 20px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .panel-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-md);
+    }
+
+    .panel-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .panel-grid:hover .panel-image img { transform: scale(1.05); }
+
+    /* ============================================================
+       آمار کلیدی
+       ============================================================ */
+    .stats-strip {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-strip::before {
+      content: "";
+      position: absolute; top: -30%; left: -10%;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .stats-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-box { padding: 10px; }
+
+    .stat-box-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      background: rgba(243, 156, 18, 0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .stat-box-icon svg {
+      width: 26px; height: 26px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .stat-box-num {
+      font-size: 36px; font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.2; margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .stat-box-label {
+      font-size: 14px;
+      color: rgba(236, 240, 241, 0.75);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       تایم‌لاین پرونده حقوقی
+       ============================================================ */
+    .case-timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding-right: 40px;
+    }
+
+    html[lang="en"] .case-timeline {
+      padding-right: 0;
+      padding-left: 40px;
+    }
+
+    .case-timeline::before {
+      content: "";
+      position: absolute;
+      top: 10px; bottom: 10px;
+      right: 15px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--border));
+    }
+
+    html[lang="en"] .case-timeline::before {
+      right: auto;
+      left: 15px;
+    }
+
+    .case-step {
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    .case-step:last-child { padding-bottom: 0; }
+
+    .case-dot {
+      position: absolute;
+      top: 4px;
+      right: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 4px var(--bg);
+      z-index: 1;
+      transition: all var(--transition);
+    }
+
+    html[lang="en"] .case-dot {
+      right: auto;
+      left: 0;
+    }
+
+    .case-step:hover .case-dot {
+      background: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .case-dot svg {
+      width: 14px; height: 14px;
+      stroke: var(--accent); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .case-step:hover .case-dot svg { stroke: var(--primary); }
+
+    .case-content {
+      padding-right: 60px;
+    }
+
+    html[lang="en"] .case-content {
+      padding-right: 0;
+      padding-left: 60px;
+    }
+
+    .case-content h4 {
+      font-size: 17px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .case-content p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.85;
+    }
+
+    html[lang="en"] .case-content p { line-height: 1.7; }
+
+    /* ============================================================
+       جدول تفصیلی
+       ============================================================ */
+    .table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .data-table thead {
+      background: var(--primary);
+    }
+
+    .data-table th {
+      padding: 18px 20px;
+      text-align: right;
+      color: var(--text-on-primary);
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    html[lang="en"] .data-table th { text-align: left; }
+
+    .data-table td {
+      padding: 16px 20px;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.7;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table tbody tr {
+      transition: background var(--transition);
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--bg-soft);
+    }
+
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    .data-table td:first-child {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-success { background: rgba(22, 160, 133, 0.1); color: var(--success); }
+    .badge-info { background: rgba(52, 152, 219, 0.1); color: var(--info); }
+    .badge-accent { background: rgba(243, 156, 18, 0.1); color: var(--accent); }
+    .badge-danger { background: rgba(231, 76, 60, 0.1); color: var(--danger); }
+
+    /* ============================================================
+       ماشین‌حساب خسارت تاخیر
+       ============================================================ */
+    .calculator-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calculator-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--info), var(--success));
+    }
+
+    .calc-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .calc-header-icon {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .calc-header-icon svg {
+      width: 32px; height: 32px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .calc-header h3 {
+      font-size: 22px; font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .calc-header p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+
+    .calc-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .calc-field {
+      display: flex; flex-direction: column;
+      gap: 8px;
+    }
+
+    .calc-field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .calc-field input,
+    .calc-field select {
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    .calc-field input:focus,
+    .calc-field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.12);
+    }
+
+    .calc-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .calc-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.3);
+    }
+
+    .calc-btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .calc-result {
+      display: none;
+      margin-top: 24px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(243, 156, 18, 0.08), rgba(52, 152, 219, 0.05));
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      animation: fadeInTab 0.4s ease;
+    }
+
+    .calc-result.show { display: block; }
+
+    .calc-result-title {
+      font-size: 14px; font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .calc-result-value {
+      font-size: 36px; font-weight: 900;
+      color: var(--primary);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .calc-result-unit {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .calc-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: rgba(52, 152, 219, 0.06);
+      border-right: 3px solid var(--info);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    html[lang="en"] .calc-note {
+      border-right: none;
+      border-left: 3px solid var(--info);
+    }
+
+    /* ============================================================
+       چک‌لیست تعاملی
+       ============================================================ */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .checklist-item {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex; align-items: flex-start; gap: 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+      user-select: none;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .checklist-item.checked {
+      background: rgba(22, 160, 133, 0.04);
+      border-color: var(--success);
+    }
+
+    .checklist-box {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+      margin-top: 2px;
+    }
+
+    .checklist-item.checked .checklist-box {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .checklist-box svg {
+      width: 16px; height: 16px;
+      stroke: white; stroke-width: 3;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .checklist-item.checked .checklist-box svg { opacity: 1; }
+
+    .checklist-content h4 {
+      font-size: 14.5px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .checklist-content p {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+
+    html[lang="en"] .checklist-content p { line-height: 1.65; }
+
+    .checklist-summary {
+      margin-top: 30px;
+      padding: 22px 26px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 20px; flex-wrap: wrap;
+      transition: all var(--transition);
+    }
+
+    .checklist-summary.active {
+      border-color: var(--danger);
+      background: rgba(231, 76, 60, 0.04);
+    }
+
+    .checklist-summary-text {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 15px; font-weight: 600;
+      color: var(--primary);
+    }
+
+    .checklist-summary-text svg {
+      width: 24px; height: 24px;
+      stroke: var(--danger); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .checklist-count {
+      font-size: 22px; font-weight: 800;
+      color: var(--danger);
+    }
+
+    /* ============================================================
+       آکاردئون FAQ
+       ============================================================ */
+    .faq-accordion {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex; flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .faq-item.open {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .faq-header {
+      padding: 22px 26px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .faq-header:hover { background: rgba(243, 156, 18, 0.03); }
+
+    .faq-title {
+      font-size: 15.5px; font-weight: 700;
+      color: var(--primary);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .faq-toggle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .faq-toggle svg {
+      width: 16px; height: 16px;
+      stroke: var(--primary); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-toggle {
+      background: var(--primary);
+    }
+
+    .faq-item.open .faq-toggle svg {
+      stroke: var(--accent);
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-item.open .faq-body { max-height: 500px; }
+
+    .faq-content {
+      padding: 0 26px 24px;
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .faq-content { line-height: 1.75; }
+
+    /* ============================================================
+       CTA نهایی
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-content-grid { grid-template-columns: 1fr; gap: 40px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+      .intro-image { aspect-ratio: 16 / 10; max-height: 420px; }
+      .panel-grid { grid-template-columns: 1fr; gap: 30px; padding: 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 60px 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .stat-box-num { font-size: 30px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .intro-highlights { grid-template-columns: 1fr; }
+      .services-tabs { padding: 6px; gap: 6px; overflow-x: auto; flex-wrap: nowrap; max-width: 100%; }
+      .tab-btn { padding: 10px 16px; font-size: 12.5px; flex-shrink: 0; }
+      .data-table { font-size: 12.5px; }
+      .data-table th, .data-table td { padding: 12px 14px; }
+      .checklist-summary { flex-direction: column; text-align: center; }
+      .calc-form { grid-template-columns: 1fr; }
+      .calculator-wrapper { padding: 28px 22px; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .panel-grid { padding: 24px 20px; }
+      .intro-badge { padding: 12px 16px; bottom: 16px; right: 16px; }
+      html[lang="en"] .intro-badge { right: auto; left: 16px; }
+      .hero-buttons { flex-direction: column; }
+      .data-table th, .data-table td { padding: 10px 12px; font-size: 12px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .case-timeline { padding-right: 30px; }
+      html[lang="en"] .case-timeline { padding-right: 0; padding-left: 30px; }
+      .case-content { padding-right: 50px; }
+      html[lang="en"] .case-content { padding-right: 0; padding-left: 50px; }
+      .calc-result-value { font-size: 28px; }
+    }
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link active" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link active" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو صفحه
+       ============================================================ -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="container">
+      <div class="page-hero-inner">
+
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="services.html" data-i18n="navServices">خدمات</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadLegal">مشاوره حقوقی</span>
+        </div>
+
+        <div class="hero-content-grid">
+
+          <div class="hero-content">
+            <span class="hero-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/><path d="M15 7l-2 6a4 4 0 0 0 8 0l-2-6"/><path d="M3 21h18"/></svg>
+              <span data-i18n="heroBadge">خدمت تخصصی ۰۲</span>
+            </span>
+
+            <h1>
+              <span data-i18n="heroTitle1">مشاوره حقوقی</span>
+              <span class="highlight" data-i18n="heroTitle2"> پیمان و پروژه</span>
+            </h1>
+
+            <p data-i18n="heroDesc">
+              از تهیه گزارش تاخیرات و پیگیری قصور کارفرما تا مسائل حقوقی فسخ، ضبط ضمانت‌نامه و حل اختلاف در مراجع ذی‌صلاح — وکیل حقوقی شما در پروژه‌های نفت و گاز.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="contact.html" class="btn btn-primary">
+                <span data-i18n="heroBtn1">درخواست مشاوره</span>
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </a>
+              <a href="#services-detail" class="btn btn-outline">
+                <span data-i18n="heroBtn2">مشاهده جزئیات خدمات</span>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-side-cards">
+
+            <div class="side-card">
+              <div class="side-card-icon">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </div>
+              <div class="side-card-content">
+                <h4 data-i18n="sideCard1Title">گزارش تاخیرات دقیق</h4>
+                <p data-i18n="sideCard1Desc">مستندسازی کامل برای پیگیری حقوقی</p>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-icon">
+                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+              </div>
+              <div class="side-card-content">
+                <h4 data-i18n="sideCard2Title">ضبط ضمانت‌نامه</h4>
+                <p data-i18n="sideCard2Desc">پیگیری تخصصی و قانونی</p>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              </div>
+              <div class="side-card-content">
+                <h4 data-i18n="sideCard3Title">حل اختلاف حرفه‌ای</h4>
+                <p data-i18n="sideCard3Desc">در مراجع ذی‌صلاح و داوری</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       معرفی خدمت + تصویر
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="intro-grid">
+
+        <div class="intro-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+            alt="مشاوره حقوقی پیمان"
+            loading="lazy"
+          />
+          <div class="intro-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/><path d="M15 7l-2 6a4 4 0 0 0 8 0l-2-6"/></svg>
+            <div class="intro-badge-text">
+              <span class="intro-badge-num">+۶۰</span>
+              <span class="intro-badge-label" data-i18n="introBadge">پرونده حقوقی موفق</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-content reveal">
+          <span class="section-eyebrow" data-i18n="introEyebrow">درباره این خدمت</span>
+          <h2 class="section-title" data-i18n="introTitle">حقوق پیمان؛ تخصصی که پروژه را نجات می‌دهد</h2>
+
+          <p data-i18n="introP1">
+            در پروژه‌های نفت و گاز، مسائل حقوقی می‌توانند پروژه‌ای موفق را به شکست تبدیل کنند. از تاخیرات کارفرما گرفته تا فسخ ناعادلانه قرارداد، هر مورد نیازمند دانش تخصصی و تجربه عملی است.
+          </p>
+
+          <p data-i18n="introP2">
+            تیم حقوقی ما با تسلط بر قوانین پیمانکاری، شرایط عمومی و خصوصی پیمان و آیین‌نامه‌های نفت و گاز، در تمام مراحل در کنار شماست — از مستندسازی تا طرح دعوا در مراجع ذی‌صلاح.
+          </p>
+
+          <div class="intro-highlights">
+
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="introH1">گزارش تاخیرات حرفه‌ای</span>
+            </div>
+
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+              <span data-i18n="introH2">مسائل حقوقی فسخ</span>
+            </div>
+
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span data-i18n="introH3">ضبط ضمانت‌نامه</span>
+            </div>
+
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="introH4">حل اختلاف و داوری</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       خدمات تفصیلی با تب
+       ============================================================ -->
+  <section class="section section-alt" id="services-detail">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="tabsEyebrow">سرویس‌های تخصصی</span>
+        <h2 class="section-title" data-i18n="tabsTitle">خدمات حقوقی این محور</h2>
+        <p class="section-desc" data-i18n="tabsDesc">
+          روی هر سرویس کلیک کنید تا جزئیات، مزایا و مراحل آن را ببینید.
+        </p>
+      </div>
+
+      <!-- تب‌ها -->
+      <div class="services-tabs reveal">
+        <button class="tab-btn active" data-tab="delay">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span data-i18n="tabDelay">گزارش تاخیرات</span>
+        </button>
+        <button class="tab-btn" data-tab="termination">
+          <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+          <span data-i18n="tabTermination">فسخ قرارداد</span>
+        </button>
+        <button class="tab-btn" data-tab="guarantee">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span data-i18n="tabGuarantee">ضبط ضمانت‌نامه</span>
+        </button>
+        <button class="tab-btn" data-tab="employer">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="tabEmployer">قصور کارفرما</span>
+        </button>
+        <button class="tab-btn" data-tab="dispute">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span data-i18n="tabDispute">حل اختلاف</span>
+        </button>
+      </div>
+
+      <!-- پنل گزارش تاخیرات -->
+      <div class="tab-panel active" id="panel-delay">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelDelayTitle">تهیه گزارش تاخیرات پروژه</h3>
+            <p data-i18n="panelDelayDesc">
+              گزارش تاخیرات، سند رسمی مستندسازی دلایل تاخیر و مبنای قانونی مطالبه خسارت است. تهیه دقیق آن، حق پیمانکار را در مراجع قانونی تضمین می‌کند.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelDelayF1">مستندسازی کامل وقایع و مکاتبات</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelDelayF2">تحلیل دلایل تاخیر (کارفرما / قوه قاهره)</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelDelayF3">محاسبه خسارت تاخیر طبق قرارداد</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelDelayF4">ارائه گزارش به مراجع ذی‌صلاح</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80" alt="گزارش تاخیرات" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل فسخ -->
+      <div class="tab-panel" id="panel-termination">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelTerminationTitle">مسائل حقوقی فسخ قرارداد</h3>
+            <p data-i18n="panelTerminationDesc">
+              فسخ قرارداد، حساس‌ترین مرحله در روابط پیمانکاری است. ما با تحلیل دقیق شرایط قراردادی و قانونی، از حقوق شما در این مرحله دفاع می‌کنیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTerminationF1">بررسی شرایط قانونی و قراردادی فسخ</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTerminationF2">تهیه اظهارنامه و مکاتبات رسمی</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTerminationF3">دفاع در برابر فسخ ناعادلانه</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTerminationF4">مطالبه خسارات ناشی از فسخ</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="فسخ قرارداد" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل ضبط ضمانت‌نامه -->
+      <div class="tab-panel" id="panel-guarantee">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelGuaranteeTitle">ضبط و پیگیری ضمانت‌نامه</h3>
+            <p data-i18n="panelGuaranteeDesc">
+              ضبط ناعادلانه ضمانت‌نامه، یکی از رایج‌ترین چالش‌های پیمانکاران است. ما با پیگیری حقوقی تخصصی، از منافع مالی شما دفاع می‌کنیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelGuaranteeF1">تحلیل قانونی درخواست ضبط</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelGuaranteeF2">تهیه لایحه دفاعیه تخصصی</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelGuaranteeF3">پیگیری در بانک و مراجع ذی‌صلاح</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelGuaranteeF4">آزادسازی ضمانت‌نامه پس از رفع تعهد</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="ضبط ضمانت‌نامه" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل قصور کارفرما -->
+      <div class="tab-panel" id="panel-employer">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelEmployerTitle">پیگیری قصور کارفرما</h3>
+            <p data-i18n="panelEmployerDesc">
+              قصور کارفرما در انجام تعهدات قراردادی — از عدم تحویل زمین تا عدم پرداخت صورت‌وضعیت — می‌تواند پروژه را متوقف کند. ما با پیگیری حقوقی دقیق، حقوق شما را احیا می‌کنیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelEmployerF1">مستندسازی موارد قصور کارفرما</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelEmployerF2">ارسال اظهارنامه و مکاتبات رسمی</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelEmployerF3">مطالبه خسارت و تمدید مدت</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelEmployerF4">پیگیری در مراجع حل اختلاف</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="قصور کارفرما" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل حل اختلاف -->
+      <div class="tab-panel" id="panel-dispute">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelDisputeTitle">حل اختلاف و داوری تخصصی</h3>
+            <p data-i18n="panelDisputeDesc">
+              حل اختلاف بین کارفرما و پیمانکار، نیازمند دانش فنی و حقوقی همزمان است. ما با تجربه در داوری پروژه‌های نفت و گاز، مسیر رسیدن به توافق عادلانه را هموار می‌کنیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelDisputeF1">مذاکره و میانجیگری حرفه‌ای</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelDisputeF2">داوری طبق شرایط خصوصی پیمان</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelDisputeF3">تهیه لوایح و مستندات داوری</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelDisputeF4">پیگیری اجرای رای داوری</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="حل اختلاف" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       آمار کلیدی
+       ============================================================ -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/></svg>
+          </div>
+          <div class="stat-box-num">+۶۰</div>
+          <div class="stat-box-label" data-i18n="stat1">پرونده حقوقی موفق</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-box-num">+۲۵۰</div>
+          <div class="stat-box-label" data-i18n="stat2">گزارش تاخیرات تنظیم‌شده</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="stat-box-num">+۹۵</div>
+          <div class="stat-box-label" data-i18n="stat3">درصد موفقیت در پرونده‌ها</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="stat-box-num">+۴۰</div>
+          <div class="stat-box-label" data-i18n="stat4">پرونده داوری موفق</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       تایم‌لاین پرونده حقوقی
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="caseEyebrow">فرآیند پیگیری</span>
+        <h2 class="section-title" data-i18n="caseTitle">مسیر حقوقی پرونده شما</h2>
+        <p class="section-desc" data-i18n="caseDesc">
+          هر پرونده حقوقی از مرحله مستندسازی تا اجرای رای، مسیر مشخصی را طی می‌کند. در تمام مراحل در کنار شما هستیم.
+        </p>
+      </div>
+
+      <div class="case-timeline">
+
+        <div class="case-step reveal">
+          <div class="case-dot">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="case-content">
+            <h4 data-i18n="case1Title">مشاوره و بررسی اولیه</h4>
+            <p data-i18n="case1Desc">بررسی مستندات، قرارداد و شرایط پرونده برای تعیین مسیر حقوقی صحیح.</p>
+          </div>
+        </div>
+
+        <div class="case-step reveal">
+          <div class="case-dot">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="case-content">
+            <h4 data-i18n="case2Title">مستندسازی و تهیه گزارش</h4>
+            <p data-i18n="case2Desc">جمع‌آوری مستندات، مکاتبات و تهیه گزارش‌های تخصصی (تاخیرات، قصور و...).</p>
+          </div>
+        </div>
+
+        <div class="case-step reveal">
+          <div class="case-dot">
+            <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </div>
+          <div class="case-content">
+            <h4 data-i18n="case3Title">مکاتبات و اظهارنامه رسمی</h4>
+            <p data-i18n="case3Desc">ارسال اظهارنامه و مکاتبات رسمی برای احقاق حقوق قانونی شما.</p>
+          </div>
+        </div>
+
+        <div class="case-step reveal">
+          <div class="case-dot">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div class="case-content">
+            <h4 data-i18n="case4Title">مذاکره، داوری یا طرح دعوا</h4>
+            <p data-i18n="case4Desc">تلاش برای حل مسالمت‌آمیز، و در صورت لزوم، طرح دعوا در مراجع ذی‌صلاح.</p>
+          </div>
+        </div>
+
+        <div class="case-step reveal">
+          <div class="case-dot">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="case-content">
+            <h4 data-i18n="case5Title">اجرای رای و وصول مطالبات</h4>
+            <p data-i18n="case5Desc">پیگیری اجرای رای صادره و وصول مطالبات و خسارات شما.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ماشین‌حساب خسارت تاخیر
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="calcEyebrow">ابزار تعاملی</span>
+        <h2 class="section-title" data-i18n="calcTitle">ماشین‌حساب تخمینی خسارت تاخیر</h2>
+        <p class="section-desc" data-i18n="calcDesc">
+          یک تخمین سریع از خسارت تاخیر روزانه خود بگیرید. (نتیجه تخمینی است و جایگزین نظر کارشناسی نیست.)
+        </p>
+      </div>
+
+      <div class="calculator-wrapper reveal">
+
+        <div class="calc-header">
+          <div class="calc-header-icon">
+            <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          </div>
+          <h3 data-i18n="calcHeader">محاسبه‌گر خسارت</h3>
+          <p data-i18n="calcHeaderDesc">اطلاعات زیر را وارد کنید تا تخمین خسارت را ببینید.</p>
+        </div>
+
+        <div class="calc-form">
+
+          <div class="calc-field">
+            <label for="calcContract" data-i18n="calcLabel1">مبلغ کل قرارداد (ریال)</label>
+            <input type="number" id="calcContract" placeholder="1000000000" min="0" />
+          </div>
+
+          <div class="calc-field">
+            <label for="calcDelayDays" data-i18n="calcLabel2">تعداد روزهای تاخیر</label>
+            <input type="number" id="calcDelayDays" placeholder="30" min="0" />
+          </div>
+
+          <div class="calc-field">
+            <label for="calcDailyRate" data-i18n="calcLabel3">نرخ روزانه خسارت (٪)</label>
+            <input type="number" id="calcDailyRate" placeholder="0.1" step="0.01" min="0" value="0.1" />
+          </div>
+
+          <div class="calc-field">
+            <label for="calcResponsible" data-i18n="calcLabel4">مسئول تاخیر</label>
+            <select id="calcResponsible">
+              <option value="employer" data-i18n="calcOpt1">کارفرما</option>
+              <option value="contractor" data-i18n="calcOpt2">پیمانکار</option>
+              <option value="force" data-i18n="calcOpt3">قوه قاهره</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button class="calc-btn" id="calcBtn">
+          <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          <span data-i18n="calcBtn">محاسبه خسارت</span>
+        </button>
+
+        <div class="calc-result" id="calcResult">
+          <div class="calc-result-title" data-i18n="calcResultTitle">خسارت تخمینی:</div>
+          <div class="calc-result-value" id="calcResultValue">۰</div>
+          <div class="calc-result-unit" data-i18n="calcResultUnit">ریال</div>
+          <div class="calc-note" data-i18n="calcNote">
+            ⚠️ این محاسبه فقط یک تخمین اولیه است. برای محاسبه دقیق طبق شرایط قرارداد و قوانین، با کارشناسان ما تماس بگیرید.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       جدول تفصیلی خدمات
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="tableEyebrow">جزئیات خدمات</span>
+        <h2 class="section-title" data-i18n="tableTitle">جدول کامل خدمات حقوقی</h2>
+        <p class="section-desc" data-i18n="tableDesc">
+          در یک نگاه، تمام خدماتی که در این محور ارائه می‌دهیم را ببینید.
+        </p>
+      </div>
+
+      <div class="table-wrapper reveal">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="tableHead1">خدمت</th>
+              <th data-i18n="tableHead2">توضیح</th>
+              <th data-i18n="tableHead3">مدت زمان</th>
+              <th data-i18n="tableHead4">نوع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="row1Col1">گزارش تاخیرات</td>
+              <td data-i18n="row1Col2">مستندسازی و تحلیل دلایل تاخیر پروژه</td>
+              <td data-i18n="row1Col3">۲ تا ۴ هفته</td>
+              <td><span class="badge badge-accent" data-i18n="badgeProject">پروژه‌ای</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row2Col1">مسائل حقوقی فسخ</td>
+              <td data-i18n="row2Col2">تحلیل، دفاع و پیگیری حقوقی فسخ قرارداد</td>
+              <td data-i18n="row2Col3">۳ تا ۸ هفته</td>
+              <td><span class="badge badge-danger" data-i18n="badgeCritical">حساس</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row3Col1">ضبط ضمانت‌نامه</td>
+              <td data-i18n="row3Col2">دفاع در برابر ضبط و پیگیری آزادسازی</td>
+              <td data-i18n="row3Col3">۲ تا ۶ هفته</td>
+              <td><span class="badge badge-info" data-i18n="badgeLegal">حقوقی</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row4Col1">قصور کارفرما</td>
+              <td data-i18n="row4Col2">پیگیری حقوقی قصور و مطالبه خسارت</td>
+              <td data-i18n="row4Col3">۴ تا ۱۲ هفته</td>
+              <td><span class="badge badge-accent" data-i18n="badgeProject">پروژه‌ای</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row5Col1">حل اختلاف</td>
+              <td data-i18n="row5Col2">مذاکره، میانجیگری و داوری تخصصی</td>
+              <td data-i18n="row5Col3">۸ تا ۲۴ هفته</td>
+              <td><span class="badge badge-success" data-i18n="badgeArbitration">داوری</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row6Col1">مشاوره قراردادی</td>
+              <td data-i18n="row6Col2">بررسی و تنظیم قرارداد قبل از امضا</td>
+              <td data-i18n="row6Col3">۱ تا ۳ هفته</td>
+              <td><span class="badge badge-info" data-i18n="badgeLegal">حقوقی</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       چک‌لیست تعاملی — علائم هشدار
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="checkEyebrow">ابزار تعاملی</span>
+        <h2 class="section-title" data-i18n="checkTitle">علائم هشدار حقوقی در پروژه شما</h2>
+        <p class="section-desc" data-i18n="checkDesc">
+          اگر یک یا چند مورد از این علائم را در پروژه خود مشاهده می‌کنید، بهتر است قبل از حاد شدن، با کارشناسان ما مشورت کنید.
+        </p>
+      </div>
+
+      <div class="checklist-grid">
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check1Title">تاخیر غیرموجه در پرداخت صورت‌وضعیت</h4>
+            <p data-i18n="check1Desc">کارفرما بیش از حد معمول در پرداخت صورت‌وضعیت‌ها تعلل می‌کند.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check2Title">تهدید به ضبط ضمانت‌نامه</h4>
+            <p data-i18n="check2Desc">کارفرما بدون دلیل موجه، درخواست ضبط ضمانت‌نامه کرده است.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check3Title">درخواست فسخ ناعادلانه</h4>
+            <p data-i18n="check3Desc">کارفرما بدون رعایت تشریفات قراردادی، درخواست فسخ کرده است.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check4Title">عدم تحویل زمین یا نقشه‌ها</h4>
+            <p data-i18n="check4Desc">کارفرما در تحویل زمین، نقشه‌ها یا مصالح تعهد خود را ایفا نمی‌کند.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check5Title">تغییرات بدون دستور کار رسمی</h4>
+            <p data-i18n="check5Desc">کارفرما تغییرات بدون دستور کار مکتوب درخواست می‌کند.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check6Title">عدم پاسخ به مکاتبات رسمی</h4>
+            <p data-i18n="check6Desc">کارفرما به مکاتبات رسمی و اظهارنامه‌ها پاسخ نمی‌دهد.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="checklist-summary" id="checklistSummary">
+        <div class="checklist-summary-text">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span data-i18n="checkSummaryText">موارد هشدار فعال:</span>
+        </div>
+        <div class="checklist-count" id="checkCount">۰ از ۶</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       سوالات متداول
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="faqEyebrow">پرسش‌های متداول</span>
+        <h2 class="section-title" data-i18n="faqTitle">پاسخ به سوالات رایج حقوقی</h2>
+        <p class="section-desc" data-i18n="faqDesc">
+          اگر سوال دیگری دارید، تیم حقوقی ما آماده پاسخگویی است.
+        </p>
+      </div>
+
+      <div class="faq-accordion">
+
+        <div class="faq-item">
+          <div class="faq-header" data-faq>
+            <span class="faq-title" data-i18n="faq1Q">چه زمانی باید گزارش تاخیرات تهیه کنم؟</span>
+            <div class="faq-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content" data-i18n="faq1A">
+              هر چه سریع‌تر بهتر. تهیه گزارش تاخیرات در همان روزهای اولیه تاخیر، شانس پذیرش آن در مراجع قانونی را بسیار بالا می‌برد. مستندسازی تاخیرهای قدیمی دشوارتر است.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" data-faq>
+            <span class="faq-title" data-i18n="faq2Q">آیا می‌توان از ضبط ضمانت‌نامه جلوگیری کرد؟</span>
+            <div class="faq-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content" data-i18n="faq2A">
+              بله، در بسیاری از موارد می‌توان با ارائه لایحه دفاعیه تخصصی و مستندسازی صحیح، از ضبط ناعادلانه ضمانت‌نامه جلوگیری کرد. سریع عمل کردن در این زمینه حیاتی است.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" data-faq>
+            <span class="faq-title" data-i18n="faq3Q">مدت زمان حل اختلاف از طریق داوری چقدر است؟</span>
+            <div class="faq-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content" data-i18n="faq3A">
+              بسته به پیچیدگی پرونده، داوری معمولاً بین ۲ تا ۶ ماه طول می‌کشد. این روش بسیار سریع‌تر از طرح دعوا در دادگاه است.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" data-faq>
+            <span class="faq-title" data-i18n="faq4Q">هزینه خدمات حقوقی چگونه محاسبه می‌شود؟</span>
+            <div class="faq-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content" data-i18n="faq4A">
+              هزینه بر اساس نوع خدمت (مشاوره، داوری، طرح دعوا) و حجم پرونده تعیین می‌شود. جلسه مشاوره اولیه رایگان است.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">پروژه شما نیاز به مشاوره حقوقی دارد؟</h2>
+        <p data-i18n="finalCtaDesc">
+          در یک جلسه مشاوره رایگان، وضعیت حقوقی پروژه خود را بررسی کنید و بهترین مسیر را انتخاب کنید.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">درخواست مشاوره حقوقی</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="tel:+982112345678" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">تماس فوری</span>
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "مشاوره حقوقی پیمان و پروژه | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadLegal: "مشاوره حقوقی",
+        heroBadge: "خدمت تخصصی ۰۲",
+        heroTitle1: "مشاوره حقوقی",
+        heroTitle2: " پیمان و پروژه",
+        heroDesc: "از تهیه گزارش تاخیرات و پیگیری قصور کارفرما تا مسائل حقوقی فسخ، ضبط ضمانت‌نامه و حل اختلاف در مراجع ذی‌صلاح — وکیل حقوقی شما در پروژه‌های نفت و گاز.",
+        heroBtn1: "درخواست مشاوره",
+        heroBtn2: "مشاهده جزئیات خدمات",
+
+        sideCard1Title: "گزارش تاخیرات دقیق",
+        sideCard1Desc: "مستندسازی کامل برای پیگیری حقوقی",
+        sideCard2Title: "ضبط ضمانت‌نامه",
+        sideCard2Desc: "پیگیری تخصصی و قانونی",
+        sideCard3Title: "حل اختلاف حرفه‌ای",
+        sideCard3Desc: "در مراجع ذی‌صلاح و داوری",
+
+        introEyebrow: "درباره این خدمت",
+        introTitle: "حقوق پیمان؛ تخصصی که پروژه را نجات می‌دهد",
+        introP1: "در پروژه‌های نفت و گاز، مسائل حقوقی می‌توانند پروژه‌ای موفق را به شکست تبدیل کنند. از تاخیرات کارفرما گرفته تا فسخ ناعادلانه قرارداد، هر مورد نیازمند دانش تخصصی و تجربه عملی است.",
+        introP2: "تیم حقوقی ما با تسلط بر قوانین پیمانکاری، شرایط عمومی و خصوصی پیمان و آیین‌نامه‌های نفت و گاز، در تمام مراحل در کنار شماست — از مستندسازی تا طرح دعوا در مراجع ذی‌صلاح.",
+        introBadge: "پرونده حقوقی موفق",
+        introH1: "گزارش تاخیرات حرفه‌ای",
+        introH2: "مسائل حقوقی فسخ",
+        introH3: "ضبط ضمانت‌نامه",
+        introH4: "حل اختلاف و داوری",
+
+        tabsEyebrow: "سرویس‌های تخصصی",
+        tabsTitle: "خدمات حقوقی این محور",
+        tabsDesc: "روی هر سرویس کلیک کنید تا جزئیات، مزایا و مراحل آن را ببینید.",
+        tabDelay: "گزارش تاخیرات",
+        tabTermination: "فسخ قرارداد",
+        tabGuarantee: "ضبط ضمانت‌نامه",
+        tabEmployer: "قصور کارفرما",
+        tabDispute: "حل اختلاف",
+
+        panelDelayTitle: "تهیه گزارش تاخیرات پروژه",
+        panelDelayDesc: "گزارش تاخیرات، سند رسمی مستندسازی دلایل تاخیر و مبنای قانونی مطالبه خسارت است. تهیه دقیق آن، حق پیمانکار را در مراجع قانونی تضمین می‌کند.",
+        panelDelayF1: "مستندسازی کامل وقایع و مکاتبات",
+        panelDelayF2: "تحلیل دلایل تاخیر (کارفرما / قوه قاهره)",
+        panelDelayF3: "محاسبه خسارت تاخیر طبق قرارداد",
+        panelDelayF4: "ارائه گزارش به مراجع ذی‌صلاح",
+
+        panelTerminationTitle: "مسائل حقوقی فسخ قرارداد",
+        panelTerminationDesc: "فسخ قرارداد، حساس‌ترین مرحله در روابط پیمانکاری است. ما با تحلیل دقیق شرایط قراردادی و قانونی، از حقوق شما در این مرحله دفاع می‌کنیم.",
+        panelTerminationF1: "بررسی شرایط قانونی و قراردادی فسخ",
+        panelTerminationF2: "تهیه اظهارنامه و مکاتبات رسمی",
+        panelTerminationF3: "دفاع در برابر فسخ ناعادلانه",
+        panelTerminationF4: "مطالبه خسارات ناشی از فسخ",
+
+        panelGuaranteeTitle: "ضبط و پیگیری ضمانت‌نامه",
+        panelGuaranteeDesc: "ضبط ناعادلانه ضمانت‌نامه، یکی از رایج‌ترین چالش‌های پیمانکاران است. ما با پیگیری حقوقی تخصصی، از منافع مالی شما دفاع می‌کنیم.",
+        panelGuaranteeF1: "تحلیل قانونی درخواست ضبط",
+        panelGuaranteeF2: "تهیه لایحه دفاعیه تخصصی",
+        panelGuaranteeF3: "پیگیری در بانک و مراجع ذی‌صلاح",
+        panelGuaranteeF4: "آزادسازی ضمانت‌نامه پس از رفع تعهد",
+
+        panelEmployerTitle: "پیگیری قصور کارفرما",
+        panelEmployerDesc: "قصور کارفرما در انجام تعهدات قراردادی — از عدم تحویل زمین تا عدم پرداخت صورت‌وضعیت — می‌تواند پروژه را متوقف کند. ما با پیگیری حقوقی دقیق، حقوق شما را احیا می‌کنیم.",
+        panelEmployerF1: "مستندسازی موارد قصور کارفرما",
+        panelEmployerF2: "ارسال اظهارنامه و مکاتبات رسمی",
+        panelEmployerF3: "مطالبه خسارت و تمدید مدت",
+        panelEmployerF4: "پیگیری در مراجع حل اختلاف",
+
+        panelDisputeTitle: "حل اختلاف و داوری تخصصی",
+        panelDisputeDesc: "حل اختلاف بین کارفرما و پیمانکار، نیازمند دانش فنی و حقوقی همزمان است. ما با تجربه در داوری پروژه‌های نفت و گاز، مسیر رسیدن به توافق عادلانه را هموار می‌کنیم.",
+        panelDisputeF1: "مذاکره و میانجیگری حرفه‌ای",
+        panelDisputeF2: "داوری طبق شرایط خصوصی پیمان",
+        panelDisputeF3: "تهیه لوایح و مستندات داوری",
+        panelDisputeF4: "پیگیری اجرای رای داوری",
+
+        panelBtn: "درخواست این خدمت",
+
+        stat1: "پرونده حقوقی موفق",
+        stat2: "گزارش تاخیرات تنظیم‌شده",
+        stat3: "درصد موفقیت در پرونده‌ها",
+        stat4: "پرونده داوری موفق",
+
+        caseEyebrow: "فرآیند پیگیری",
+        caseTitle: "مسیر حقوقی پرونده شما",
+        caseDesc: "هر پرونده حقوقی از مرحله مستندسازی تا اجرای رای، مسیر مشخصی را طی می‌کند. در تمام مراحل در کنار شما هستیم.",
+        case1Title: "مشاوره و بررسی اولیه",
+        case1Desc: "بررسی مستندات، قرارداد و شرایط پرونده برای تعیین مسیر حقوقی صحیح.",
+        case2Title: "مستندسازی و تهیه گزارش",
+        case2Desc: "جمع‌آوری مستندات، مکاتبات و تهیه گزارش‌های تخصصی (تاخیرات، قصور و...).",
+        case3Title: "مکاتبات و اظهارنامه رسمی",
+        case3Desc: "ارسال اظهارنامه و مکاتبات رسمی برای احقاق حقوق قانونی شما.",
+        case4Title: "مذاکره، داوری یا طرح دعوا",
+        case4Desc: "تلاش برای حل مسالمت‌آمیز، و در صورت لزوم، طرح دعوا در مراجع ذی‌صلاح.",
+        case5Title: "اجرای رای و وصول مطالبات",
+        case5Desc: "پیگیری اجرای رای صادره و وصول مطالبات و خسارات شما.",
+
+        calcEyebrow: "ابزار تعاملی",
+        calcTitle: "ماشین‌حساب تخمینی خسارت تاخیر",
+        calcDesc: "یک تخمین سریع از خسارت تاخیر روزانه خود بگیرید. (نتیجه تخمینی است و جایگزین نظر کارشناسی نیست.)",
+        calcHeader: "محاسبه‌گر خسارت",
+        calcHeaderDesc: "اطلاعات زیر را وارد کنید تا تخمین خسارت را ببینید.",
+        calcLabel1: "مبلغ کل قرارداد (ریال)",
+        calcLabel2: "تعداد روزهای تاخیر",
+        calcLabel3: "نرخ روزانه خسارت (٪)",
+        calcLabel4: "مسئول تاخیر",
+        calcOpt1: "کارفرما",
+        calcOpt2: "پیمانکار",
+        calcOpt3: "قوه قاهره",
+        calcBtn: "محاسبه خسارت",
+        calcResultTitle: "خسارت تخمینی:",
+        calcResultUnit: "ریال",
+        calcNote: "⚠️ این محاسبه فقط یک تخمین اولیه است. برای محاسبه دقیق طبق شرایط قرارداد و قوانین، با کارشناسان ما تماس بگیرید.",
+
+        tableEyebrow: "جزئیات خدمات",
+        tableTitle: "جدول کامل خدمات حقوقی",
+        tableDesc: "در یک نگاه، تمام خدماتی که در این محور ارائه می‌دهیم را ببینید.",
+        tableHead1: "خدمت",
+        tableHead2: "توضیح",
+        tableHead3: "مدت زمان",
+        tableHead4: "نوع",
+
+        row1Col1: "گزارش تاخیرات",
+        row1Col2: "مستندسازی و تحلیل دلایل تاخیر پروژه",
+        row1Col3: "۲ تا ۴ هفته",
+        row2Col1: "مسائل حقوقی فسخ",
+        row2Col2: "تحلیل، دفاع و پیگیری حقوقی فسخ قرارداد",
+        row2Col3: "۳ تا ۸ هفته",
+        row3Col1: "ضبط ضمانت‌نامه",
+        row3Col2: "دفاع در برابر ضبط و پیگیری آزادسازی",
+        row3Col3: "۲ تا ۶ هفته",
+        row4Col1: "قصور کارفرما",
+        row4Col2: "پیگیری حقوقی قصور و مطالبه خسارت",
+        row4Col3: "۴ تا ۱۲ هفته",
+        row5Col1: "حل اختلاف",
+        row5Col2: "مذاکره، میانجیگری و داوری تخصصی",
+        row5Col3: "۸ تا ۲۴ هفته",
+        row6Col1: "مشاوره قراردادی",
+        row6Col2: "بررسی و تنظیم قرارداد قبل از امضا",
+        row6Col3: "۱ تا ۳ هفته",
+
+        badgeProject: "پروژه‌ای",
+        badgeCritical: "حساس",
+        badgeLegal: "حقوقی",
+        badgeArbitration: "داوری",
+
+        checkEyebrow: "ابزار تعاملی",
+        checkTitle: "علائم هشدار حقوقی در پروژه شما",
+        checkDesc: "اگر یک یا چند مورد از این علائم را در پروژه خود مشاهده می‌کنید، بهتر است قبل از حاد شدن، با کارشناسان ما مشورت کنید.",
+        check1Title: "تاخیر غیرموجه در پرداخت صورت‌وضعیت",
+        check1Desc: "کارفرما بیش از حد معمول در پرداخت صورت‌وضعیت‌ها تعلل می‌کند.",
+        check2Title: "تهدید به ضبط ضمانت‌نامه",
+        check2Desc: "کارفرما بدون دلیل موجه، درخواست ضبط ضمانت‌نامه کرده است.",
+        check3Title: "درخواست فسخ ناعادلانه",
+        check3Desc: "کارفرما بدون رعایت تشریفات قراردادی، درخواست فسخ کرده است.",
+        check4Title: "عدم تحویل زمین یا نقشه‌ها",
+        check4Desc: "کارفرما در تحویل زمین، نقشه‌ها یا مصالح تعهد خود را ایفا نمی‌کند.",
+        check5Title: "تغییرات بدون دستور کار رسمی",
+        check5Desc: "کارفرما تغییرات بدون دستور کار مکتوب درخواست می‌کند.",
+        check6Title: "عدم پاسخ به مکاتبات رسمی",
+        check6Desc: "کارفرما به مکاتبات رسمی و اظهارنامه‌ها پاسخ نمی‌دهد.",
+        checkSummaryText: "موارد هشدار فعال:",
+
+        faqEyebrow: "پرسش‌های متداول",
+        faqTitle: "پاسخ به سوالات رایج حقوقی",
+        faqDesc: "اگر سوال دیگری دارید، تیم حقوقی ما آماده پاسخگویی است.",
+        faq1Q: "چه زمانی باید گزارش تاخیرات تهیه کنم؟",
+        faq1A: "هر چه سریع‌تر بهتر. تهیه گزارش تاخیرات در همان روزهای اولیه تاخیر، شانس پذیرش آن در مراجع قانونی را بسیار بالا می‌برد. مستندسازی تاخیرهای قدیمی دشوارتر است.",
+        faq2Q: "آیا می‌توان از ضبط ضمانت‌نامه جلوگیری کرد؟",
+        faq2A: "بله، در بسیاری از موارد می‌توان با ارائه لایحه دفاعیه تخصصی و مستندسازی صحیح، از ضبط ناعادلانه ضمانت‌نامه جلوگیری کرد. سریع عمل کردن در این زمینه حیاتی است.",
+        faq3Q: "مدت زمان حل اختلاف از طریق داوری چقدر است؟",
+        faq3A: "بسته به پیچیدگی پرونده، داوری معمولاً بین ۲ تا ۶ ماه طول می‌کشد. این روش بسیار سریع‌تر از طرح دعوا در دادگاه است.",
+        faq4Q: "هزینه خدمات حقوقی چگونه محاسبه می‌شود؟",
+        faq4A: "هزینه بر اساس نوع خدمت (مشاوره، داوری، طرح دعوا) و حجم پرونده تعیین می‌شود. جلسه مشاوره اولیه رایگان است.",
+
+        finalCtaTitle: "پروژه شما نیاز به مشاوره حقوقی دارد؟",
+        finalCtaDesc: "در یک جلسه مشاوره رایگان، وضعیت حقوقی پروژه خود را بررسی کنید و بهترین مسیر را انتخاب کنید.",
+        finalCtaBtn1: "درخواست مشاوره حقوقی",
+        finalCtaBtn2: "تماس فوری",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Contract & Project Legal Consulting | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadLegal: "Legal Consulting",
+        heroBadge: "Specialty Service 02",
+        heroTitle1: "Legal Consulting for",
+        heroTitle2: " Contracts & Projects",
+        heroDesc: "From delay reports and employer default follow-up to termination issues, guarantee forfeiture, and dispute resolution in competent authorities — your legal counsel in oil and gas projects.",
+        heroBtn1: "Request Consultation",
+        heroBtn2: "View Service Details",
+
+        sideCard1Title: "Accurate Delay Reports",
+        sideCard1Desc: "Complete documentation for legal follow-up",
+        sideCard2Title: "Guarantee Forfeiture",
+        sideCard2Desc: "Specialized and legal follow-up",
+        sideCard3Title: "Professional Dispute Resolution",
+        sideCard3Desc: "In competent authorities and arbitration",
+
+        introEyebrow: "About This Service",
+        introTitle: "Contract Law; Expertise That Saves Projects",
+        introP1: "In oil and gas projects, legal issues can turn a successful project into failure. From employer delays to unfair contract termination, each case requires specialized knowledge and practical experience.",
+        introP2: "Our legal team, mastering contracting laws, general and specific contract conditions, and oil & gas regulations, stands by you through every phase — from documentation to filing lawsuits in competent authorities.",
+        introBadge: "Successful Legal Cases",
+        introH1: "Professional Delay Reports",
+        introH2: "Termination Legal Issues",
+        introH3: "Guarantee Forfeiture",
+        introH4: "Dispute Resolution & Arbitration",
+
+        tabsEyebrow: "Specialized Services",
+        tabsTitle: "Legal Services in This Area",
+        tabsDesc: "Click on any service to see its details, benefits, and steps.",
+        tabDelay: "Delay Reports",
+        tabTermination: "Contract Termination",
+        tabGuarantee: "Guarantee Forfeiture",
+        tabEmployer: "Employer Default",
+        tabDispute: "Dispute Resolution",
+
+        panelDelayTitle: "Preparation of Project Delay Reports",
+        panelDelayDesc: "The delay report is the official document recording delay causes and the legal basis for claiming damages. Its accurate preparation guarantees the contractor's rights in legal authorities.",
+        panelDelayF1: "Complete documentation of events and correspondence",
+        panelDelayF2: "Analysis of delay causes (employer / force majeure)",
+        panelDelayF3: "Delay damage calculation per contract",
+        panelDelayF4: "Submission of report to competent authorities",
+
+        panelTerminationTitle: "Contract Termination Legal Issues",
+        panelTerminationDesc: "Contract termination is the most sensitive stage in contracting relationships. We defend your rights at this stage through precise contractual and legal analysis.",
+        panelTerminationF1: "Review of legal and contractual termination conditions",
+        panelTerminationF2: "Preparation of official notices and correspondence",
+        panelTerminationF3: "Defense against unfair termination",
+        panelTerminationF4: "Claiming damages resulting from termination",
+
+        panelGuaranteeTitle: "Guarantee Forfeiture and Follow-up",
+        panelGuaranteeDesc: "Unfair guarantee forfeiture is one of the most common challenges for contractors. We defend your financial interests through specialized legal follow-up.",
+        panelGuaranteeF1: "Legal analysis of forfeiture request",
+        panelGuaranteeF2: "Preparation of specialized defense brief",
+        panelGuaranteeF3: "Follow-up at bank and competent authorities",
+        panelGuaranteeF4: "Guarantee release after obligation fulfillment",
+
+        panelEmployerTitle: "Employer Default Follow-up",
+        panelEmployerDesc: "Employer default in fulfilling contractual obligations — from land handover to progress payment failure — can halt the project. We restore your rights through precise legal follow-up.",
+        panelEmployerF1: "Documentation of employer default cases",
+        panelEmployerF2: "Sending official notices and correspondence",
+        panelEmployerF3: "Claiming damages and time extension",
+        panelEmployerF4: "Follow-up in dispute resolution authorities",
+
+        panelDisputeTitle: "Dispute Resolution and Specialized Arbitration",
+        panelDisputeDesc: "Resolving disputes between employer and contractor requires both technical and legal knowledge. With experience in oil and gas project arbitration, we pave the way to a fair agreement.",
+        panelDisputeF1: "Professional negotiation and mediation",
+        panelDisputeF2: "Arbitration per specific contract conditions",
+        panelDisputeF3: "Preparation of arbitration briefs and documents",
+        panelDisputeF4: "Follow-up of arbitration award enforcement",
+
+        panelBtn: "Request This Service",
+
+        stat1: "Successful Legal Cases",
+        stat2: "Delay Reports Prepared",
+        stat3: "Success Rate in Cases",
+        stat4: "Successful Arbitration Cases",
+
+        caseEyebrow: "Follow-up Process",
+        caseTitle: "Legal Path of Your Case",
+        caseDesc: "Every legal case follows a specific path from documentation to award enforcement. We stand by you at every stage.",
+        case1Title: "Initial Consultation & Review",
+        case1Desc: "Reviewing documents, contract, and case conditions to determine the correct legal path.",
+        case2Title: "Documentation & Report Preparation",
+        case2Desc: "Collecting documents, correspondence, and preparing specialized reports (delays, defaults, etc.).",
+        case3Title: "Official Correspondence & Notices",
+        case3Desc: "Sending official notices and correspondence to enforce your legal rights.",
+        case4Title: "Negotiation, Arbitration, or Lawsuit",
+        case4Desc: "Attempting amicable resolution, and if necessary, filing a lawsuit in competent authorities.",
+        case5Title: "Award Enforcement & Debt Collection",
+        case5Desc: "Following up on the enforcement of the award and collecting your damages and claims.",
+
+        calcEyebrow: "Interactive Tool",
+        calcTitle: "Estimated Delay Damage Calculator",
+        calcDesc: "Get a quick estimate of your daily delay damage. (Result is an estimate and does not replace expert opinion.)",
+        calcHeader: "Damage Calculator",
+        calcHeaderDesc: "Enter the information below to see the damage estimate.",
+        calcLabel1: "Total Contract Amount (Rial)",
+        calcLabel2: "Number of Delay Days",
+        calcLabel3: "Daily Damage Rate (%)",
+        calcLabel4: "Responsible Party",
+        calcOpt1: "Employer",
+        calcOpt2: "Contractor",
+        calcOpt3: "Force Majeure",
+        calcBtn: "Calculate Damage",
+        calcResultTitle: "Estimated Damage:",
+        calcResultUnit: "Rial",
+        calcNote: "⚠️ This calculation is only an initial estimate. For accurate calculation per contract conditions and laws, contact our experts.",
+
+        tableEyebrow: "Service Details",
+        tableTitle: "Complete Legal Service Table",
+        tableDesc: "See all the services we offer in this area at a glance.",
+        tableHead1: "Service",
+        tableHead2: "Description",
+        tableHead3: "Duration",
+        tableHead4: "Type",
+
+        row1Col1: "Delay Reports",
+        row1Col2: "Documentation and analysis of project delay causes",
+        row1Col3: "2-4 weeks",
+        row2Col1: "Termination Legal Issues",
+        row2Col2: "Analysis, defense, and legal follow-up of contract termination",
+        row2Col3: "3-8 weeks",
+        row3Col1: "Guarantee Forfeiture",
+        row3Col2: "Defense against forfeiture and follow-up of release",
+        row3Col3: "2-6 weeks",
+        row4Col1: "Employer Default",
+        row4Col2: "Legal follow-up of default and damage claim",
+        row4Col3: "4-12 weeks",
+        row5Col1: "Dispute Resolution",
+        row5Col2: "Negotiation, mediation, and specialized arbitration",
+        row5Col3: "8-24 weeks",
+        row6Col1: "Contract Consulting",
+        row6Col2: "Review and drafting of contract before signing",
+        row6Col3: "1-3 weeks",
+
+        badgeProject: "Project-based",
+        badgeCritical: "Critical",
+        badgeLegal: "Legal",
+        badgeArbitration: "Arbitration",
+
+        checkEyebrow: "Interactive Tool",
+        checkTitle: "Legal Warning Signs in Your Project",
+        checkDesc: "If you observe one or more of these signs in your project, it's better to consult our experts before it escalates.",
+        check1Title: "Unjustified delay in progress payment",
+        check1Desc: "Employer delays progress payments more than usual.",
+        check2Title: "Threat of guarantee forfeiture",
+        check2Desc: "Employer has requested guarantee forfeiture without valid reason.",
+        check3Title: "Unfair termination request",
+        check3Desc: "Employer has requested termination without following contractual procedures.",
+        check4Title: "Non-delivery of land or drawings",
+        check4Desc: "Employer fails to fulfill obligations in land, drawings, or material delivery.",
+        check5Title: "Changes without formal work orders",
+        check5Desc: "Employer requests changes without written work orders.",
+        check6Title: "No response to official correspondence",
+        check6Desc: "Employer does not respond to official correspondence and notices.",
+        checkSummaryText: "Active warning signs:",
+
+        faqEyebrow: "Frequently Asked Questions",
+        faqTitle: "Answers to Common Legal Questions",
+        faqDesc: "If you have other questions, our legal team is ready to assist.",
+        faq1Q: "When should I prepare the delay report?",
+        faq1A: "The sooner, the better. Preparing the delay report in the early days of delay greatly increases its acceptance chance in legal authorities. Documenting old delays is more difficult.",
+        faq2Q: "Can guarantee forfeiture be prevented?",
+        faq2A: "Yes, in many cases, by providing a specialized defense brief and proper documentation, unfair guarantee forfeiture can be prevented. Acting quickly is crucial in this regard.",
+        faq3Q: "How long does dispute resolution through arbitration take?",
+        faq3A: "Depending on case complexity, arbitration usually takes 2-6 months. This method is much faster than filing a lawsuit in court.",
+        faq4Q: "How are legal service fees calculated?",
+        faq4A: "The fee is determined based on the type of service (consulting, arbitration, lawsuit) and case volume. Initial consultation is free.",
+
+        finalCtaTitle: "Does Your Project Need Legal Consulting?",
+        finalCtaDesc: "In a free consultation session, review your project's legal status and choose the best path.",
+        finalCtaBtn1: "Request Legal Consultation",
+        finalCtaBtn2: "Urgent Call",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      updateChecklistCount();
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       تب‌های تعاملی
+       ============================================================ */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        tabPanels.forEach(panel => {
+          panel.classList.remove('active');
+        });
+        document.getElementById('panel-' + tab).classList.add('active');
+      });
+    });
+
+    /* ============================================================
+       آکاردئون FAQ
+       ============================================================ */
+    const faqHeaders = document.querySelectorAll('[data-faq]');
+
+    faqHeaders.forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    /* ============================================================
+       چک‌لیست تعاملی
+       ============================================================ */
+    const checklistItems = document.querySelectorAll('[data-checklist]');
+    const checkCount = document.getElementById('checkCount');
+    const checklistSummary = document.getElementById('checklistSummary');
+
+    function toFa(num) {
+      const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(num).split('').map(d => faDigits[parseInt(d)] || d).join('');
+    }
+
+    function updateChecklistCount() {
+      const checked = document.querySelectorAll('[data-checklist].checked').length;
+      const total = checklistItems.length;
+
+      if (currentLang === 'fa') {
+        checkCount.textContent = toFa(checked) + ' از ' + toFa(total);
+      } else {
+        checkCount.textContent = checked + ' / ' + total;
+      }
+
+      if (checked > 0) {
+        checklistSummary.classList.add('active');
+      } else {
+        checklistSummary.classList.remove('active');
+      }
+    }
+
+    checklistItems.forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('checked');
+        updateChecklistCount();
+      });
+    });
+
+    /* ============================================================
+       ماشین‌حساب خسارت تاخیر
+       ============================================================ */
+    const calcBtn = document.getElementById('calcBtn');
+    const calcResult = document.getElementById('calcResult');
+    const calcResultValue = document.getElementById('calcResultValue');
+
+    /* فرمت اعداد با جداکننده هزارگان */
+    function formatNumber(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    calcBtn.addEventListener('click', () => {
+      const contract = parseFloat(document.getElementById('calcContract').value) || 0;
+      const days = parseFloat(document.getElementById('calcDelayDays').value) || 0;
+      const rate = parseFloat(document.getElementById('calcDailyRate').value) || 0;
+      const responsible = document.getElementById('calcResponsible').value;
+
+      /* اگر کارفرما مسئول تاخیر است، خسارت به پیمانکار تعلق می‌گیرد */
+      /* اگر پیمانکار مسئول است، خسارت به کارفرما تعلق می‌گیرد */
+      /* در قوه قاهره، معمولاً خسارتی تعلق نمی‌گیرد */
+      
+      if (responsible === 'force') {
+        /* قوه قاهره — صفر */
+        if (currentLang === 'fa') {
+          calcResultValue.textContent = 'طبق قرارداد — معمولاً صفر';
+        } else {
+          calcResultValue.textContent = 'Per contract — usually zero';
+        }
+      } else {
+        const damage = contract * (rate / 100) * days;
+
+        if (currentLang === 'fa') {
+          calcResultValue.textContent = toFa(formatNumber(Math.round(damage)));
+        } else {
+          calcResultValue.textContent = formatNumber(Math.round(damage));
+        }
+      }
+
+      calcResult.classList.add('show');
+      calcResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

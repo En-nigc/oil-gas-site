@@ -1,0 +1,2409 @@
+<!--
+  نام صفحه: docs-contracts.html - نمونه قراردادها و آیین‌نامه‌ها
+  توضیح: کتابخانه قراردادهای پیمانکاری، شرایط عمومی و خصوصی، اسناد مناقصه و آیین‌نامه‌ها
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، جستجو و فیلتر، دسته‌بندی، جزئیات کامل، فرمت‌های مختلف
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="نمونه قراردادهای پیمانکاری نفت و گاز — شرایط عمومی و خصوصی، اسناد مناقصه و آیین‌نامه‌ها" />
+  <title>قراردادها و آیین‌نامه‌ها | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --purple: #8e44ad;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه
+       ============================================================ */
+    .page-hero {
+      position: relative;
+      padding: 70px 0 90px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 70px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-inner { position: relative; z-index: 3; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .page-hero h1 {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 16px;
+      letter-spacing: -0.4px;
+    }
+
+    .page-hero h1 .highlight { color: var(--accent); }
+
+    .page-hero p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 720px;
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .page-hero p { line-height: 1.75; }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 60px 0; }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 40px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       کارت‌های دسته اصلی
+       ============================================================ */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 30px 26px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: var(--border);
+      transition: background var(--transition);
+    }
+
+    .cat-card.epc::before { background: linear-gradient(90deg, var(--success), #138d75); }
+    .cat-card.general::before { background: linear-gradient(90deg, var(--info), #2980b9); }
+    .cat-card.tender::before { background: linear-gradient(90deg, var(--accent), var(--accent-hover)); }
+    .cat-card.regulations::before { background: linear-gradient(90deg, var(--purple), #6c3483); }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.35);
+    }
+
+    .cat-icon {
+      width: 58px; height: 58px;
+      border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      transition: transform var(--transition);
+    }
+
+    .cat-card:hover .cat-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .cat-icon svg {
+      width: 28px; height: 28px;
+      stroke-width: 1.8; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .cat-card.epc .cat-icon { background: rgba(22, 160, 133, 0.1); }
+    .cat-card.epc .cat-icon svg { stroke: var(--success); }
+    .cat-card.general .cat-icon { background: rgba(52, 152, 219, 0.1); }
+    .cat-card.general .cat-icon svg { stroke: var(--info); }
+    .cat-card.tender .cat-icon { background: rgba(243, 156, 18, 0.1); }
+    .cat-card.tender .cat-icon svg { stroke: var(--accent); }
+    .cat-card.regulations .cat-icon { background: rgba(142, 68, 173, 0.1); }
+    .cat-card.regulations .cat-icon svg { stroke: var(--purple); }
+
+    .cat-card h3 {
+      font-size: 18px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .cat-card p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.85;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    html[lang="en"] .cat-card p { line-height: 1.7; }
+
+    .cat-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--bg-soft);
+      color: var(--text);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+
+    .cat-count svg {
+      width: 14px; height: 14px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       جستجو و فیلتر
+       ============================================================ */
+    .search-filter-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-box svg {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      width: 20px; height: 20px;
+      stroke: var(--text-light); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    html[lang="en"] .search-box svg { right: auto; left: 16px; }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 46px 13px 16px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    html[lang="en"] .search-input { padding: 13px 16px 13px 46px; }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.12);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 10px 18px;
+      border-radius: 100px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 13px; font-weight: 600;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-color: var(--primary);
+    }
+
+    .filter-chip svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       شبکه مستندات
+       ============================================================ */
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .doc-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doc-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: var(--border);
+      transition: background var(--transition);
+    }
+
+    .doc-card.epc::before { background: linear-gradient(90deg, var(--success), #138d75); }
+    .doc-card.general::before { background: linear-gradient(90deg, var(--info), #2980b9); }
+    .doc-card.tender::before { background: linear-gradient(90deg, var(--accent), var(--accent-hover)); }
+    .doc-card.regulations::before { background: linear-gradient(90deg, var(--purple), #6c3483); }
+
+    .doc-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.35);
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .doc-icon {
+      width: 50px; height: 50px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .doc-card:hover .doc-icon {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .doc-icon svg {
+      width: 24px; height: 24px;
+      stroke-width: 1.8; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .doc-card.epc .doc-icon { background: rgba(22, 160, 133, 0.1); }
+    .doc-card.epc .doc-icon svg { stroke: var(--success); }
+    .doc-card.general .doc-icon { background: rgba(52, 152, 219, 0.1); }
+    .doc-card.general .doc-icon svg { stroke: var(--info); }
+    .doc-card.tender .doc-icon { background: rgba(243, 156, 18, 0.1); }
+    .doc-card.tender .doc-icon svg { stroke: var(--accent); }
+    .doc-card.regulations .doc-icon { background: rgba(142, 68, 173, 0.1); }
+    .doc-card.regulations .doc-icon svg { stroke: var(--purple); }
+
+    .doc-meta-top {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .doc-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      width: fit-content;
+    }
+
+    .badge-epc { background: rgba(22, 160, 133, 0.1); color: var(--success); }
+    .badge-general { background: rgba(52, 152, 219, 0.1); color: var(--info); }
+    .badge-tender { background: rgba(243, 156, 18, 0.1); color: var(--accent); }
+    .badge-regulations { background: rgba(142, 68, 173, 0.1); color: var(--purple); }
+
+    .doc-code {
+      font-size: 11.5px;
+      color: var(--text-light);
+      font-weight: 600;
+      font-family: var(--font-en);
+      letter-spacing: 0.3px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    html[lang="en"] .doc-code { text-align: left; }
+
+    .doc-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .doc-card > p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.85;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    html[lang="en"] .doc-card > p { line-height: 1.7; }
+
+    .doc-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .doc-tag {
+      padding: 3px 10px;
+      background: var(--bg-soft);
+      color: var(--text-light);
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .doc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .doc-info {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .doc-info-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .doc-info-item svg {
+      width: 13px; height: 13px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .doc-download {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .doc-download:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .doc-download svg {
+      width: 15px; height: 15px;
+      stroke: var(--primary); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* حالت خالی */
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+    }
+
+    .empty-state.show { display: block; }
+
+    .empty-state svg {
+      width: 60px; height: 60px;
+      stroke: var(--text-light); stroke-width: 1.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      margin: 0 auto 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h4 {
+      font-size: 18px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p { font-size: 14px; }
+
+    .doc-card.hidden { display: none; }
+
+    /* ============================================================
+       بخش راهنما
+       ============================================================ */
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .help-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all var(--transition);
+    }
+
+    .help-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .help-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .help-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .help-card h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .help-card p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .help-card p { line-height: 1.7; }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 40px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .search-filter-bar { padding: 16px; }
+      .filter-chips { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+      .filter-chip { flex-shrink: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .docs-grid { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: 1fr; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link active" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link active" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو صفحه
+       ============================================================ -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="container">
+      <div class="page-hero-inner">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="documents.html" data-i18n="navDocs">مستندات</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadContracts">قراردادها و آیین‌نامه‌ها</span>
+        </div>
+        <h1>
+          <span data-i18n="contHeroTitle1">قراردادها و</span>
+          <span class="highlight" data-i18n="contHeroTitle2"> آیین‌نامه‌ها</span>
+        </h1>
+        <p data-i18n="contHeroDesc">
+          مجموعه کامل نمونه قراردادهای پیمانکاری، شرایط عمومی و خصوصی، اسناد مناقصه و آیین‌نامه‌های مربوط به پروژه‌های نفت و گاز.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       دسته‌بندی اصلی
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="catEyebrow">دسته‌بندی مستندات</span>
+        <h2 class="section-title" data-i18n="catTitle">چهار دسته اصلی</h2>
+        <p class="section-desc" data-i18n="catDesc">
+          مستندات به چهار دسته اصلی تقسیم شده‌اند تا دسترسی سریع‌تری به آن‌ها داشته باشید.
+        </p>
+      </div>
+
+      <div class="categories-grid">
+
+        <article class="cat-card epc reveal">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <h3 data-i18n="catEpcTitle">قراردادهای EPC و PC</h3>
+          <p data-i18n="catEpcDesc">
+            نمونه قراردادهای EPC (طراحی، تأمین و اجرا) و PC (تأمین و اجرا) برای پروژه‌های نفت و گاز.
+          </p>
+          <div class="cat-count">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="catEpcCount">۳ سند</span>
+          </div>
+        </article>
+
+        <article class="cat-card general reveal">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v18"/>
+              <path d="M3 7l9-4 9 4"/>
+              <path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/>
+              <path d="M15 7l-2 6a4 4 0 0 0 8 0l-2-6"/>
+            </svg>
+          </div>
+          <h3 data-i18n="catGeneralTitle">شرایط عمومی و خصوصی پیمان</h3>
+          <p data-i18n="catGeneralDesc">
+            شرایط عمومی پیمان (نشریه ۴۳۱۱) و نمونه شرایط خصوصی برای پروژه‌های نفت و گاز.
+          </p>
+          <div class="cat-count">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="catGeneralCount">۲ سند</span>
+          </div>
+        </article>
+
+        <article class="cat-card tender reveal">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="catTenderTitle">اسناد مناقصه و مزایده</h3>
+          <p data-i18n="catTenderDesc">
+            نمونه کامل اسناد مناقصه — شامل آگهی، شرایط شرکت، فرم‌های پیشنهاد قیمت و ضوابط ارزیابی.
+          </p>
+          <div class="cat-count">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="catTenderCount">۳ سند</span>
+          </div>
+        </article>
+
+        <article class="cat-card regulations reveal">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="catRegulationsTitle">آیین‌نامه‌ها و مقررات</h3>
+          <p data-i18n="catRegulationsDesc">
+            آیین‌نامه‌های پیمانکاری، مقررات ملی ساختمان و ضوابط HSE در پروژه‌های نفت و گاز.
+          </p>
+          <div class="cat-count">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="catRegulationsCount">۴ سند</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       جستجو و فیلتر + شبکه مستندات
+       ============================================================ -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="docsListEyebrow">فهرست مستندات</span>
+        <h2 class="section-title" data-i18n="docsListTitle">جستجو در مستندات</h2>
+        <p class="section-desc" data-i18n="docsListDesc">
+          از جستجو و فیلترهای زیر برای پیدا کردن سریع مستند مورد نظرتان استفاده کنید.
+        </p>
+      </div>
+
+      <!-- نوار جستجو و فیلتر -->
+      <div class="search-filter-bar reveal">
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="جستجوی مستند..."
+            data-i18n-placeholder="searchPlaceholder"
+          />
+        </div>
+
+        <div class="filter-chips">
+          <button class="filter-chip active" data-filter="all">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span data-i18n="filterAll">همه</span>
+          </button>
+          <button class="filter-chip" data-filter="epc">
+            <span data-i18n="filterEpc">EPC/PC</span>
+          </button>
+          <button class="filter-chip" data-filter="general">
+            <span data-i18n="filterGeneral">شرایط پیمان</span>
+          </button>
+          <button class="filter-chip" data-filter="tender">
+            <span data-i18n="filterTender">مناقصه</span>
+          </button>
+          <button class="filter-chip" data-filter="regulations">
+            <span data-i18n="filterRegulations">آیین‌نامه</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- شبکه مستندات -->
+      <div class="docs-grid" id="docsGrid">
+
+        <!-- 1: قرارداد EPC -->
+        <article class="doc-card epc reveal"
+                 data-category="epc"
+                 data-title-fa="قرارداد EPC نمونه طراحی تأمین و اجرا"
+                 data-title-en="Sample EPC Contract">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-epc" data-i18n="badgeEpc">EPC</span>
+              <span class="doc-code">EPC-001</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc1Title">قرارداد EPC نمونه</h3>
+          <p data-i18n="doc1Desc">
+            نمونه کامل قرارداد EPC (طراحی، تأمین و اجرا) برای پروژه‌های نفت و گاز — شامل شرایط عمومی و خصوصی، پیوست‌های فنی و مالی.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">EPC</span>
+            <span class="doc-tag">Turnkey</span>
+            <span class="doc-tag">Oil & Gas</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages120">۱۲۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2: قرارداد PC -->
+        <article class="doc-card epc reveal"
+                 data-category="epc"
+                 data-title-fa="قرارداد PC تأمین کالا و اجرا"
+                 data-title-en="Sample PC Contract">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-epc" data-i18n="badgeEpc">EPC</span>
+              <span class="doc-code">PC-004</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc2Title">قرارداد PC نمونه</h3>
+          <p data-i18n="doc2Desc">
+            نمونه قرارداد PC (تأمین کالا و اجرا) برای پروژه‌های صنعتی — شامل شرایط عمومی و خصوصی و پیوست‌های فنی.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">PC</span>
+            <span class="doc-tag">Procurement</span>
+            <span class="doc-tag">Construction</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages100">۱۰۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3: قرارداد کلید در دست -->
+        <article class="doc-card epc reveal"
+                 data-category="epc"
+                 data-title-fa="قرارداد کلید در دست Turnkey"
+                 data-title-en="Turnkey Contract">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-epc" data-i18n="badgeEpc">EPC</span>
+              <span class="doc-code">TK-005</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc3Title">قرارداد کلید در دست</h3>
+          <p data-i18n="doc3Desc">
+            نمونه قرارداد کلید در دست (Turnkey) — مناسب برای پروژه‌هایی که پیمانکار مسئولیت کامل طراحی تا راه‌اندازی را بر عهده دارد.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">Turnkey</span>
+            <span class="doc-tag">Full Scope</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages85">۸۵ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4: شرایط عمومی پیمان -->
+        <article class="doc-card general reveal"
+                 data-category="general"
+                 data-title-fa="شرایط عمومی پیمان نشریه ۴۳۱۱"
+                 data-title-en="General Conditions of Contract Publication 4311">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M3 21h18"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-general" data-i18n="badgeGeneral">شرایط پیمان</span>
+              <span class="doc-code">PUB-4311</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc4Title">شرایط عمومی پیمان</h3>
+          <p data-i18n="doc4Desc">
+            مجموعه کامل شرایط عمومی پیمان (نشریه ۴۳۱۱ سازمان برنامه و بودجه) — مرجع اصلی قراردادهای پیمانکاری دولتی.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">General</span>
+            <span class="doc-tag">Legal</span>
+            <span class="doc-tag">Standard</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages150">۱۵۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5: شرایط خصوصی -->
+        <article class="doc-card general reveal"
+                 data-category="general"
+                 data-title-fa="نمونه شرایط خصوصی پیمان"
+                 data-title-en="Sample Specific Conditions of Contract">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-general" data-i18n="badgeGeneral">شرایط پیمان</span>
+              <span class="doc-code">SPEC-001</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc5Title">شرایط خصوصی پیمان</h3>
+          <p data-i18n="doc5Desc">
+            نمونه شرایط خصوصی پیمان مخصوص پروژه‌های نفت و گاز — شامل شرایط ویژه فنی، مالی و حقوقی.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">Specific</span>
+            <span class="doc-tag">Oil & Gas</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages90">۹۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 6: اسناد مناقصه -->
+        <article class="doc-card tender reveal"
+                 data-category="tender"
+                 data-title-fa="نمونه اسناد مناقصه پروژه‌های نفت و گاز"
+                 data-title-en="Sample Tender Documents">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-tender" data-i18n="badgeTender">مناقصه</span>
+              <span class="doc-code">TND-001</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc6Title">اسناد مناقصه</h3>
+          <p data-i18n="doc6Desc">
+            نمونه کامل اسناد مناقصه — شامل آگهی، شرایط شرکت در مناقصه، فرم‌های پیشنهاد قیمت و ضوابط ارزیابی فنی و مالی.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">Tender</span>
+            <span class="doc-tag">Bid</span>
+            <span class="doc-tag">Evaluation</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages75">۷۵ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 7: فرم پیشنهاد قیمت -->
+        <article class="doc-card tender reveal"
+                 data-category="tender"
+                 data-title-fa="فرم پیشنهاد قیمت و آنالیز مالی"
+                 data-title-en="Price Proposal Form and Financial Analysis">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-tender" data-i18n="badgeTender">مناقصه</span>
+              <span class="doc-code">FRM-002</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc7Title">فرم پیشنهاد قیمت</h3>
+          <p data-i18n="doc7Desc">
+            فرم استاندارد پیشنهاد قیمت همراه با برگ آنالیز مالی — قابل استفاده در مناقصات نفت و گاز.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">Price Form</span>
+            <span class="doc-tag">Analysis</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages30">۳۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Excel / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 8: اسناد مزایده -->
+        <article class="doc-card tender reveal"
+                 data-category="tender"
+                 data-title-fa="اسناد مزایده و شرایط شرکت"
+                 data-title-en="Auction Documents and Participation Conditions">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-tender" data-i18n="badgeTender">مناقصه</span>
+              <span class="doc-code">AUC-003</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc8Title">اسناد مزایده</h3>
+          <p data-i18n="doc8Desc">
+            نمونه اسناد مزایده و شرایط شرکت در آن — شامل آگهی مزایده، فرم‌های شرکت و ضوابط ارزیابی.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">Auction</span>
+            <span class="doc-tag">Bid</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages60">۶۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 9: آیین‌نامه پیمانکاری -->
+        <article class="doc-card regulations reveal"
+                 data-category="regulations"
+                 data-title-fa="آیین‌نامه پیمانکاری و مقررات مربوطه"
+                 data-title-en="Contracting Regulations">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-regulations" data-i18n="badgeRegulations">آیین‌نامه</span>
+              <span class="doc-code">REG-001</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc9Title">آیین‌نامه پیمانکاری</h3>
+          <p data-i18n="doc9Desc">
+            مجموعه آیین‌نامه‌های پیمانکاری و مقررات مربوطه — شامل ضوابط ارجاع کار، تشخیص و تعیین صلاحیت پیمانکاران.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">Contracting</span>
+            <span class="doc-tag">Referral</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages150">۱۵۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word / PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 10: مقررات HSE -->
+        <article class="doc-card regulations reveal"
+                 data-category="regulations"
+                 data-title-fa="مقررات HSE در پروژه‌های نفت و گاز"
+                 data-title-en="HSE Regulations in Oil & Gas Projects">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-regulations" data-i18n="badgeRegulations">آیین‌نامه</span>
+              <span class="doc-code">HSE-002</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc10Title">مقررات HSE</h3>
+          <p data-i18n="doc10Desc">
+            مجموعه کامل مقررات ایمنی، بهداشت و محیط زیست (HSE) در پروژه‌های نفت و گاز — طبق استانداردهای بین‌المللی.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">HSE</span>
+            <span class="doc-tag">Safety</span>
+            <span class="doc-tag">Environment</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages200">۲۰۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 11: مقررات ملی ساختمان -->
+        <article class="doc-card regulations reveal"
+                 data-category="regulations"
+                 data-title-fa="مقررات ملی ساختمان مباحث پنجم و دوازدهم"
+                 data-title-en="National Building Regulations">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-regulations" data-i18n="badgeRegulations">آیین‌نامه</span>
+              <span class="doc-code">NBR-005</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc11Title">مقررات ملی ساختمان</h3>
+          <p data-i18n="doc11Desc">
+            مبحث پنجم (مصالح و کاربرد آن‌ها) و دوازدهم (ایمنی و حفاظت کار در حین اجرا) — الزامی برای پروژه‌های صنعتی.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">Building</span>
+            <span class="doc-tag">Safety</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages300">۳۰۰+ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>PDF</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- 12: صورت‌جلسات نمونه -->
+        <article class="doc-card regulations reveal"
+                 data-category="regulations"
+                 data-title-fa="نمونه صورت‌جلسات تاسیس و تغییرات شرکت"
+                 data-title-en="Sample Incorporation Meeting Minutes">
+          <div class="doc-header">
+            <div class="doc-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            </div>
+            <div class="doc-meta-top">
+              <span class="doc-badge badge-regulations" data-i18n="badgeRegulations">آیین‌نامه</span>
+              <span class="doc-code">MIN-003</span>
+            </div>
+          </div>
+          <h3 data-i18n="doc12Title">صورت‌جلسات نمونه</h3>
+          <p data-i18n="doc12Desc">
+            نمونه صورت‌جلسات تاسیس، تغییرات و مجامع شرکت‌های فنی و مهندسی — طبق قانون تجارت.
+          </p>
+          <div class="doc-tags">
+            <span class="doc-tag">Minutes</span>
+            <span class="doc-tag">Company</span>
+          </div>
+          <div class="doc-footer">
+            <div class="doc-info">
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="pages50">۵۰ صفحه</span>
+              </span>
+              <span class="doc-info-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Word</span>
+              </span>
+            </div>
+            <a href="#" class="doc-download" aria-label="دانلود">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- حالت خالی -->
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <h4 data-i18n="emptyTitle">مستندی یافت نشد</h4>
+          <p data-i18n="emptyDesc">لطفاً عبارت جستجو را تغییر دهید یا فیلترها را بازنشانی کنید.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       راهنمای استفاده
+       ============================================================ -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="helpEyebrow">راهنما</span>
+        <h2 class="section-title" data-i18n="helpTitle">چگونه از این مستندات استفاده کنم؟</h2>
+        <p class="section-desc" data-i18n="helpDesc">
+          در سه گام ساده، مستند مورد نیاز خود را پیدا و دانلود کنید.
+        </p>
+      </div>
+
+      <div class="help-grid">
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h4 data-i18n="help1Title">گام ۱: انتخاب دسته</h4>
+          <p data-i18n="help1Desc">از بین چهار دسته اصلی (EPC، شرایط پیمان، مناقصه، آیین‌نامه) دسته مورد نظر خود را انتخاب کنید.</p>
+        </div>
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h4 data-i18n="help2Title">گام ۲: جستجو یا فیلتر</h4>
+          <p data-i18n="help2Desc">از جستجوی زنده یا فیلترهای دسته‌بندی برای پیدا کردن سریع مستند مورد نظر استفاده کنید.</p>
+        </div>
+
+        <div class="help-card reveal">
+          <div class="help-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h4 data-i18n="help3Title">گام ۳: دانلود مستند</h4>
+          <p data-i18n="help3Desc">پس از انتخاب مستند، روی دکمه دانلود کلیک کنید تا فایل Word یا PDF آن را دریافت کنید.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">نیاز به قرارداد سفارشی برای پروژه خود دارید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          تیم حقوقی و فنی ما آماده تهیه قراردادهای اختصاصی و مشاوره تخصصی در زمینه پیمان‌های نفت و گاز است.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">درخواست مشاوره حقوقی</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="documents.html" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">سایر مستندات</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "قراردادها و آیین‌نامه‌ها | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadContracts: "قراردادها و آیین‌نامه‌ها",
+        contHeroTitle1: "قراردادها و",
+        contHeroTitle2: " آیین‌نامه‌ها",
+        contHeroDesc: "مجموعه کامل نمونه قراردادهای پیمانکاری، شرایط عمومی و خصوصی، اسناد مناقصه و آیین‌نامه‌های مربوط به پروژه‌های نفت و گاز.",
+
+        catEyebrow: "دسته‌بندی مستندات",
+        catTitle: "چهار دسته اصلی",
+        catDesc: "مستندات به چهار دسته اصلی تقسیم شده‌اند تا دسترسی سریع‌تری به آن‌ها داشته باشید.",
+
+        catEpcTitle: "قراردادهای EPC و PC",
+        catEpcDesc: "نمونه قراردادهای EPC (طراحی، تأمین و اجرا) و PC (تأمین و اجرا) برای پروژه‌های نفت و گاز.",
+        catEpcCount: "۳ سند",
+
+        catGeneralTitle: "شرایط عمومی و خصوصی پیمان",
+        catGeneralDesc: "شرایط عمومی پیمان (نشریه ۴۳۱۱) و نمونه شرایط خصوصی برای پروژه‌های نفت و گاز.",
+        catGeneralCount: "۲ سند",
+
+        catTenderTitle: "اسناد مناقصه و مزایده",
+        catTenderDesc: "نمونه کامل اسناد مناقصه — شامل آگهی، شرایط شرکت، فرم‌های پیشنهاد قیمت و ضوابط ارزیابی.",
+        catTenderCount: "۳ سند",
+
+        catRegulationsTitle: "آیین‌نامه‌ها و مقررات",
+        catRegulationsDesc: "آیین‌نامه‌های پیمانکاری، مقررات ملی ساختمان و ضوابط HSE در پروژه‌های نفت و گاز.",
+        catRegulationsCount: "۴ سند",
+
+        docsListEyebrow: "فهرست مستندات",
+        docsListTitle: "جستجو در مستندات",
+        docsListDesc: "از جستجو و فیلترهای زیر برای پیدا کردن سریع مستند مورد نظرتان استفاده کنید.",
+        searchPlaceholder: "جستجوی مستند...",
+        filterAll: "همه",
+        filterEpc: "EPC/PC",
+        filterGeneral: "شرایط پیمان",
+        filterTender: "مناقصه",
+        filterRegulations: "آیین‌نامه",
+
+        badgeEpc: "EPC",
+        badgeGeneral: "شرایط پیمان",
+        badgeTender: "مناقصه",
+        badgeRegulations: "آیین‌نامه",
+
+        doc1Title: "قرارداد EPC نمونه",
+        doc1Desc: "نمونه کامل قرارداد EPC (طراحی، تأمین و اجرا) برای پروژه‌های نفت و گاز — شامل شرایط عمومی و خصوصی، پیوست‌های فنی و مالی.",
+
+        doc2Title: "قرارداد PC نمونه",
+        doc2Desc: "نمونه قرارداد PC (تأمین کالا و اجرا) برای پروژه‌های صنعتی — شامل شرایط عمومی و خصوصی و پیوست‌های فنی.",
+
+        doc3Title: "قرارداد کلید در دست",
+        doc3Desc: "نمونه قرارداد کلید در دست (Turnkey) — مناسب برای پروژه‌هایی که پیمانکار مسئولیت کامل طراحی تا راه‌اندازی را بر عهده دارد.",
+
+        doc4Title: "شرایط عمومی پیمان",
+        doc4Desc: "مجموعه کامل شرایط عمومی پیمان (نشریه ۴۳۱۱ سازمان برنامه و بودجه) — مرجع اصلی قراردادهای پیمانکاری دولتی.",
+
+        doc5Title: "شرایط خصوصی پیمان",
+        doc5Desc: "نمونه شرایط خصوصی پیمان مخصوص پروژه‌های نفت و گاز — شامل شرایط ویژه فنی، مالی و حقوقی.",
+
+        doc6Title: "اسناد مناقصه",
+        doc6Desc: "نمونه کامل اسناد مناقصه — شامل آگهی، شرایط شرکت در مناقصه، فرم‌های پیشنهاد قیمت و ضوابط ارزیابی فنی و مالی.",
+
+        doc7Title: "فرم پیشنهاد قیمت",
+        doc7Desc: "فرم استاندارد پیشنهاد قیمت همراه با برگ آنالیز مالی — قابل استفاده در مناقصات نفت و گاز.",
+
+        doc8Title: "اسناد مزایده",
+        doc8Desc: "نمونه اسناد مزایده و شرایط شرکت در آن — شامل آگهی مزایده، فرم‌های شرکت و ضوابط ارزیابی.",
+
+        doc9Title: "آیین‌نامه پیمانکاری",
+        doc9Desc: "مجموعه آیین‌نامه‌های پیمانکاری و مقررات مربوطه — شامل ضوابط ارجاع کار، تشخیص و تعیین صلاحیت پیمانکاران.",
+
+        doc10Title: "مقررات HSE",
+        doc10Desc: "مجموعه کامل مقررات ایمنی، بهداشت و محیط زیست (HSE) در پروژه‌های نفت و گاز — طبق استانداردهای بین‌المللی.",
+
+        doc11Title: "مقررات ملی ساختمان",
+        doc11Desc: "مبحث پنجم (مصالح و کاربرد آن‌ها) و دوازدهم (ایمنی و حفاظت کار در حین اجرا) — الزامی برای پروژه‌های صنعتی.",
+
+        doc12Title: "صورت‌جلسات نمونه",
+        doc12Desc: "نمونه صورت‌جلسات تاسیس، تغییرات و مجامع شرکت‌های فنی و مهندسی — طبق قانون تجارت.",
+
+        pages30: "۳۰ صفحه",
+        pages50: "۵۰ صفحه",
+        pages60: "۶۰ صفحه",
+        pages75: "۷۵ صفحه",
+        pages85: "۸۵ صفحه",
+        pages90: "۹۰ صفحه",
+        pages100: "۱۰۰ صفحه",
+        pages120: "۱۲۰ صفحه",
+        pages150: "۱۵۰ صفحه",
+        pages200: "۲۰۰ صفحه",
+        pages300: "۳۰۰+ صفحه",
+
+        emptyTitle: "مستندی یافت نشد",
+        emptyDesc: "لطفاً عبارت جستجو را تغییر دهید یا فیلترها را بازنشانی کنید.",
+
+        helpEyebrow: "راهنما",
+        helpTitle: "چگونه از این مستندات استفاده کنم؟",
+        helpDesc: "در سه گام ساده، مستند مورد نیاز خود را پیدا و دانلود کنید.",
+        help1Title: "گام ۱: انتخاب دسته",
+        help1Desc: "از بین چهار دسته اصلی (EPC، شرایط پیمان، مناقصه، آیین‌نامه) دسته مورد نظر خود را انتخاب کنید.",
+        help2Title: "گام ۲: جستجو یا فیلتر",
+        help2Desc: "از جستجوی زنده یا فیلترهای دسته‌بندی برای پیدا کردن سریع مستند مورد نظر استفاده کنید.",
+        help3Title: "گام ۳: دانلود مستند",
+        help3Desc: "پس از انتخاب مستند، روی دکمه دانلود کلیک کنید تا فایل Word یا PDF آن را دریافت کنید.",
+
+        finalCtaTitle: "نیاز به قرارداد سفارشی برای پروژه خود دارید؟",
+        finalCtaDesc: "تیم حقوقی و فنی ما آماده تهیه قراردادهای اختصاصی و مشاوره تخصصی در زمینه پیمان‌های نفت و گاز است.",
+        finalCtaBtn1: "درخواست مشاوره حقوقی",
+        finalCtaBtn2: "سایر مستندات",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Contracts & Regulations | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadContracts: "Contracts & Regulations",
+        contHeroTitle1: "Contracts &",
+        contHeroTitle2: " Regulations",
+        contHeroDesc: "Complete collection of sample contracting contracts, general and specific conditions, tender documents, and regulations related to oil and gas projects.",
+
+        catEyebrow: "Document Categories",
+        catTitle: "Four Main Categories",
+        catDesc: "Documents are divided into four main categories for quicker access.",
+
+        catEpcTitle: "EPC and PC Contracts",
+        catEpcDesc: "Sample EPC (Engineering, Procurement, and Construction) and PC (Procurement and Construction) contracts for oil and gas projects.",
+        catEpcCount: "3 Documents",
+
+        catGeneralTitle: "General and Specific Conditions",
+        catGeneralDesc: "General conditions of contract (Publication 4311) and sample specific conditions for oil and gas projects.",
+        catGeneralCount: "2 Documents",
+
+        catTenderTitle: "Tender and Auction Documents",
+        catTenderDesc: "Complete tender document sample — including advertisement, participation conditions, price proposal forms, and evaluation criteria.",
+        catTenderCount: "3 Documents",
+
+        catRegulationsTitle: "Regulations and Rules",
+        catRegulationsDesc: "Contracting regulations, national building regulations, and HSE guidelines in oil and gas projects.",
+        catRegulationsCount: "4 Documents",
+
+        docsListEyebrow: "Documents List",
+        docsListTitle: "Search Documents",
+        docsListDesc: "Use the search and filters below to quickly find your desired document.",
+        searchPlaceholder: "Search documents...",
+        filterAll: "All",
+        filterEpc: "EPC/PC",
+        filterGeneral: "Contract Conditions",
+        filterTender: "Tender",
+        filterRegulations: "Regulations",
+
+        badgeEpc: "EPC",
+        badgeGeneral: "Conditions",
+        badgeTender: "Tender",
+        badgeRegulations: "Regulation",
+
+        doc1Title: "Sample EPC Contract",
+        doc1Desc: "Complete EPC (Engineering, Procurement, and Construction) contract sample for oil and gas projects — including general and specific conditions, technical and financial annexes.",
+
+        doc2Title: "Sample PC Contract",
+        doc2Desc: "Sample PC (Procurement and Construction) contract for industrial projects — including general and specific conditions and technical annexes.",
+
+        doc3Title: "Turnkey Contract",
+        doc3Desc: "Sample Turnkey contract — suitable for projects where the contractor is fully responsible from design to commissioning.",
+
+        doc4Title: "General Conditions of Contract",
+        doc4Desc: "Complete general conditions of contract (Publication 4311 of Plan and Budget Organization) — the main reference for public contracting.",
+
+        doc5Title: "Specific Conditions of Contract",
+        doc5Desc: "Sample specific conditions of contract for oil and gas projects — including special technical, financial, and legal conditions.",
+
+        doc6Title: "Tender Documents",
+        doc6Desc: "Complete tender document sample — including advertisement, participation conditions, price proposal forms, and technical and financial evaluation criteria.",
+
+        doc7Title: "Price Proposal Form",
+        doc7Desc: "Standard price proposal form with financial analysis sheet — usable in oil and gas tenders.",
+
+        doc8Title: "Auction Documents",
+        doc8Desc: "Sample auction documents and participation conditions — including auction advertisement, participation forms, and evaluation criteria.",
+
+        doc9Title: "Contracting Regulations",
+        doc9Desc: "Collection of contracting regulations and related rules — including work referral, qualification determination, and assessment.",
+
+        doc10Title: "HSE Regulations",
+        doc10Desc: "Complete collection of Health, Safety, and Environment (HSE) regulations in oil and gas projects — per international standards.",
+
+        doc11Title: "National Building Regulations",
+        doc11Desc: "Section 5 (Materials and their applications) and Section 12 (Safety and work protection during execution) — mandatory for industrial projects.",
+
+        doc12Title: "Sample Meeting Minutes",
+        doc12Desc: "Sample incorporation, amendment, and general assembly meeting minutes of engineering companies — per commercial law.",
+
+        pages30: "30 pages",
+        pages50: "50 pages",
+        pages60: "60 pages",
+        pages75: "75 pages",
+        pages85: "85 pages",
+        pages90: "90 pages",
+        pages100: "100 pages",
+        pages120: "120 pages",
+        pages150: "150 pages",
+        pages200: "200 pages",
+        pages300: "300+ pages",
+
+        emptyTitle: "No Documents Found",
+        emptyDesc: "Please change your search term or reset the filters.",
+
+        helpEyebrow: "Guide",
+        helpTitle: "How to Use These Documents?",
+        helpDesc: "In three simple steps, find and download your desired document.",
+        help1Title: "Step 1: Choose Category",
+        help1Desc: "Choose your desired category from the four main categories (EPC, Contract Conditions, Tender, Regulations).",
+        help2Title: "Step 2: Search or Filter",
+        help2Desc: "Use the live search or category filters to quickly find your desired document.",
+        help3Title: "Step 3: Download Document",
+        help3Desc: "After selecting the document, click the download button to receive its Word or PDF file.",
+
+        finalCtaTitle: "Need a Custom Contract for Your Project?",
+        finalCtaDesc: "Our legal and technical team is ready to prepare custom contracts and specialized consulting in oil and gas contracting.",
+        finalCtaBtn1: "Request Legal Consultation",
+        finalCtaBtn2: "Other Documents",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (i18n[lang][key] !== undefined) {
+          el.placeholder = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      filterDocs();
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       جستجو و فیلتر
+       ============================================================ */
+    const searchInput = document.getElementById('searchInput');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const docCards = document.querySelectorAll('.doc-card');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    function normalizeText(text) {
+      return text.toLowerCase()
+        .replace(/[يى]/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/[\u064B-\u065F]/g, '')
+        .trim();
+    }
+
+    function filterDocs() {
+      let visibleCount = 0;
+      const searchNorm = normalizeText(searchTerm);
+
+      docCards.forEach(card => {
+        const category = card.dataset.category;
+        const titleFa = card.dataset.titleFa || '';
+        const titleEn = card.dataset.titleEn || '';
+        const cardText = normalizeText(titleFa + ' ' + titleEn + ' ' + card.textContent);
+
+        const matchesFilter = activeFilter === 'all' || category === activeFilter;
+        const matchesSearch = searchNorm === '' || cardText.includes(searchNorm);
+
+        if (matchesFilter && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.add('show');
+      } else {
+        emptyState.classList.remove('show');
+      }
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      filterDocs();
+    });
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = chip.dataset.filter;
+        filterDocs();
+      });
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

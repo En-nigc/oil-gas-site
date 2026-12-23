@@ -1,0 +1,3234 @@
+<!--
+  نام صفحه: service-company.html - تاسیس و راه‌اندازی شرکت‌های فنی
+  توضیح: صفحه تخصصی خدمت سوم — تنظیم صورت‌جلسات، حساب بانکی، توکن، دفتر فنی، مالیات
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، تب‌های تعاملی، تایم‌لاین مسیر تاسیس، جدول تفصیلی،
+            چک‌لیست تعاملی، مقایسه انواع شرکت، CTA چندگانه
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="تاسیس و راه‌اندازی شرکت‌های فنی و مهندسی — از تنظیم صورت‌جلسات تا راه‌اندازی دفتر فنی و سامانه مالیاتی" />
+  <title>تاسیس و راه‌اندازی شرکت‌های فنی | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه
+       ============================================================ */
+    .page-hero {
+      position: relative;
+      padding: 80px 0 100px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #1e4a6f 100%);
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-inner { position: relative; z-index: 3; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .hero-content-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(243, 156, 18, 0.15);
+      border: 1px solid rgba(243, 156, 18, 0.35);
+      color: var(--accent);
+      font-size: 13px; font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge svg {
+      width: 15px; height: 15px;
+      fill: none; stroke: var(--accent); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 20px;
+      letter-spacing: -0.4px;
+    }
+
+    .page-hero h1 .highlight { color: var(--accent); }
+
+    .page-hero p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 620px;
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    html[lang="en"] .page-hero p { line-height: 1.75; }
+
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* کارت‌های شناور در هیرو */
+    .hero-side-cards {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .side-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; gap: 16px;
+      transition: all var(--transition);
+    }
+
+    .side-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(243, 156, 18, 0.3);
+      transform: translateX(-6px);
+    }
+
+    html[lang="en"] .side-card:hover { transform: translateX(6px); }
+
+    .side-card-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: rgba(243, 156, 18, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .side-card-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .side-card-content h4 {
+      color: var(--text-on-primary);
+      font-size: 14.5px; font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .side-card-content p {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg-card); }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 50px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       بخش معرفی + تصویر
+       ============================================================ */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .intro-image {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      aspect-ratio: 4 / 5;
+    }
+
+    .intro-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .intro-image:hover img { transform: scale(1.05); }
+
+    .intro-image::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(13, 37, 63, 0.6));
+      pointer-events: none;
+    }
+
+    .intro-badge {
+      position: absolute;
+      bottom: 24px; right: 24px;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 16px 22px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(243, 156, 18, 0.4);
+      z-index: 2;
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    html[lang="en"] .intro-badge { right: auto; left: 24px; }
+
+    .intro-badge svg {
+      width: 26px; height: 26px;
+      stroke: var(--primary); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .intro-badge-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .intro-badge-num {
+      font-size: 22px; font-weight: 800;
+    }
+
+    .intro-badge-label {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-content .section-eyebrow { text-align: right; }
+    html[lang="en"] .intro-content .section-eyebrow { text-align: left; }
+
+    .intro-content .section-title { text-align: right; }
+    html[lang="en"] .intro-content .section-title { text-align: left; }
+
+    .intro-content > p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.95;
+      margin-bottom: 20px;
+    }
+
+    html[lang="en"] .intro-content > p { line-height: 1.8; }
+
+    .intro-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .intro-highlight {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 16px;
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .intro-highlight:hover {
+      border-color: var(--accent);
+      background: var(--bg-card);
+      transform: translateY(-2px);
+    }
+
+    .intro-highlight svg {
+      width: 22px; height: 22px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .intro-highlight span {
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       بخش خدمات (تب‌های تعاملی)
+       ============================================================ */
+    .services-tabs {
+      display: flex; justify-content: center;
+      gap: 8px; flex-wrap: wrap;
+      margin-bottom: 50px;
+      padding: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      max-width: 880px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tab-btn {
+      padding: 12px 22px;
+      border-radius: 100px;
+      color: var(--text-light);
+      font-size: 13.5px; font-weight: 600;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .tab-btn:hover { color: var(--accent); }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--text-on-primary);
+      box-shadow: 0 6px 18px rgba(13, 37, 63, 0.2);
+    }
+
+    .tab-btn svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeInTab 0.4s ease;
+    }
+
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition);
+    }
+
+    .panel-grid:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.25);
+    }
+
+    .panel-content h3 {
+      font-size: 24px; font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .panel-content > p {
+      font-size: 14.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    html[lang="en"] .panel-content > p { line-height: 1.75; }
+
+    .panel-features {
+      display: flex; flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .panel-feature {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .panel-feature svg {
+      width: 20px; height: 20px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .panel-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-md);
+    }
+
+    .panel-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .panel-grid:hover .panel-image img { transform: scale(1.05); }
+
+    /* ============================================================
+       آمار کلیدی
+       ============================================================ */
+    .stats-strip {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-strip::before {
+      content: "";
+      position: absolute; top: -30%; left: -10%;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .stats-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat-box { padding: 10px; }
+
+    .stat-box-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      background: rgba(243, 156, 18, 0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .stat-box-icon svg {
+      width: 26px; height: 26px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .stat-box-num {
+      font-size: 36px; font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.2; margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .stat-box-label {
+      font-size: 14px;
+      color: rgba(236, 240, 241, 0.75);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       تایم‌لاین مسیر تاسیس
+       ============================================================ */
+    .roadmap {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      padding-right: 50px;
+    }
+
+    html[lang="en"] .roadmap {
+      padding-right: 0;
+      padding-left: 50px;
+    }
+
+    .roadmap::before {
+      content: "";
+      position: absolute;
+      top: 20px; bottom: 20px;
+      right: 24px;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), var(--info), var(--success));
+      border-radius: 2px;
+    }
+
+    html[lang="en"] .roadmap::before {
+      right: auto;
+      left: 24px;
+    }
+
+    .roadmap-step {
+      position: relative;
+      padding-bottom: 36px;
+    }
+
+    .roadmap-step:last-child { padding-bottom: 0; }
+
+    .roadmap-num {
+      position: absolute;
+      top: 4px;
+      right: 0;
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800;
+      color: var(--primary);
+      box-shadow: 0 0 0 5px var(--bg);
+      z-index: 1;
+      transition: all var(--transition);
+      font-family: var(--font-en);
+    }
+
+    html[lang="en"] .roadmap-num {
+      right: auto;
+      left: 0;
+    }
+
+    .roadmap-step:hover .roadmap-num {
+      background: var(--accent);
+      transform: scale(1.08) rotate(-5deg);
+      box-shadow: 0 0 0 5px var(--bg), 0 10px 25px rgba(243, 156, 18, 0.35);
+    }
+
+    .roadmap-content {
+      padding-right: 80px;
+    }
+
+    html[lang="en"] .roadmap-content {
+      padding-right: 0;
+      padding-left: 80px;
+    }
+
+    .roadmap-content h4 {
+      font-size: 17px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+      display: flex; align-items: center; gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .roadmap-duration {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+    }
+
+    .roadmap-duration svg {
+      width: 11px; height: 11px;
+      stroke: currentColor; stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .roadmap-content p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.85;
+    }
+
+    html[lang="en"] .roadmap-content p { line-height: 1.7; }
+
+    /* ============================================================
+       جدول تفصیلی
+       ============================================================ */
+    .table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .data-table thead {
+      background: var(--primary);
+    }
+
+    .data-table th {
+      padding: 18px 20px;
+      text-align: right;
+      color: var(--text-on-primary);
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    html[lang="en"] .data-table th { text-align: left; }
+
+    .data-table td {
+      padding: 16px 20px;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.7;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table tbody tr {
+      transition: background var(--transition);
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--bg-soft);
+    }
+
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    .data-table td:first-child {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-success { background: rgba(22, 160, 133, 0.1); color: var(--success); }
+    .badge-info { background: rgba(52, 152, 219, 0.1); color: var(--info); }
+    .badge-accent { background: rgba(243, 156, 18, 0.1); color: var(--accent); }
+    .badge-danger { background: rgba(231, 76, 60, 0.1); color: var(--danger); }
+
+    /* ============================================================
+       مقایسه انواع شرکت
+       ============================================================ */
+    .company-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .company-type {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .company-type::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: var(--border);
+      transition: background var(--transition);
+    }
+
+    .company-type.featured::before {
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+    }
+
+    .company-type:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.35);
+    }
+
+    .company-type:hover::before {
+      background: linear-gradient(90deg, var(--accent), var(--info));
+    }
+
+    .company-type-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+    }
+
+    html[lang="en"] .company-type-badge { left: auto; right: 16px; }
+
+    .company-type-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      transition: transform var(--transition);
+    }
+
+    .company-type:hover .company-type-icon {
+      transform: scale(1.08) rotate(-5deg);
+    }
+
+    .company-type-icon svg {
+      width: 28px; height: 28px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .company-type h3 {
+      font-size: 19px; font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .company-type-sub {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .company-type p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.85;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    html[lang="en"] .company-type p { line-height: 1.7; }
+
+    .company-type-features {
+      display: flex; flex-direction: column;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .company-type-feature {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .company-type-feature svg {
+      width: 16px; height: 16px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       چک‌لیست تعاملی
+       ============================================================ */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .checklist-item {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex; align-items: flex-start; gap: 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+      user-select: none;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .checklist-item.checked {
+      background: rgba(22, 160, 133, 0.04);
+      border-color: var(--success);
+    }
+
+    .checklist-box {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+      margin-top: 2px;
+    }
+
+    .checklist-item.checked .checklist-box {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .checklist-box svg {
+      width: 16px; height: 16px;
+      stroke: white; stroke-width: 3;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .checklist-item.checked .checklist-box svg { opacity: 1; }
+
+    .checklist-content h4 {
+      font-size: 14.5px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .checklist-content p {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+
+    html[lang="en"] .checklist-content p { line-height: 1.65; }
+
+    .checklist-summary {
+      margin-top: 30px;
+      padding: 22px 26px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 20px; flex-wrap: wrap;
+      transition: all var(--transition);
+    }
+
+    .checklist-summary.active {
+      border-color: var(--success);
+      background: rgba(22, 160, 133, 0.04);
+    }
+
+    .checklist-summary-text {
+      display: flex; align-items: center; gap: 14px;
+      font-size: 15px; font-weight: 600;
+      color: var(--primary);
+    }
+
+    .checklist-summary-text svg {
+      width: 24px; height: 24px;
+      stroke: var(--success); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .checklist-count {
+      font-size: 22px; font-weight: 800;
+      color: var(--success);
+    }
+
+    /* ============================================================
+       آکاردئون FAQ
+       ============================================================ */
+    .faq-accordion {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex; flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .faq-item.open {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .faq-header {
+      padding: 22px 26px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .faq-header:hover { background: rgba(243, 156, 18, 0.03); }
+
+    .faq-title {
+      font-size: 15.5px; font-weight: 700;
+      color: var(--primary);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .faq-toggle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .faq-toggle svg {
+      width: 16px; height: 16px;
+      stroke: var(--primary); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.open .faq-toggle {
+      background: var(--primary);
+    }
+
+    .faq-item.open .faq-toggle svg {
+      stroke: var(--accent);
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-item.open .faq-body { max-height: 500px; }
+
+    .faq-content {
+      padding: 0 26px 24px;
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .faq-content { line-height: 1.75; }
+
+    /* ============================================================
+       CTA نهایی
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-content-grid { grid-template-columns: 1fr; gap: 40px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+      .intro-image { aspect-ratio: 16 / 10; max-height: 420px; }
+      .panel-grid { grid-template-columns: 1fr; gap: 30px; padding: 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 60px 0; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .stat-box-num { font-size: 30px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .intro-highlights { grid-template-columns: 1fr; }
+      .services-tabs { padding: 6px; gap: 6px; overflow-x: auto; flex-wrap: nowrap; max-width: 100%; }
+      .tab-btn { padding: 10px 16px; font-size: 12.5px; flex-shrink: 0; }
+      .data-table { font-size: 12.5px; }
+      .data-table th, .data-table td { padding: 12px 14px; }
+      .checklist-summary { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .panel-grid { padding: 24px 20px; }
+      .intro-badge { padding: 12px 16px; bottom: 16px; right: 16px; }
+      html[lang="en"] .intro-badge { right: auto; left: 16px; }
+      .hero-buttons { flex-direction: column; }
+      .data-table th, .data-table td { padding: 10px 12px; font-size: 12px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .roadmap { padding-right: 30px; }
+      html[lang="en"] .roadmap { padding-right: 0; padding-left: 30px; }
+      .roadmap-num { width: 44px; height: 44px; font-size: 17px; right: 2px; }
+      html[lang="en"] .roadmap-num { right: auto; left: 2px; }
+      .roadmap-content { padding-right: 60px; }
+      html[lang="en"] .roadmap-content { padding-right: 0; padding-left: 60px; }
+    }
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link active" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link active" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو صفحه
+       ============================================================ -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="container">
+      <div class="page-hero-inner">
+
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="services.html" data-i18n="navServices">خدمات</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadCompany">تاسیس شرکت</span>
+        </div>
+
+        <div class="hero-content-grid">
+
+          <div class="hero-content">
+            <span class="hero-badge">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+              <span data-i18n="heroBadge">خدمت تخصصی ۰۳</span>
+            </span>
+
+            <h1>
+              <span data-i18n="heroTitle1">تاسیس و راه‌اندازی</span>
+              <span class="highlight" data-i18n="heroTitle2"> شرکت‌های فنی</span>
+            </h1>
+
+            <p data-i18n="heroDesc">
+              از تنظیم صورت‌جلسات تاسیس تا راه‌اندازی کامل دفتر فنی، سامانه مالیاتی و آموزش مدیران — همراه شما در تمام مراحل راه‌اندازی یک شرکت فنی و مهندسی موفق.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="contact.html" class="btn btn-primary">
+                <span data-i18n="heroBtn1">درخواست مشاوره</span>
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </a>
+              <a href="#services-detail" class="btn btn-outline">
+                <span data-i18n="heroBtn2">مشاهده جزئیات خدمات</span>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-side-cards">
+
+            <div class="side-card">
+              <div class="side-card-icon">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="side-card-content">
+                <h4 data-i18n="sideCard1Title">تنظیم صورت‌جلسات</h4>
+                <p data-i18n="sideCard1Desc">تاسیس و تغییرات شرکت</p>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              </div>
+              <div class="side-card-content">
+                <h4 data-i18n="sideCard2Title">توکن حساب و مزایده</h4>
+                <p data-i18n="sideCard2Desc">پیگیری تا صدور نهایی</p>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-icon">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="side-card-content">
+                <h4 data-i18n="sideCard3Title">آموزش مدیران شرکت</h4>
+                <p data-i18n="sideCard3Desc">بیمه، مالیات و حقوق شرکت‌داری</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       معرفی خدمت + تصویر
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="intro-grid">
+
+        <div class="intro-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80"
+            alt="تاسیس شرکت فنی"
+            loading="lazy"
+          />
+          <div class="intro-badge">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            <div class="intro-badge-text">
+              <span class="intro-badge-num">+۱۲۰</span>
+              <span class="intro-badge-label" data-i18n="introBadge">شرکت راه‌اندازی‌شده</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-content reveal">
+          <span class="section-eyebrow" data-i18n="introEyebrow">درباره این خدمت</span>
+          <h2 class="section-title" data-i18n="introTitle">راه‌اندازی شرکت فنی؛ از صفر تا صد</h2>
+
+          <p data-i18n="introP1">
+            تاسیس یک شرکت فنی و مهندسی، فرآیندی چندمرحله‌ای است که نیاز به شناخت قوانین تجاری، مالیاتی، بیمه و رویه‌های اداری دارد. یک اشتباه کوچک در این مسیر می‌تواند ماه‌ها زمان و هزینه شما را هدر دهد.
+          </p>
+
+          <p data-i18n="introP2">
+            تیم ما با تجربه راه‌اندازی بیش از ۱۲۰ شرکت فنی در حوزه نفت و گاز، در تمام مراحل — از انتخاب نوع شرکت تا دریافت توکن‌های مزایده و راه‌اندازی دفتر فنی — در کنار شماست.
+          </p>
+
+          <div class="intro-highlights">
+
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="introH1">تنظیم صورت‌جلسات رسمی</span>
+            </div>
+
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span data-i18n="introH2">باز کردن حساب بانکی</span>
+            </div>
+
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="introH3">توکن مزایده و مناقصه</span>
+            </div>
+
+            <div class="intro-highlight">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span data-i18n="introH4">سامانه مالیاتی و ارزش افزوده</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       خدمات تفصیلی با تب
+       ============================================================ -->
+  <section class="section section-alt" id="services-detail">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="tabsEyebrow">سرویس‌های تخصصی</span>
+        <h2 class="section-title" data-i18n="tabsTitle">خدمات راه‌اندازی شرکت</h2>
+        <p class="section-desc" data-i18n="tabsDesc">
+          روی هر سرویس کلیک کنید تا جزئیات، مزایا و مراحل آن را ببینید.
+        </p>
+      </div>
+
+      <!-- تب‌ها -->
+      <div class="services-tabs reveal">
+        <button class="tab-btn active" data-tab="minutes">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span data-i18n="tabMinutes">صورت‌جلسات</span>
+        </button>
+        <button class="tab-btn" data-tab="bank">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span data-i18n="tabBank">حساب بانکی</span>
+        </button>
+        <button class="tab-btn" data-tab="token">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <span data-i18n="tabToken">توکن مزایده</span>
+        </button>
+        <button class="tab-btn" data-tab="office">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          <span data-i18n="tabOffice">دفتر فنی</span>
+        </button>
+        <button class="tab-btn" data-tab="tax">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span data-i18n="tabTax">مالیات و ارزش افزوده</span>
+        </button>
+        <button class="tab-btn" data-tab="training">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span data-i18n="tabTraining">آموزش مدیران</span>
+        </button>
+      </div>
+
+      <!-- پنل صورت‌جلسات -->
+      <div class="tab-panel active" id="panel-minutes">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelMinutesTitle">تنظیم صورت‌جلسات تاسیس و تغییرات</h3>
+            <p data-i18n="panelMinutesDesc">
+              صورت‌جلسات، اساسنامه و روزنامه رسمی، مدارک هویتی شرکت شما هستند. تنظیم دقیق و قانونی آن‌ها، از بروز مشکلات حقوقی آینده جلوگیری می‌کند.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelMinutesF1">تنظیم صورت‌جلسه مجمع عمومی مؤسسان</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelMinutesF2">تنظیم اساسنامه طبق قانون تجارت</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelMinutesF3">ثبت در سامانه ثبت شرکت‌ها</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelMinutesF4">صورت‌جلسات تغییرات (هیئت مدیره، سرمایه، موضوع)</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1554224155-1696413565d3?auto=format&fit=crop&w=800&q=80" alt="صورت‌جلسات" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل حساب بانکی -->
+      <div class="tab-panel" id="panel-bank">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelBankTitle">باز کردن حساب‌های بانکی شرکت</h3>
+            <p data-i18n="panelBankDesc">
+              باز کردن حساب بانکی شرکت، نیاز به مدارک خاص و رعایت رویه‌های بانکی دارد. ما در تمام مراحل — از تهیه مدارک تا افتتاح حساب — در کنار شما هستیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelBankF1">تهیه مدارک لازم برای افتتاح حساب</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelBankF2">همراهی در جلسه افتتاح حساب بانک</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelBankF3">فعال‌سازی اینترنت بانک و رمز دوم</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelBankF4">تنظیم امضای مجاز و مهر شرکت</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=800&q=80" alt="حساب بانکی" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل توکن -->
+      <div class="tab-panel" id="panel-token">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelTokenTitle">پیگیری صدور توکن حساب و مزایده</h3>
+            <p data-i18n="panelTokenDesc">
+              برای شرکت در مناقصات و مزایدات، دریافت توکن حساب و مزایده الزامی است. ما در تمام مراحل پیگیری این توکن‌ها در کنار شما هستیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTokenF1">ثبت‌نام در سامانه تدارکات الکترونیکی دولت</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTokenF2">پیگیری صدور توکن حساب</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTokenF3">پیگیری صدور توکن مزایده و خرید خدمات</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTokenF4">تمدید و به‌روزرسانی توکن‌ها</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="توکن مزایده" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل دفتر فنی -->
+      <div class="tab-panel" id="panel-office">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelOfficeTitle">راه‌اندازی دفتر فنی شرکت</h3>
+            <p data-i18n="panelOfficeDesc">
+              دفتر فنی، قلب تپنده هر شرکت مهندسی است. ما با راه‌اندازی ساختار سازمانی، نرم‌افزارها و رویه‌های استاندارد، دفتر فنی شما را حرفه‌ای تجهیز می‌کنیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelOfficeF1">طراحی ساختار سازمانی شرکت</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelOfficeF2">تدوین آیین‌نامه‌ها و رویه‌های داخلی</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelOfficeF3">تجهیز نرم‌افزاری (Excel، MS Project، Primavera)</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelOfficeF4">جذب و آموزش نیروی انسانی متخصص</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80" alt="دفتر فنی" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل مالیات -->
+      <div class="tab-panel" id="panel-tax">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelTaxTitle">راه‌اندازی سامانه مالیاتی و ارزش افزوده</h3>
+            <p data-i18n="panelTaxDesc">
+              ثبت‌نام در سامانه مالیات، ارزش افزوده و مالیات بر درآمد، از الزامات قانونی هر شرکت است. ما با راه‌اندازی کامل این سامانه‌ها، شما را از دغدغه مالیاتی راحت می‌کنیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTaxF1">ثبت‌نام در سامانه مالیات بر ارزش افزوده</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTaxF2">ثبت‌نام در سامانه مالیات بر درآمد</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTaxF3">تنظیم اظهارنامه‌های فصلی و سالانه</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTaxF4">آموزش کار با سامانه‌های مالیاتی</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=800&q=80" alt="مالیات" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- پنل آموزش مدیران -->
+      <div class="tab-panel" id="panel-training">
+        <div class="panel-grid">
+          <div class="panel-content">
+            <h3 data-i18n="panelTrainingTitle">آموزش مدیرعامل و رئیس هیئت مدیره</h3>
+            <p data-i18n="panelTrainingDesc">
+              مدیریت یک شرکت فنی، نیازمند دانش حقوقی، مالیاتی و بیمه‌ای است. ما مدیران شما را با قوانین و رویه‌های ضروری شرکت‌داری آشنا می‌کنیم.
+            </p>
+            <div class="panel-features">
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTrainingF1">آموزش قوانین بیمه تأمین اجتماعی</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTrainingF2">آموزش قوانین مالیاتی و ارزش افزوده</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTrainingF3">آموزش حقوق شرکت‌داری و مسئولیت‌ها</span>
+              </div>
+              <div class="panel-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="panelTrainingF4">آموزش مدیریت منابع انسانی</span>
+              </div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">
+              <span data-i18n="panelBtn">درخواست این خدمت</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-image">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="آموزش مدیران" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       آمار کلیدی
+       ============================================================ -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          </div>
+          <div class="stat-box-num">+۱۲۰</div>
+          <div class="stat-box-label" data-i18n="stat1">شرکت راه‌اندازی‌شده</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="stat-box-num">+۲۰۰</div>
+          <div class="stat-box-label" data-i18n="stat2">حساب بانکی افتتاح‌شده</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <div class="stat-box-num">+۱۵۰</div>
+          <div class="stat-box-label" data-i18n="stat3">توکن مزایده صادرشده</div>
+        </div>
+
+        <div class="stat-box reveal">
+          <div class="stat-box-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div class="stat-box-num">+۲۵۰</div>
+          <div class="stat-box-label" data-i18n="stat4">مدیر آموزش‌دیده</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       تایم‌لاین مسیر تاسیس
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="roadmapEyebrow">مسیر راه‌اندازی</span>
+        <h2 class="section-title" data-i18n="roadmapTitle">گام‌به‌گام تا شرکت فنی فعال</h2>
+        <p class="section-desc" data-i18n="roadmapDesc">
+          از تصمیم اولیه تا شروع فعالیت رسمی، مسیری مشخص و شفاف. در هر گام در کنار شما هستیم.
+        </p>
+      </div>
+
+      <div class="roadmap">
+
+        <div class="roadmap-step reveal">
+          <div class="roadmap-num">۰۱</div>
+          <div class="roadmap-content">
+            <h4>
+              <span data-i18n="roadmap1Title">انتخاب نوع شرکت و نام تجاری</span>
+              <span class="roadmap-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="roadmap1Duration">۳ تا ۷ روز</span>
+              </span>
+            </h4>
+            <p data-i18n="roadmap1Desc">
+              بررسی گزینه‌های سهامی خاص، با مسئولیت محدود و تعاونی و انتخاب بهترین گزینه برای فعالیت شما در حوزه نفت و گاز. همچنین بررسی نام‌های تجاری و انتخاب نام مناسب.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-step reveal">
+          <div class="roadmap-num">۰۲</div>
+          <div class="roadmap-content">
+            <h4>
+              <span data-i18n="roadmap2Title">تهیه و تنظیم اسناد تاسیس</span>
+              <span class="roadmap-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="roadmap2Duration">۷ تا ۱۴ روز</span>
+              </span>
+            </h4>
+            <p data-i18n="roadmap2Desc">
+              تنظیم صورت‌جلسه مجمع مؤسسان، اساسنامه، تعیین سرمایه و سهام، انتخاب هیئت مدیره و بازرس. آماده‌سازی تمام مدارک لازم برای ثبت.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-step reveal">
+          <div class="roadmap-num">۰۳</div>
+          <div class="roadmap-content">
+            <h4>
+              <span data-i18n="roadmap3Title">ثبت شرکت و اخذ روزنامه رسمی</span>
+              <span class="roadmap-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="roadmap3Duration">۱۴ تا ۳۰ روز</span>
+              </span>
+            </h4>
+            <p data-i18n="roadmap3Desc">
+              ثبت شرکت در سامانه ثبت شرکت‌ها، دریافت شناسه ملی، کد اقتصادی و آگهی تاسیس در روزنامه رسمی. پیگیری تا دریافت کامل مدارک.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-step reveal">
+          <div class="roadmap-num">۰۴</div>
+          <div class="roadmap-content">
+            <h4>
+              <span data-i18n="roadmap4Title">افتتاح حساب بانکی و توکن‌ها</span>
+              <span class="roadmap-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="roadmap4Duration">۱۴ تا ۳۰ روز</span>
+              </span>
+            </h4>
+            <p data-i18n="roadmap4Desc">
+              افتتاح حساب بانکی شرکت، فعال‌سازی اینترنت بانک، ثبت‌نام در سامانه تدارکات الکترونیکی دولت و پیگیری صدور توکن حساب و مزایده.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-step reveal">
+          <div class="roadmap-num">۰۵</div>
+          <div class="roadmap-content">
+            <h4>
+              <span data-i18n="roadmap5Title">راه‌اندازی دفتر فنی و سامانه مالیاتی</span>
+              <span class="roadmap-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="roadmap5Duration">۱۴ تا ۴۵ روز</span>
+              </span>
+            </h4>
+            <p data-i18n="roadmap5Desc">
+              تجهیز دفتر فنی، تدوین ساختار سازمانی و رویه‌ها، ثبت‌نام در سامانه‌های مالیاتی و ارزش افزوده و راه‌اندازی کامل بخش اداری و مالی.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap-step reveal">
+          <div class="roadmap-num">۰۶</div>
+          <div class="roadmap-content">
+            <h4>
+              <span data-i18n="roadmap6Title">آموزش مدیران و شروع فعالیت</span>
+              <span class="roadmap-duration">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="roadmap6Duration">۷ تا ۱۴ روز</span>
+              </span>
+            </h4>
+            <p data-i18n="roadmap6Desc">
+              آموزش مدیرعامل و رئیس هیئت مدیره در زمینه قوانین بیمه، مالیات، حقوق شرکت‌داری و مدیریت منابع انسانی. آماده‌سازی برای شرکت در مناقصات و شروع فعالیت رسمی.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       مقایسه انواع شرکت
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="typesEyebrow">انتخاب هوشمند</span>
+        <h2 class="section-title" data-i18n="typesTitle">کدام نوع شرکت مناسب شماست؟</h2>
+        <p class="section-desc" data-i18n="typesDesc">
+          در حوزه نفت و گاز، انتخاب نوع شرکت مناسب، تأثیر مستقیمی بر موفقیت شما در مناقصات و مزایدات دارد.
+        </p>
+      </div>
+
+      <div class="company-types">
+
+        <article class="company-type featured reveal">
+          <span class="company-type-badge" data-i18n="typeBadge">پیشنهادی</span>
+          <div class="company-type-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h3 data-i18n="type1Title">سهامی خاص</h3>
+          <div class="company-type-sub" data-i18n="type1Sub">مناسب پروژه‌های بزرگ نفت و گاز</div>
+          <p data-i18n="type1Desc">
+            رایج‌ترین و معتبرترین نوع شرکت در حوزه نفت و گاز. مناسب برای شرکت در مناقصات بزرگ و پروژه‌های ملی و بین‌المللی.
+          </p>
+          <div class="company-type-features">
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type1F1">حداقل ۳ سهامدار</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type1F2">سرمایه حداقل ۱۰۰ میلیون ریال</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type1F3">امکان ورود به مناقصات بزرگ</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type1F4">قابلیت تبدیل به سهامی عام</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="company-type reveal">
+          <div class="company-type-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          </div>
+          <h3 data-i18n="type2Title">با مسئولیت محدود</h3>
+          <div class="company-type-sub" data-i18n="type2Sub">مناسب شرکت‌های کوچک و متوسط</div>
+          <p data-i18n="type2Desc">
+            مناسب شرکت‌های کوچک‌تر با تعداد سهامداران کم. ساختار ساده‌تر و هزینه تاسیس پایین‌تر.
+          </p>
+          <div class="company-type-features">
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type2F1">حداقل ۲ شریک</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type2F2">ساختار اداری ساده‌تر</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type2F3">هزینه تاسیس کمتر</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type2F4">مناسب پروژه‌های کوچک‌تر</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="company-type reveal">
+          <div class="company-type-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3 data-i18n="type3Title">تعاونی</h3>
+          <div class="company-type-sub" data-i18n="type3Sub">مناسب پروژه‌های مشارکتی</div>
+          <p data-i18n="type3Desc">
+            مناسب گروه‌هایی از مهندسان که می‌خواهند به صورت تعاونی در پروژه‌ها مشارکت کنند. دارای معافیت‌های مالیاتی خاص.
+          </p>
+          <div class="company-type-features">
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type3F1">حداقل ۷ عضو</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type3F2">معافیت‌های مالیاتی</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type3F3">مشارکت برابر اعضا</span>
+            </div>
+            <div class="company-type-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="type3F4">حمایت‌های دولتی</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       جدول تفصیلی خدمات
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="tableEyebrow">جزئیات خدمات</span>
+        <h2 class="section-title" data-i18n="tableTitle">جدول کامل خدمات راه‌اندازی</h2>
+        <p class="section-desc" data-i18n="tableDesc">
+          در یک نگاه، تمام خدماتی که در این محور ارائه می‌دهیم را ببینید.
+        </p>
+      </div>
+
+      <div class="table-wrapper reveal">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="tableHead1">خدمت</th>
+              <th data-i18n="tableHead2">توضیح</th>
+              <th data-i18n="tableHead3">مدت زمان</th>
+              <th data-i18n="tableHead4">نوع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="row1Col1">تنظیم صورت‌جلسات</td>
+              <td data-i18n="row1Col2">تهیه اسناد تاسیس و تغییرات شرکت</td>
+              <td data-i18n="row1Col3">۷ تا ۱۴ روز</td>
+              <td><span class="badge badge-accent" data-i18n="badgeOneTime">یک‌بار</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row2Col1">افتتاح حساب بانکی</td>
+              <td data-i18n="row2Col2">باز کردن حساب و فعال‌سازی اینترنت بانک</td>
+              <td data-i18n="row2Col3">۷ تا ۱۴ روز</td>
+              <td><span class="badge badge-accent" data-i18n="badgeOneTime">یک‌بار</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row3Col1">توکن حساب و مزایده</td>
+              <td data-i18n="row3Col2">ثبت‌نام و پیگیری تا صدور نهایی</td>
+              <td data-i18n="row3Col3">۱۴ تا ۳۰ روز</td>
+              <td><span class="badge badge-info" data-i18n="badgePeriodic">دوره‌ای</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row4Col1">راه‌اندازی دفتر فنی</td>
+              <td data-i18n="row4Col2">طراحی ساختار، رویه و تجهیز دفتر</td>
+              <td data-i18n="row4Col3">۱۴ تا ۴۵ روز</td>
+              <td><span class="badge badge-accent" data-i18n="badgeOneTime">یک‌بار</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row5Col1">سامانه مالیاتی</td>
+              <td data-i18n="row5Col2">ثبت‌نام در سامانه‌های مالیات و ارزش افزوده</td>
+              <td data-i18n="row5Col3">۷ تا ۱۴ روز</td>
+              <td><span class="badge badge-info" data-i18n="badgePeriodic">دوره‌ای</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row6Col1">آموزش مدیران</td>
+              <td data-i18n="row6Col2">آموزش قوانین بیمه، مالیات و شرکت‌داری</td>
+              <td data-i18n="row6Col3">۷ تا ۱۴ روز</td>
+              <td><span class="badge badge-success" data-i18n="badgeTraining">آموزشی</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       چک‌لیست تعاملی — آمادگی تاسیس
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="checkEyebrow">ابزار تعاملی</span>
+        <h2 class="section-title" data-i18n="checkTitle">آمادگی تاسیس شرکت خود را بسنجید</h2>
+        <p class="section-desc" data-i18n="checkDesc">
+          قبل از شروع، این چک‌لیست را بررسی کنید تا مطمئن شوید همه‌چیز آماده است.
+        </p>
+      </div>
+
+      <div class="checklist-grid">
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check1Title">نام تجاری مناسب انتخاب شده</h4>
+            <p data-i18n="check1Desc">نام باید منحصر به فرد، قابل ثبت و متناسب با حوزه فعالیت باشد.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check2Title">سهامداران و سرمایه مشخص شده</h4>
+            <p data-i18n="check2Desc">تعداد سهامداران و میزان سرمایه اولیه طبق نوع شرکت تعیین شده است.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check3Title">هیئت مدیره و بازرس انتخاب شده</h4>
+            <p data-i18n="check3Desc">اعضای هیئت مدیره و بازرس شرکت مشخص و آماده معرفی هستند.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check4Title">موضوع فعالیت شرکت مشخص شده</h4>
+            <p data-i18n="check4Desc">حوزه فعالیت دقیق شرکت (فنی، مهندسی، پیمانکاری) تعیین شده است.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check5Title">آدرس دفتر و شماره تماس مشخص است</h4>
+            <p data-i18n="check5Desc">آدرس دقیق دفتر مرکزی و شماره‌های تماس رسمی آماده است.</p>
+          </div>
+        </div>
+
+        <div class="checklist-item" data-checklist>
+          <div class="checklist-box">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="checklist-content">
+            <h4 data-i18n="check6Title">بودجه راه‌اندازی و هزینه‌ها برآورد شده</h4>
+            <p data-i18n="check6Desc">هزینه‌های تاسیس، ثبت، حساب بانکی و راه‌اندازی برآورد شده است.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="checklist-summary" id="checklistSummary">
+        <div class="checklist-summary-text">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span data-i18n="checkSummaryText">تعداد موارد آماده:</span>
+        </div>
+        <div class="checklist-count" id="checkCount">۰ از ۶</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       سوالات متداول
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="faqEyebrow">پرسش‌های متداول</span>
+        <h2 class="section-title" data-i18n="faqTitle">پاسخ به سوالات رایج تاسیس</h2>
+        <p class="section-desc" data-i18n="faqDesc">
+          اگر سوال دیگری دارید، تیم ما آماده پاسخگویی است.
+        </p>
+      </div>
+
+      <div class="faq-accordion">
+
+        <div class="faq-item">
+          <div class="faq-header" data-faq>
+            <span class="faq-title" data-i18n="faq1Q">چه نوع شرکتی برای فعالیت در نفت و گاز مناسب‌تر است؟</span>
+            <div class="faq-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content" data-i18n="faq1A">
+              برای پروژه‌های بزرگ نفت و گاز، شرکت سهامی خاص مناسب‌ترین گزینه است. برای پروژه‌های کوچک‌تر، با مسئولیت محدود نیز کافی است. انتخاب نهایی بستگی به اهداف و مقیاس فعالیت شما دارد.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" data-faq>
+            <span class="faq-title" data-i18n="faq2Q">تاسیس یک شرکت فنی چقدر زمان می‌برد؟</span>
+            <div class="faq-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content" data-i18n="faq2A">
+              به‌طور معمول، از شروع تا راه‌اندازی کامل یک شرکت فنی فعال، بین ۲ تا ۳ ماه زمان می‌برد. این زمان بسته به سرعت پاسخ‌دهی مراجع ذی‌صلاح و آمادگی مدارک متفاوت است.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" data-faq>
+            <span class="faq-title" data-i18n="faq3Q">آیا بدون توکن مزایده می‌توان در مناقصات شرکت کرد؟</span>
+            <div class="faq-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content" data-i18n="faq3A">
+              خیر. توکن حساب و مزایده از الزامات قانونی برای شرکت در مناقصات و مزایدات دولتی است. بدون آن، امکان شرکت در این فرآیندها وجود ندارد.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-header" data-faq>
+            <span class="faq-title" data-i18n="faq4Q">هزینه راه‌اندازی شرکت چقدر است؟</span>
+            <div class="faq-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="faq-body">
+            <div class="faq-content" data-i18n="faq4A">
+              هزینه بستگی به نوع شرکت، سرمایه اولیه و دامنه خدمات دارد. برای اطلاع از هزینه دقیق، با ما تماس بگیرید تا پیش‌فاکتور اختصاصی برای شما تهیه کنیم.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">آماده تاسیس شرکت فنی خود هستید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          با یک جلسه مشاوره رایگان، مسیر راه‌اندازی شرکت خود را روشن کنید. تیم ما در تمام مراحل در کنار شماست.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">درخواست مشاوره</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="tel:+982112345678" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">تماس تلفنی</span>
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "تاسیس و راه‌اندازی شرکت‌های فنی | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadCompany: "تاسیس شرکت",
+        heroBadge: "خدمت تخصصی ۰۳",
+        heroTitle1: "تاسیس و راه‌اندازی",
+        heroTitle2: " شرکت‌های فنی",
+        heroDesc: "از تنظیم صورت‌جلسات تاسیس تا راه‌اندازی کامل دفتر فنی، سامانه مالیاتی و آموزش مدیران — همراه شما در تمام مراحل راه‌اندازی یک شرکت فنی و مهندسی موفق.",
+        heroBtn1: "درخواست مشاوره",
+        heroBtn2: "مشاهده جزئیات خدمات",
+
+        sideCard1Title: "تنظیم صورت‌جلسات",
+        sideCard1Desc: "تاسیس و تغییرات شرکت",
+        sideCard2Title: "توکن حساب و مزایده",
+        sideCard2Desc: "پیگیری تا صدور نهایی",
+        sideCard3Title: "آموزش مدیران شرکت",
+        sideCard3Desc: "بیمه، مالیات و حقوق شرکت‌داری",
+
+        introEyebrow: "درباره این خدمت",
+        introTitle: "راه‌اندازی شرکت فنی؛ از صفر تا صد",
+        introP1: "تاسیس یک شرکت فنی و مهندسی، فرآیندی چندمرحله‌ای است که نیاز به شناخت قوانین تجاری، مالیاتی، بیمه و رویه‌های اداری دارد. یک اشتباه کوچک در این مسیر می‌تواند ماه‌ها زمان و هزینه شما را هدر دهد.",
+        introP2: "تیم ما با تجربه راه‌اندازی بیش از ۱۲۰ شرکت فنی در حوزه نفت و گاز، در تمام مراحل — از انتخاب نوع شرکت تا دریافت توکن‌های مزایده و راه‌اندازی دفتر فنی — در کنار شماست.",
+        introBadge: "شرکت راه‌اندازی‌شده",
+        introH1: "تنظیم صورت‌جلسات رسمی",
+        introH2: "باز کردن حساب بانکی",
+        introH3: "توکن مزایده و مناقصه",
+        introH4: "سامانه مالیاتی و ارزش افزوده",
+
+        tabsEyebrow: "سرویس‌های تخصصی",
+        tabsTitle: "خدمات راه‌اندازی شرکت",
+        tabsDesc: "روی هر سرویس کلیک کنید تا جزئیات، مزایا و مراحل آن را ببینید.",
+        tabMinutes: "صورت‌جلسات",
+        tabBank: "حساب بانکی",
+        tabToken: "توکن مزایده",
+        tabOffice: "دفتر فنی",
+        tabTax: "مالیات و ارزش افزوده",
+        tabTraining: "آموزش مدیران",
+
+        panelMinutesTitle: "تنظیم صورت‌جلسات تاسیس و تغییرات",
+        panelMinutesDesc: "صورت‌جلسات، اساسنامه و روزنامه رسمی، مدارک هویتی شرکت شما هستند. تنظیم دقیق و قانونی آن‌ها، از بروز مشکلات حقوقی آینده جلوگیری می‌کند.",
+        panelMinutesF1: "تنظیم صورت‌جلسه مجمع عمومی مؤسسان",
+        panelMinutesF2: "تنظیم اساسنامه طبق قانون تجارت",
+        panelMinutesF3: "ثبت در سامانه ثبت شرکت‌ها",
+        panelMinutesF4: "صورت‌جلسات تغییرات (هیئت مدیره، سرمایه، موضوع)",
+
+        panelBankTitle: "باز کردن حساب‌های بانکی شرکت",
+        panelBankDesc: "باز کردن حساب بانکی شرکت، نیاز به مدارک خاص و رعایت رویه‌های بانکی دارد. ما در تمام مراحل — از تهیه مدارک تا افتتاح حساب — در کنار شما هستیم.",
+        panelBankF1: "تهیه مدارک لازم برای افتتاح حساب",
+        panelBankF2: "همراهی در جلسه افتتاح حساب بانک",
+        panelBankF3: "فعال‌سازی اینترنت بانک و رمز دوم",
+        panelBankF4: "تنظیم امضای مجاز و مهر شرکت",
+
+        panelTokenTitle: "پیگیری صدور توکن حساب و مزایده",
+        panelTokenDesc: "برای شرکت در مناقصات و مزایدات، دریافت توکن حساب و مزایده الزامی است. ما در تمام مراحل پیگیری این توکن‌ها در کنار شما هستیم.",
+        panelTokenF1: "ثبت‌نام در سامانه تدارکات الکترونیکی دولت",
+        panelTokenF2: "پیگیری صدور توکن حساب",
+        panelTokenF3: "پیگیری صدور توکن مزایده و خرید خدمات",
+        panelTokenF4: "تمدید و به‌روزرسانی توکن‌ها",
+
+        panelOfficeTitle: "راه‌اندازی دفتر فنی شرکت",
+        panelOfficeDesc: "دفتر فنی، قلب تپنده هر شرکت مهندسی است. ما با راه‌اندازی ساختار سازمانی، نرم‌افزارها و رویه‌های استاندارد، دفتر فنی شما را حرفه‌ای تجهیز می‌کنیم.",
+        panelOfficeF1: "طراحی ساختار سازمانی شرکت",
+        panelOfficeF2: "تدوین آیین‌نامه‌ها و رویه‌های داخلی",
+        panelOfficeF3: "تجهیز نرم‌افزاری (Excel، MS Project، Primavera)",
+        panelOfficeF4: "جذب و آموزش نیروی انسانی متخصص",
+
+        panelTaxTitle: "راه‌اندازی سامانه مالیاتی و ارزش افزوده",
+        panelTaxDesc: "ثبت‌نام در سامانه مالیات، ارزش افزوده و مالیات بر درآمد، از الزامات قانونی هر شرکت است. ما با راه‌اندازی کامل این سامانه‌ها، شما را از دغدغه مالیاتی راحت می‌کنیم.",
+        panelTaxF1: "ثبت‌نام در سامانه مالیات بر ارزش افزوده",
+        panelTaxF2: "ثبت‌نام در سامانه مالیات بر درآمد",
+        panelTaxF3: "تنظیم اظهارنامه‌های فصلی و سالانه",
+        panelTaxF4: "آموزش کار با سامانه‌های مالیاتی",
+
+        panelTrainingTitle: "آموزش مدیرعامل و رئیس هیئت مدیره",
+        panelTrainingDesc: "مدیریت یک شرکت فنی، نیازمند دانش حقوقی، مالیاتی و بیمه‌ای است. ما مدیران شما را با قوانین و رویه‌های ضروری شرکت‌داری آشنا می‌کنیم.",
+        panelTrainingF1: "آموزش قوانین بیمه تأمین اجتماعی",
+        panelTrainingF2: "آموزش قوانین مالیاتی و ارزش افزوده",
+        panelTrainingF3: "آموزش حقوق شرکت‌داری و مسئولیت‌ها",
+        panelTrainingF4: "آموزش مدیریت منابع انسانی",
+
+        panelBtn: "درخواست این خدمت",
+
+        stat1: "شرکت راه‌اندازی‌شده",
+        stat2: "حساب بانکی افتتاح‌شده",
+        stat3: "توکن مزایده صادرشده",
+        stat4: "مدیر آموزش‌دیده",
+
+        roadmapEyebrow: "مسیر راه‌اندازی",
+        roadmapTitle: "گام‌به‌گام تا شرکت فنی فعال",
+        roadmapDesc: "از تصمیم اولیه تا شروع فعالیت رسمی، مسیری مشخص و شفاف. در هر گام در کنار شما هستیم.",
+        roadmap1Title: "انتخاب نوع شرکت و نام تجاری",
+        roadmap1Duration: "۳ تا ۷ روز",
+        roadmap1Desc: "بررسی گزینه‌های سهامی خاص، با مسئولیت محدود و تعاونی و انتخاب بهترین گزینه برای فعالیت شما در حوزه نفت و گاز. همچنین بررسی نام‌های تجاری و انتخاب نام مناسب.",
+        roadmap2Title: "تهیه و تنظیم اسناد تاسیس",
+        roadmap2Duration: "۷ تا ۱۴ روز",
+        roadmap2Desc: "تنظیم صورت‌جلسه مجمع مؤسسان، اساسنامه، تعیین سرمایه و سهام، انتخاب هیئت مدیره و بازرس. آماده‌سازی تمام مدارک لازم برای ثبت.",
+        roadmap3Title: "ثبت شرکت و اخذ روزنامه رسمی",
+        roadmap3Duration: "۱۴ تا ۳۰ روز",
+        roadmap3Desc: "ثبت شرکت در سامانه ثبت شرکت‌ها، دریافت شناسه ملی، کد اقتصادی و آگهی تاسیس در روزنامه رسمی. پیگیری تا دریافت کامل مدارک.",
+        roadmap4Title: "افتتاح حساب بانکی و توکن‌ها",
+        roadmap4Duration: "۱۴ تا ۳۰ روز",
+        roadmap4Desc: "افتتاح حساب بانکی شرکت، فعال‌سازی اینترنت بانک، ثبت‌نام در سامانه تدارکات الکترونیکی دولت و پیگیری صدور توکن حساب و مزایده.",
+        roadmap5Title: "راه‌اندازی دفتر فنی و سامانه مالیاتی",
+        roadmap5Duration: "۱۴ تا ۴۵ روز",
+        roadmap5Desc: "تجهیز دفتر فنی، تدوین ساختار سازمانی و رویه‌ها، ثبت‌نام در سامانه‌های مالیاتی و ارزش افزوده و راه‌اندازی کامل بخش اداری و مالی.",
+        roadmap6Title: "آموزش مدیران و شروع فعالیت",
+        roadmap6Duration: "۷ تا ۱۴ روز",
+        roadmap6Desc: "آموزش مدیرعامل و رئیس هیئت مدیره در زمینه قوانین بیمه، مالیات، حقوق شرکت‌داری و مدیریت منابع انسانی. آماده‌سازی برای شرکت در مناقصات و شروع فعالیت رسمی.",
+
+        typesEyebrow: "انتخاب هوشمند",
+        typesTitle: "کدام نوع شرکت مناسب شماست؟",
+        typesDesc: "در حوزه نفت و گاز، انتخاب نوع شرکت مناسب، تأثیر مستقیمی بر موفقیت شما در مناقصات و مزایدات دارد.",
+        typeBadge: "پیشنهادی",
+        type1Title: "سهامی خاص",
+        type1Sub: "مناسب پروژه‌های بزرگ نفت و گاز",
+        type1Desc: "رایج‌ترین و معتبرترین نوع شرکت در حوزه نفت و گاز. مناسب برای شرکت در مناقصات بزرگ و پروژه‌های ملی و بین‌المللی.",
+        type1F1: "حداقل ۳ سهامدار",
+        type1F2: "سرمایه حداقل ۱۰۰ میلیون ریال",
+        type1F3: "امکان ورود به مناقصات بزرگ",
+        type1F4: "قابلیت تبدیل به سهامی عام",
+        type2Title: "با مسئولیت محدود",
+        type2Sub: "مناسب شرکت‌های کوچک و متوسط",
+        type2Desc: "مناسب شرکت‌های کوچک‌تر با تعداد سهامداران کم. ساختار ساده‌تر و هزینه تاسیس پایین‌تر.",
+        type2F1: "حداقل ۲ شریک",
+        type2F2: "ساختار اداری ساده‌تر",
+        type2F3: "هزینه تاسیس کمتر",
+        type2F4: "مناسب پروژه‌های کوچک‌تر",
+        type3Title: "تعاونی",
+        type3Sub: "مناسب پروژه‌های مشارکتی",
+        type3Desc: "مناسب گروه‌هایی از مهندسان که می‌خواهند به صورت تعاونی در پروژه‌ها مشارکت کنند. دارای معافیت‌های مالیاتی خاص.",
+        type3F1: "حداقل ۷ عضو",
+        type3F2: "معافیت‌های مالیاتی",
+        type3F3: "مشارکت برابر اعضا",
+        type3F4: "حمایت‌های دولتی",
+
+        tableEyebrow: "جزئیات خدمات",
+        tableTitle: "جدول کامل خدمات راه‌اندازی",
+        tableDesc: "در یک نگاه، تمام خدماتی که در این محور ارائه می‌دهیم را ببینید.",
+        tableHead1: "خدمت",
+        tableHead2: "توضیح",
+        tableHead3: "مدت زمان",
+        tableHead4: "نوع",
+
+        row1Col1: "تنظیم صورت‌جلسات",
+        row1Col2: "تهیه اسناد تاسیس و تغییرات شرکت",
+        row1Col3: "۷ تا ۱۴ روز",
+        row2Col1: "افتتاح حساب بانکی",
+        row2Col2: "باز کردن حساب و فعال‌سازی اینترنت بانک",
+        row2Col3: "۷ تا ۱۴ روز",
+        row3Col1: "توکن حساب و مزایده",
+        row3Col2: "ثبت‌نام و پیگیری تا صدور نهایی",
+        row3Col3: "۱۴ تا ۳۰ روز",
+        row4Col1: "راه‌اندازی دفتر فنی",
+        row4Col2: "طراحی ساختار، رویه و تجهیز دفتر",
+        row4Col3: "۱۴ تا ۴۵ روز",
+        row5Col1: "سامانه مالیاتی",
+        row5Col2: "ثبت‌نام در سامانه‌های مالیات و ارزش افزوده",
+        row5Col3: "۷ تا ۱۴ روز",
+        row6Col1: "آموزش مدیران",
+        row6Col2: "آموزش قوانین بیمه، مالیات و شرکت‌داری",
+        row6Col3: "۷ تا ۱۴ روز",
+
+        badgeOneTime: "یک‌بار",
+        badgePeriodic: "دوره‌ای",
+        badgeTraining: "آموزشی",
+
+        checkEyebrow: "ابزار تعاملی",
+        checkTitle: "آمادگی تاسیس شرکت خود را بسنجید",
+        checkDesc: "قبل از شروع، این چک‌لیست را بررسی کنید تا مطمئن شوید همه‌چیز آماده است.",
+        check1Title: "نام تجاری مناسب انتخاب شده",
+        check1Desc: "نام باید منحصر به فرد، قابل ثبت و متناسب با حوزه فعالیت باشد.",
+        check2Title: "سهامداران و سرمایه مشخص شده",
+        check2Desc: "تعداد سهامداران و میزان سرمایه اولیه طبق نوع شرکت تعیین شده است.",
+        check3Title: "هیئت مدیره و بازرس انتخاب شده",
+        check3Desc: "اعضای هیئت مدیره و بازرس شرکت مشخص و آماده معرفی هستند.",
+        check4Title: "موضوع فعالیت شرکت مشخص شده",
+        check4Desc: "حوزه فعالیت دقیق شرکت (فنی، مهندسی، پیمانکاری) تعیین شده است.",
+        check5Title: "آدرس دفتر و شماره تماس مشخص است",
+        check5Desc: "آدرس دقیق دفتر مرکزی و شماره‌های تماس رسمی آماده است.",
+        check6Title: "بودجه راه‌اندازی و هزینه‌ها برآورد شده",
+        check6Desc: "هزینه‌های تاسیس، ثبت، حساب بانکی و راه‌اندازی برآورد شده است.",
+        checkSummaryText: "تعداد موارد آماده:",
+
+        faqEyebrow: "پرسش‌های متداول",
+        faqTitle: "پاسخ به سوالات رایج تاسیس",
+        faqDesc: "اگر سوال دیگری دارید، تیم ما آماده پاسخگویی است.",
+        faq1Q: "چه نوع شرکتی برای فعالیت در نفت و گاز مناسب‌تر است؟",
+        faq1A: "برای پروژه‌های بزرگ نفت و گاز، شرکت سهامی خاص مناسب‌ترین گزینه است. برای پروژه‌های کوچک‌تر، با مسئولیت محدود نیز کافی است. انتخاب نهایی بستگی به اهداف و مقیاس فعالیت شما دارد.",
+        faq2Q: "تاسیس یک شرکت فنی چقدر زمان می‌برد؟",
+        faq2A: "به‌طور معمول، از شروع تا راه‌اندازی کامل یک شرکت فنی فعال، بین ۲ تا ۳ ماه زمان می‌برد. این زمان بسته به سرعت پاسخ‌دهی مراجع ذی‌صلاح و آمادگی مدارک متفاوت است.",
+        faq3Q: "آیا بدون توکن مزایده می‌توان در مناقصات شرکت کرد؟",
+        faq3A: "خیر. توکن حساب و مزایده از الزامات قانونی برای شرکت در مناقصات و مزایدات دولتی است. بدون آن، امکان شرکت در این فرآیندها وجود ندارد.",
+        faq4Q: "هزینه راه‌اندازی شرکت چقدر است؟",
+        faq4A: "هزینه بستگی به نوع شرکت، سرمایه اولیه و دامنه خدمات دارد. برای اطلاع از هزینه دقیق، با ما تماس بگیرید تا پیش‌فاکتور اختصاصی برای شما تهیه کنیم.",
+
+        finalCtaTitle: "آماده تاسیس شرکت فنی خود هستید؟",
+        finalCtaDesc: "با یک جلسه مشاوره رایگان، مسیر راه‌اندازی شرکت خود را روشن کنید. تیم ما در تمام مراحل در کنار شماست.",
+        finalCtaBtn1: "درخواست مشاوره",
+        finalCtaBtn2: "تماس تلفنی",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Engineering Company Setup | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadCompany: "Company Setup",
+        heroBadge: "Specialty Service 03",
+        heroTitle1: "Engineering Company",
+        heroTitle2: " Setup & Launch",
+        heroDesc: "From drafting incorporation minutes to fully launching the technical office, tax systems, and management training — with you through every step of building a successful engineering company.",
+        heroBtn1: "Request Consultation",
+        heroBtn2: "View Service Details",
+
+        sideCard1Title: "Incorporation Minutes",
+        sideCard1Desc: "Setup and amendments",
+        sideCard2Title: "Account & Tender Tokens",
+        sideCard2Desc: "Follow-up until final issuance",
+        sideCard3Title: "Management Training",
+        sideCard3Desc: "Insurance, tax, and corporate law",
+
+        introEyebrow: "About This Service",
+        introTitle: "Company Setup; From Zero to Launch",
+        introP1: "Establishing an engineering company is a multi-step process requiring knowledge of commercial, tax, insurance laws, and administrative procedures. A small mistake in this path can waste months of your time and money.",
+        introP2: "With experience setting up over 120 technical companies in oil and gas, our team stands by you through every phase — from choosing the company type to obtaining tender tokens and launching the technical office.",
+        introBadge: "Companies Launched",
+        introH1: "Official Incorporation Minutes",
+        introH2: "Bank Account Opening",
+        introH3: "Tender & Auction Tokens",
+        introH4: "Tax & VAT Systems",
+
+        tabsEyebrow: "Specialized Services",
+        tabsTitle: "Company Setup Services",
+        tabsDesc: "Click on any service to see its details, benefits, and steps.",
+        tabMinutes: "Incorporation Minutes",
+        tabBank: "Bank Account",
+        tabToken: "Tender Tokens",
+        tabOffice: "Technical Office",
+        tabTax: "Tax & VAT",
+        tabTraining: "Management Training",
+
+        panelMinutesTitle: "Drafting Incorporation & Amendment Minutes",
+        panelMinutesDesc: "Minutes, articles of association, and official gazette are the identity documents of your company. Their precise and legal drafting prevents future legal issues.",
+        panelMinutesF1: "Drafting the founding general assembly minutes",
+        panelMinutesF2: "Drafting articles of association per commercial law",
+        panelMinutesF3: "Registration in the company registration system",
+        panelMinutesF4: "Amendment minutes (board, capital, subject)",
+
+        panelBankTitle: "Opening Company Bank Accounts",
+        panelBankDesc: "Opening a company bank account requires specific documents and adherence to banking procedures. We stand by you through every step — from document preparation to account opening.",
+        panelBankF1: "Preparing required account opening documents",
+        panelBankF2: "Accompanying you at the bank account opening session",
+        panelBankF3: "Activating internet banking and second password",
+        panelBankF4: "Setting authorized signature and company seal",
+
+        panelTokenTitle: "Account & Tender Token Issuance Follow-up",
+        panelTokenDesc: "To participate in tenders and auctions, obtaining account and tender tokens is mandatory. We stand by you through all follow-up steps.",
+        panelTokenF1: "Registration in the government e-procurement system",
+        panelTokenF2: "Account token issuance follow-up",
+        panelTokenF3: "Tender and service purchase token follow-up",
+        panelTokenF4: "Token renewal and update",
+
+        panelOfficeTitle: "Setting Up the Company Technical Office",
+        panelOfficeDesc: "The technical office is the beating heart of any engineering company. We equip your office professionally with organizational structure, software, and standard procedures.",
+        panelOfficeF1: "Designing the company organizational structure",
+        panelOfficeF2: "Drafting internal regulations and procedures",
+        panelOfficeF3: "Software equipment (Excel, MS Project, Primavera)",
+        panelOfficeF4: "Recruiting and training specialized staff",
+
+        panelTaxTitle: "Setting Up Tax and VAT Systems",
+        panelTaxDesc: "Registering in tax, VAT, and income tax systems is a legal requirement for any company. We free you from tax concerns by fully setting up these systems.",
+        panelTaxF1: "Registration in the VAT system",
+        panelTaxF2: "Registration in the income tax system",
+        panelTaxF3: "Preparation of quarterly and annual tax returns",
+        panelTaxF4: "Training on working with tax systems",
+
+        panelTrainingTitle: "CEO and Chairman Training",
+        panelTrainingDesc: "Managing an engineering company requires legal, tax, and insurance knowledge. We familiarize your managers with essential corporate laws and procedures.",
+        panelTrainingF1: "Social security insurance law training",
+        panelTrainingF2: "Tax and VAT law training",
+        panelTrainingF3: "Corporate law and responsibilities training",
+        panelTrainingF4: "Human resource management training",
+
+        panelBtn: "Request This Service",
+
+        stat1: "Companies Launched",
+        stat2: "Bank Accounts Opened",
+        stat3: "Tender Tokens Issued",
+        stat4: "Managers Trained",
+
+        roadmapEyebrow: "Setup Path",
+        roadmapTitle: "Step-by-Step to an Active Technical Company",
+        roadmapDesc: "From the initial decision to the start of official activity, a clear and transparent path. We stand by you at every step.",
+        roadmap1Title: "Choosing Company Type and Trade Name",
+        roadmap1Duration: "3-7 days",
+        roadmap1Desc: "Reviewing private joint-stock, limited liability, and cooperative options and choosing the best for your oil and gas activity. Also, reviewing trade names and selecting a suitable one.",
+        roadmap2Title: "Preparing and Drafting Incorporation Documents",
+        roadmap2Duration: "7-14 days",
+        roadmap2Desc: "Drafting the founding assembly minutes, articles of association, determining capital and shares, selecting board of directors and inspector. Preparing all required documents for registration.",
+        roadmap3Title: "Company Registration and Official Gazette",
+        roadmap3Duration: "14-30 days",
+        roadmap3Desc: "Registering the company in the registration system, obtaining national ID, economic code, and publishing the incorporation notice in the official gazette. Follow-up until complete document receipt.",
+        roadmap4Title: "Bank Account and Token Opening",
+        roadmap4Duration: "14-30 days",
+        roadmap4Desc: "Opening the company bank account, activating internet banking, registering in the government e-procurement system, and following up on account and tender token issuance.",
+        roadmap5Title: "Technical Office and Tax System Setup",
+        roadmap5Duration: "14-45 days",
+        roadmap5Desc: "Equipping the technical office, drafting organizational structure and procedures, registering in tax and VAT systems, and fully launching the administrative and financial departments.",
+        roadmap6Title: "Management Training and Activity Start",
+        roadmap6Duration: "7-14 days",
+        roadmap6Desc: "Training the CEO and chairman on insurance, tax, corporate law, and human resource management. Preparing to participate in tenders and start official activity.",
+
+        typesEyebrow: "Smart Choice",
+        typesTitle: "Which Company Type Suits You?",
+        typesDesc: "In oil and gas, choosing the right company type directly impacts your success in tenders and auctions.",
+        typeBadge: "Recommended",
+        type1Title: "Private Joint-Stock",
+        type1Sub: "Suitable for large oil and gas projects",
+        type1Desc: "The most common and credible company type in oil and gas. Suitable for participating in large tenders and national and international projects.",
+        type1F1: "Minimum 3 shareholders",
+        type1F2: "Minimum capital of 100 million Rials",
+        type1F3: "Ability to enter large tenders",
+        type1F4: "Convertible to public joint-stock",
+        type2Title: "Limited Liability",
+        type2Sub: "Suitable for small and medium companies",
+        type2Desc: "Suitable for smaller companies with fewer shareholders. Simpler structure and lower setup cost.",
+        type2F1: "Minimum 2 partners",
+        type2F2: "Simpler administrative structure",
+        type2F3: "Lower setup cost",
+        type2F4: "Suitable for smaller projects",
+        type3Title: "Cooperative",
+        type3Sub: "Suitable for collaborative projects",
+        type3Desc: "Suitable for groups of engineers wanting to participate cooperatively in projects. Has specific tax exemptions.",
+        type3F1: "Minimum 7 members",
+        type3F2: "Tax exemptions",
+        type3F3: "Equal member participation",
+        type3F4: "Government support",
+
+        tableEyebrow: "Service Details",
+        tableTitle: "Complete Setup Service Table",
+        tableDesc: "See all the services we offer in this area at a glance.",
+        tableHead1: "Service",
+        tableHead2: "Description",
+        tableHead3: "Duration",
+        tableHead4: "Type",
+
+        row1Col1: "Incorporation Minutes",
+        row1Col2: "Preparing setup and amendment documents",
+        row1Col3: "7-14 days",
+        row2Col1: "Bank Account Opening",
+        row2Col2: "Opening account and activating internet banking",
+        row2Col3: "7-14 days",
+        row3Col1: "Account & Tender Tokens",
+        row3Col2: "Registration and follow-up until final issuance",
+        row3Col3: "14-30 days",
+        row4Col1: "Technical Office Setup",
+        row4Col2: "Designing structure, procedures, and office equipment",
+        row4Col3: "14-45 days",
+        row5Col1: "Tax System",
+        row5Col2: "Registration in tax and VAT systems",
+        row5Col3: "7-14 days",
+        row6Col1: "Management Training",
+        row6Col2: "Insurance, tax, and corporate law training",
+        row6Col3: "7-14 days",
+
+        badgeOneTime: "One-time",
+        badgePeriodic: "Periodic",
+        badgeTraining: "Training",
+
+        checkEyebrow: "Interactive Tool",
+        checkTitle: "Assess Your Company Setup Readiness",
+        checkDesc: "Before starting, review this checklist to make sure everything is ready.",
+        check1Title: "Suitable trade name selected",
+        check1Desc: "The name must be unique, registrable, and suitable for the field of activity.",
+        check2Title: "Shareholders and capital specified",
+        check2Desc: "The number of shareholders and initial capital are determined per company type.",
+        check3Title: "Board of directors and inspector selected",
+        check3Desc: "Board members and company inspector are specified and ready for introduction.",
+        check4Title: "Company activity subject specified",
+        check4Desc: "The exact field of activity (technical, engineering, contracting) is determined.",
+        check5Title: "Office address and phone number specified",
+        check5Desc: "The exact head office address and official phone numbers are ready.",
+        check6Title: "Setup budget and costs estimated",
+        check6Desc: "Setup, registration, bank account, and launch costs have been estimated.",
+        checkSummaryText: "Items ready:",
+
+        faqEyebrow: "Frequently Asked Questions",
+        faqTitle: "Answers to Common Setup Questions",
+        faqDesc: "If you have other questions, our team is ready to assist.",
+        faq1Q: "Which company type is more suitable for oil and gas activity?",
+        faq1A: "For large oil and gas projects, private joint-stock is the most suitable option. For smaller projects, limited liability is sufficient. The final choice depends on your goals and scale of activity.",
+        faq2Q: "How long does it take to establish a technical company?",
+        faq2A: "Typically, from start to full launch of an active technical company takes 2-3 months. This time varies depending on the response speed of competent authorities and document readiness.",
+        faq3Q: "Can one participate in tenders without a tender token?",
+        faq3A: "No. Account and tender tokens are legal requirements for participating in government tenders and auctions. Without them, participation in these processes is not possible.",
+        faq4Q: "How much does company setup cost?",
+        faq4A: "The cost depends on the company type, initial capital, and scope of services. Contact us for exact costs so we can prepare a custom quote.",
+
+        finalCtaTitle: "Ready to Set Up Your Engineering Company?",
+        finalCtaDesc: "With a free consultation session, clarify your company setup path. Our team stands by you through every step.",
+        finalCtaBtn1: "Request Consultation",
+        finalCtaBtn2: "Call Now",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      updateChecklistCount();
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       تب‌های تعاملی
+       ============================================================ */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        tabPanels.forEach(panel => {
+          panel.classList.remove('active');
+        });
+        document.getElementById('panel-' + tab).classList.add('active');
+      });
+    });
+
+    /* ============================================================
+       آکاردئون FAQ
+       ============================================================ */
+    const faqHeaders = document.querySelectorAll('[data-faq]');
+
+    faqHeaders.forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    /* ============================================================
+       چک‌لیست تعاملی
+       ============================================================ */
+    const checklistItems = document.querySelectorAll('[data-checklist]');
+    const checkCount = document.getElementById('checkCount');
+    const checklistSummary = document.getElementById('checklistSummary');
+
+    function toFa(num) {
+      const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(num).split('').map(d => faDigits[parseInt(d)] || d).join('');
+    }
+
+    function updateChecklistCount() {
+      const checked = document.querySelectorAll('[data-checklist].checked').length;
+      const total = checklistItems.length;
+
+      if (currentLang === 'fa') {
+        checkCount.textContent = toFa(checked) + ' از ' + toFa(total);
+      } else {
+        checkCount.textContent = checked + ' / ' + total;
+      }
+
+      if (checked > 0) {
+        checklistSummary.classList.add('active');
+      } else {
+        checklistSummary.classList.remove('active');
+      }
+    }
+
+    checklistItems.forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('checked');
+        updateChecklistCount();
+      });
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+    });
+  </script>
+
+</body>
+</html>

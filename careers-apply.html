@@ -1,0 +1,2523 @@
+<!--
+  نام صفحه: careers-apply.html - فرم درخواست شغلی
+  توضیح: فرم جامع درخواست شغلی داخلی و بین‌المللی با آپلود رزومه
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، اعتبارسنجی کامل، بارگذاری فایل، نوار پیشرفت، بخش‌های چندمرحله‌ای، پیام موفقیت
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="فرم درخواست شغلی مرکز جامع نفت و گاز — داخلی و بین‌المللی" />
+  <title>فرم درخواست شغلی | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --purple: #8e44ad;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو صفحه
+       ============================================================ */
+    .page-hero {
+      position: relative;
+      padding: 70px 0 90px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.1; z-index: 0;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 70px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .page-hero-inner { position: relative; z-index: 3; text-align: center; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .page-hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3; margin-bottom: 16px;
+      letter-spacing: -0.4px;
+    }
+
+    .page-hero h1 .highlight { color: var(--accent); }
+
+    .page-hero p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 720px; margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .page-hero p { line-height: 1.75; }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 60px 0; }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 40px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       فرم اصلی
+       ============================================================ */
+    .form-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .form-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--info), var(--success));
+      z-index: 2;
+    }
+
+    /* نوار پیشرفت مراحل */
+    .progress-bar {
+      display: flex;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      padding: 0;
+    }
+
+    .progress-step {
+      flex: 1;
+      min-width: 140px;
+      padding: 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      color: var(--text-light);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .progress-step::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      transition: background var(--transition);
+    }
+
+    .progress-step.active {
+      color: var(--primary);
+      background: var(--bg-card);
+    }
+
+    .progress-step.active::after {
+      background: var(--accent);
+    }
+
+    .progress-step.completed {
+      color: var(--success);
+    }
+
+    .progress-step.completed::after {
+      background: var(--success);
+    }
+
+    .progress-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .progress-step.active .progress-num {
+      background: var(--accent);
+      color: var(--primary);
+      border-color: var(--accent);
+    }
+
+    .progress-step.completed .progress-num {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .progress-num svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 3;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* بخش‌های فرم */
+    .form-section {
+      display: none;
+      padding: 36px;
+    }
+
+    .form-section.active { display: block; }
+
+    .form-section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .form-section-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-section-icon svg {
+      width: 26px; height: 26px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .form-section-title h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .form-section-title p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* فرم‌ها */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .form-group label .required {
+      color: var(--danger);
+      margin-right: 4px;
+    }
+
+    html[lang="en"] .form-group label .required {
+      margin-right: 0;
+      margin-left: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      line-height: 1.6;
+    }
+
+    html[lang="en"] .form-control { font-family: var(--font-en); }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.12);
+    }
+
+    .form-control::placeholder {
+      color: #a0aec0;
+      font-size: 13.5px;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    select.form-control {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: left 16px center;
+      padding-left: 42px;
+      cursor: pointer;
+    }
+
+    html[lang="en"] select.form-control {
+      background-position: right 16px center;
+      padding-left: 16px;
+      padding-right: 42px;
+    }
+
+    /* خطای اعتبارسنجی */
+    .form-control.error {
+      border-color: var(--danger);
+      background: rgba(231, 76, 60, 0.04);
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12.5px;
+      color: var(--danger);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .form-control.error ~ .error-msg { display: block; }
+
+    /* آپلود فایل */
+    .file-upload {
+      position: relative;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 30px 20px;
+      text-align: center;
+      transition: all var(--transition);
+      cursor: pointer;
+      background: var(--bg);
+    }
+
+    .file-upload:hover,
+    .file-upload.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .file-upload.has-file {
+      border-color: var(--success);
+      background: rgba(22, 160, 133, 0.05);
+      border-style: solid;
+    }
+
+    .file-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .file-upload-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      background: var(--bg-card);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      transition: transform var(--transition);
+    }
+
+    .file-upload:hover .file-upload-icon,
+    .file-upload.dragover .file-upload-icon {
+      transform: scale(1.1);
+    }
+
+    .file-upload.has-file .file-upload-icon {
+      background: rgba(22, 160, 133, 0.1);
+    }
+
+    .file-upload-icon svg {
+      width: 24px; height: 24px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .file-upload.has-file .file-upload-icon svg {
+      stroke: var(--success);
+    }
+
+    .file-upload-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .file-upload-hint {
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    .file-upload-name {
+      display: none;
+      margin-top: 14px;
+      padding: 8px 14px;
+      background: var(--bg-card);
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .file-upload.has-file .file-upload-name { display: inline-flex; }
+
+    .file-upload-name svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* انتخاب چندگزینه‌ای */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+      user-select: none;
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .checkbox-item:hover {
+      border-color: var(--accent);
+    }
+
+    .checkbox-item.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* دکمه‌های ناوبری فرم */
+    .form-navigation {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 24px 36px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: var(--radius);
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: 2px solid transparent;
+      min-width: 130px;
+      justify-content: center;
+    }
+
+    .nav-btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+      box-shadow: 0 6px 18px rgba(243, 156, 18, 0.3);
+    }
+
+    .nav-btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(243, 156, 18, 0.4);
+    }
+
+    .nav-btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .nav-btn-secondary:hover {
+      background: var(--bg-card);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .nav-btn-secondary svg { transform: rotate(180deg); }
+    html[lang="fa"] .nav-btn-primary svg { transform: rotate(180deg); }
+    html[lang="fa"] .nav-btn-primary.back svg { transform: none; }
+
+    /* پیام موفقیت */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 60px 36px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .success-message.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-icon {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      background: rgba(22, 160, 133, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      animation: scaleIn 0.5s ease 0.2s both;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    .success-icon svg {
+      width: 52px; height: 52px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .success-message h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .success-message p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.9;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    html[lang="en"] .success-message p { line-height: 1.75; }
+
+    .success-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* یادداشت */
+    .form-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(52, 152, 219, 0.06);
+      border-right: 3px solid var(--info);
+      border-radius: 6px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+
+    html[lang="en"] .form-note {
+      border-right: none;
+      border-left: 3px solid var(--info);
+    }
+
+    .form-note svg {
+      width: 20px; height: 20px;
+      stroke: var(--info); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 15.5px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 40px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-section { padding: 24px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-navigation { padding: 20px; flex-direction: column-reverse; }
+      .nav-btn { width: 100%; }
+      .progress-step { min-width: 120px; padding: 16px 12px; font-size: 12px; }
+      .progress-step span { display: none; }
+      .progress-num { width: 32px; height: 32px; }
+      .progress-step.active span,
+      .progress-step.completed span { display: inline; }
+    }
+
+    @media (max-width: 480px) {
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .form-section-header { flex-direction: column; }
+      .success-actions { flex-direction: column; width: 100%; }
+      .success-actions .btn { width: 100%; justify-content: center; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link active" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link active" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو صفحه
+       ============================================================ -->
+  <section class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="container">
+      <div class="page-hero-inner">
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadApply">فرم درخواست</span>
+        </div>
+        <h1>
+          <span data-i18n="applyHeroTitle1">فرم درخواست</span>
+          <span class="highlight" data-i18n="applyHeroTitle2"> شغلی</span>
+        </h1>
+        <p data-i18n="applyHeroDesc">
+          فرم زیر را با دقت تکمیل کنید. کارشناسان ما پس از بررسی، در اسرع وقت با شما تماس خواهند گرفت.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فرم درخواست
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+
+      <div class="form-wrapper reveal">
+
+        <!-- نوار پیشرفت -->
+        <div class="progress-bar">
+          <div class="progress-step active" data-step="1">
+            <div class="progress-num">۱</div>
+            <span data-i18n="step1Title">اطلاعات شخصی</span>
+          </div>
+          <div class="progress-step" data-step="2">
+            <div class="progress-num">۲</div>
+            <span data-i18n="step2Title">تحصیلات و سابقه</span>
+          </div>
+          <div class="progress-step" data-step="3">
+            <div class="progress-num">۳</div>
+            <span data-i18n="step3Title">موقعیت شغلی</span>
+          </div>
+          <div class="progress-step" data-step="4">
+            <div class="progress-num">۴</div>
+            <span data-i18n="step4Title">رزومه و ارسال</span>
+          </div>
+        </div>
+
+        <!-- بخش ۱: اطلاعات شخصی -->
+        <div class="form-section active" data-section="1">
+          <div class="form-section-header">
+            <div class="form-section-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="form-section-title">
+              <h3 data-i18n="section1Title">اطلاعات شخصی</h3>
+              <p data-i18n="section1Desc">اطلاعات تماس خود را با دقت وارد کنید تا کارشناسان ما بتوانند با شما ارتباط بگیرند.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">
+                <span data-i18n="labelFirstName">نام</span>
+                <span class="required">*</span>
+              </label>
+              <input type="text" id="firstName" class="form-control" placeholder="مثال: احمد" data-i18n-placeholder="phFirstName" />
+              <span class="error-msg" data-i18n="errFirstName">لطفاً نام خود را وارد کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">
+                <span data-i18n="labelLastName">نام خانوادگی</span>
+                <span class="required">*</span>
+              </label>
+              <input type="text" id="lastName" class="form-control" placeholder="مثال: احمدی" data-i18n-placeholder="phLastName" />
+              <span class="error-msg" data-i18n="errLastName">لطفاً نام خانوادگی خود را وارد کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">
+                <span data-i18n="labelEmail">ایمیل</span>
+                <span class="required">*</span>
+              </label>
+              <input type="email" id="email" class="form-control" placeholder="example@email.com" />
+              <span class="error-msg" data-i18n="errEmail">لطفاً ایمیل معتبر وارد کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">
+                <span data-i18n="labelPhone">شماره تماس</span>
+                <span class="required">*</span>
+              </label>
+              <input type="tel" id="phone" class="form-control" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" data-i18n-placeholder="phPhone" />
+              <span class="error-msg" data-i18n="errPhone">لطفاً شماره تماس معتبر وارد کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="whatsapp">
+                <span data-i18n="labelWhatsapp">واتساپ (اختیاری)</span>
+              </label>
+              <input type="tel" id="whatsapp" class="form-control" placeholder="+98 912 000 0000" data-i18n-placeholder="phWhatsapp" />
+            </div>
+
+            <div class="form-group">
+              <label for="birthDate">
+                <span data-i18n="labelBirthDate">تاریخ تولد</span>
+              </label>
+              <input type="text" id="birthDate" class="form-control" placeholder="۱۳۷۰/۰۱/۰۱" data-i18n-placeholder="phBirthDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="city">
+                <span data-i18n="labelCity">شهر محل سکونت</span>
+                <span class="required">*</span>
+              </label>
+              <input type="text" id="city" class="form-control" placeholder="مثال: تهران" data-i18n-placeholder="phCity" />
+              <span class="error-msg" data-i18n="errCity">لطفاً شهر محل سکونت خود را وارد کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="nationality">
+                <span data-i18n="labelNationality">ملیت</span>
+              </label>
+              <select id="nationality" class="form-control">
+                <option value="iran" data-i18n="natIran">ایرانی</option>
+                <option value="other" data-i18n="natOther">سایر</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- بخش ۲: تحصیلات و سابقه -->
+        <div class="form-section" data-section="2">
+          <div class="form-section-header">
+            <div class="form-section-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="form-section-title">
+              <h3 data-i18n="section2Title">تحصیلات و سابقه کاری</h3>
+              <p data-i18n="section2Desc">اطلاعات تحصیلی و سابقه کاری خود را وارد کنید تا ارزیابی دقیق‌تری انجام شود.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="degree">
+                <span data-i18n="labelDegree">آخرین مدرک تحصیلی</span>
+                <span class="required">*</span>
+              </label>
+              <select id="degree" class="form-control">
+                <option value="" data-i18n="optSelect">انتخاب کنید...</option>
+                <option value="diploma" data-i18n="degDiploma">دیپلم</option>
+                <option value="associate" data-i18n="degAssociate">کاردانی</option>
+                <option value="bachelor" data-i18n="degBachelor">کارشناسی</option>
+                <option value="master" data-i18n="degMaster">کارشناسی ارشد</option>
+                <option value="phd" data-i18n="degPhd">دکتری</option>
+              </select>
+              <span class="error-msg" data-i18n="errDegree">لطفاً مدرک تحصیلی خود را انتخاب کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="field">
+                <span data-i18n="labelField">رشته تحصیلی</span>
+                <span class="required">*</span>
+              </label>
+              <input type="text" id="field" class="form-control" placeholder="مثال: مهندسی نفت" data-i18n-placeholder="phField" />
+              <span class="error-msg" data-i18n="errField">لطفاً رشته تحصیلی خود را وارد کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="university">
+                <span data-i18n="labelUniversity">دانشگاه</span>
+              </label>
+              <input type="text" id="university" class="form-control" placeholder="مثال: دانشگاه تهران" data-i18n-placeholder="phUniversity" />
+            </div>
+
+            <div class="form-group">
+              <label for="graduationYear">
+                <span data-i18n="labelGraduationYear">سال فارغ‌التحصیلی</span>
+              </label>
+              <input type="text" id="graduationYear" class="form-control" placeholder="مثال: ۱۳۹۵" data-i18n-placeholder="phGraduationYear" />
+            </div>
+
+            <div class="form-group">
+              <label for="experienceYears">
+                <span data-i18n="labelExperienceYears">سابقه کاری</span>
+                <span class="required">*</span>
+              </label>
+              <select id="experienceYears" class="form-control">
+                <option value="" data-i18n="optSelect">انتخاب کنید...</option>
+                <option value="0-1" data-i18n="exp01">کمتر از ۱ سال</option>
+                <option value="1-3" data-i18n="exp13">۱ تا ۳ سال</option>
+                <option value="3-5" data-i18n="exp35">۳ تا ۵ سال</option>
+                <option value="5-10" data-i18n="exp510">۵ تا ۱۰ سال</option>
+                <option value="10+" data-i18n="exp10plus">بیش از ۱۰ سال</option>
+              </select>
+              <span class="error-msg" data-i18n="errExperience">لطفاً سابقه کاری خود را انتخاب کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="currentJob">
+                <span data-i18n="labelCurrentJob">شغل فعلی</span>
+              </label>
+              <input type="text" id="currentJob" class="form-control" placeholder="مثال: مهندس خطوط انتقال" data-i18n-placeholder="phCurrentJob" />
+            </div>
+
+            <div class="form-group full">
+              <label for="skills">
+                <span data-i18n="labelSkills">مهارت‌ها و تخصص‌ها</span>
+              </label>
+              <textarea id="skills" class="form-control" placeholder="مثال: طراحی خطوط انتقال، Primavera P6، ASME B31.4، تست هیدرواستاتیک..." data-i18n-placeholder="phSkills"></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="workExperience">
+                <span data-i18n="labelWorkExperience">سابقه کاری تفصیلی</span>
+                <span class="required">*</span>
+              </label>
+              <textarea id="workExperience" class="form-control" placeholder="پروژه‌ها، سمت‌ها و مسئولیت‌های خود را بنویسید..." data-i18n-placeholder="phWorkExperience" style="min-height: 140px;"></textarea>
+              <span class="error-msg" data-i18n="errWorkExperience">لطفاً سابقه کاری خود را با جزئیات وارد کنید.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- بخش ۳: موقعیت شغلی -->
+        <div class="form-section" data-section="3">
+          <div class="form-section-header">
+            <div class="form-section-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            </div>
+            <div class="form-section-title">
+              <h3 data-i18n="section3Title">موقعیت شغلی مورد نظر</h3>
+              <p data-i18n="section3Desc">نوع همکاری، موقعیت‌های مورد علاقه و شرایط خود را مشخص کنید.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="jobType">
+                <span data-i18n="labelJobType">نوع همکاری</span>
+                <span class="required">*</span>
+              </label>
+              <select id="jobType" class="form-control">
+                <option value="" data-i18n="optSelect">انتخاب کنید...</option>
+                <option value="domestic" data-i18n="jobTypeDomestic">داخلی (ایران)</option>
+                <option value="international" data-i18n="jobTypeInternational">بین‌المللی</option>
+                <option value="remote" data-i18n="jobTypeRemote">دورکار</option>
+                <option value="any" data-i18n="jobTypeAny">هر کدام</option>
+              </select>
+              <span class="error-msg" data-i18n="errJobType">لطفاً نوع همکاری را انتخاب کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="preferredCountry">
+                <span data-i18n="labelPreferredCountry">کشور مورد علاقه (برای بین‌المللی)</span>
+              </label>
+              <select id="preferredCountry" class="form-control">
+                <option value="" data-i18n="optSelectAny">هر کشوری</option>
+                <option value="uae" data-i18n="countryUae">امارات متحده عربی</option>
+                <option value="qatar" data-i18n="countryQatar">قطر</option>
+                <option value="ksa" data-i18n="countryKsa">عربستان سعودی</option>
+                <option value="oman" data-i18n="countryOman">عمان</option>
+                <option value="kuwait" data-i18n="countryKuwait">کویت</option>
+                <option value="iraq" data-i18n="countryIraq">عراق</option>
+                <option value="malaysia" data-i18n="countryMalaysia">مالزی</option>
+                <option value="turkey" data-i18n="countryTurkey">ترکیه</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="availability">
+                <span data-i18n="labelAvailability">آمادگی برای شروع کار</span>
+              </label>
+              <select id="availability" class="form-control">
+                <option value="" data-i18n="optSelect">انتخاب کنید...</option>
+                <option value="immediate" data-i18n="avImmediate">فوری</option>
+                <option value="1month" data-i18n="av1Month">حداکثر ۱ ماه</option>
+                <option value="3months" data-i18n="av3Months">حداکثر ۳ ماه</option>
+                <option value="6months" data-i18n="av6Months">بیش از ۳ ماه</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="expectedSalary">
+                <span data-i18n="labelExpectedSalary">حقوق مورد انتظار</span>
+              </label>
+              <input type="text" id="expectedSalary" class="form-control" placeholder="مثال: ۱۵,۰۰۰ درهم" data-i18n-placeholder="phExpectedSalary" />
+            </div>
+
+            <div class="form-group full">
+              <label>
+                <span data-i18n="labelPreferredPositions">موقعیت‌های مورد علاقه</span>
+              </label>
+              <div class="checkbox-grid">
+                <label class="checkbox-item">
+                  <input type="checkbox" name="positions" value="pipeline-engineer" />
+                  <span data-i18n="posPipelineEngineer">مهندس خطوط انتقال</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="positions" value="welding-engineer" />
+                  <span data-i18n="posWeldingEngineer">مهندس جوشکاری</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="positions" value="project-control" />
+                  <span data-i18n="posProjectControl">کارشناس کنترل پروژه</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="positions" value="hse-engineer" />
+                  <span data-i18n="posHse">مهندس HSE</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="positions" value="project-manager" />
+                  <span data-i18n="posProjectManager">مدیر پروژه</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="positions" value="legal-consultant" />
+                  <span data-i18n="posLegal">مشاور حقوقی</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="positions" value="technical-consultant" />
+                  <span data-i18n="posTechnical">مشاور فنی</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="positions" value="other" />
+                  <span data-i18n="posOther">سایر</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label for="coverLetter">
+                <span data-i18n="labelCoverLetter">معرفی‌نامه / انگیزه‌نامه</span>
+              </label>
+              <textarea id="coverLetter" class="form-control" placeholder="درباره خود، انگیزه‌ها و چرایی تمایل به همکاری با ما بنویسید..." data-i18n-placeholder="phCoverLetter" style="min-height: 140px;"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- بخش ۴: رزومه و ارسال -->
+        <div class="form-section" data-section="4">
+          <div class="form-section-header">
+            <div class="form-section-icon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="form-section-title">
+              <h3 data-i18n="section4Title">رزومه و مدارک</h3>
+              <p data-i18n="section4Desc">رزومه و مدارک خود را بارگذاری کنید و درخواست خود را نهایی کنید.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span data-i18n="labelResume">رزومه (PDF یا Word)</span>
+              <span class="required">*</span>
+            </label>
+            <div class="file-upload" id="resumeUpload">
+              <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" />
+              <div class="file-upload-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="file-upload-text" data-i18n="uploadResume">فایل رزومه خود را اینجا بکشید یا کلیک کنید</div>
+              <div class="file-upload-hint" data-i18n="uploadHint">فرمت‌های مجاز: PDF, DOC, DOCX — حداکثر ۵ مگابایت</div>
+              <div class="file-upload-name" id="resumeName">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span id="resumeNameText"></span>
+              </div>
+            </div>
+            <span class="error-msg" data-i18n="errResume">لطفاً فایل رزومه خود را بارگذاری کنید.</span>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span data-i18n="labelCertificates">مدارک و گواهینامه‌ها (اختیاری)</span>
+            </label>
+            <div class="file-upload" id="certsUpload">
+              <input type="file" id="certsFile" accept=".pdf,.jpg,.jpeg,.png" multiple />
+              <div class="file-upload-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="file-upload-text" data-i18n="uploadCerts">مدارک خود را اینجا بکشید یا کلیک کنید</div>
+              <div class="file-upload-hint" data-i18n="uploadCertsHint">گواهینامه‌ها، مدارک تحصیلی — حداکثر ۱۰ مگابایت</div>
+              <div class="file-upload-name" id="certsName">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span id="certsNameText"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="linkedin">
+              <span data-i18n="labelLinkedin">پروفایل LinkedIn (اختیاری)</span>
+            </label>
+            <input type="url" id="linkedin" class="form-control" placeholder="https://linkedin.com/in/username" />
+          </div>
+
+          <div class="form-group">
+            <label for="portfolio">
+              <span data-i18n="labelPortfolio">پورتفولیو یا وب‌سایت شخصی (اختیاری)</span>
+            </label>
+            <input type="url" id="portfolio" class="form-control" placeholder="https://example.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-item" style="background: var(--bg); border: 1.5px solid var(--border);">
+              <input type="checkbox" id="agreeTerms" required />
+              <span>
+                <span data-i18n="agreeTerms1">با</span>
+                <a href="#" style="color: var(--accent); font-weight: 700;" data-i18n="agreeTermsLink">قوانین و مقررات</a>
+                <span data-i18n="agreeTerms2">موافقم و اجازه بررسی اطلاعاتم را می‌دهم.</span>
+              </span>
+            </label>
+            <span class="error-msg" data-i18n="errAgree">لطفاً قوانین و مقررات را بپذیرید.</span>
+          </div>
+
+          <div class="form-note">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span data-i18n="submitNote">
+              پس از ارسال درخواست، کارشناسان ما حداکثر تا ۷۲ ساعت با شما تماس خواهند گرفت. اطلاعات شما کاملاً محرمانه باقی می‌ماند.
+            </span>
+          </div>
+        </div>
+
+        <!-- پیام موفقیت -->
+        <div class="success-message" id="successMessage">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 data-i18n="successTitle">درخواست شما با موفقیت ثبت شد!</h2>
+          <p data-i18n="successDesc">
+            از اعتماد شما سپاسگزاریم. کارشناسان ما در اسرع وقت درخواست شما را بررسی کرده و با شما تماس خواهند گرفت. لطفاً شماره تماس و ایمیل خود را در دسترس نگه دارید.
+          </p>
+          <div class="success-actions">
+            <a href="careers.html" class="btn btn-primary">
+              <span data-i18n="successBtn1">مشاهده فرصت‌های دیگر</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+            <a href="index.html" class="btn btn-outline">
+              <span data-i18n="successBtn2">بازگشت به صفحه اصلی</span>
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- دکمه‌های ناوبری -->
+        <div class="form-navigation" id="formNavigation">
+          <button type="button" class="nav-btn nav-btn-secondary" id="prevBtn" style="visibility: hidden;">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            <span data-i18n="prevBtn">مرحله قبل</span>
+          </button>
+          <button type="button" class="nav-btn nav-btn-primary" id="nextBtn">
+            <span data-i18n="nextBtn">مرحله بعد</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">سوالی درباره فرآیند استخدام دارید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          کارشناسان منابع انسانی ما آماده پاسخگویی به سوالات شما درباره فرآیند استخدام، شرایط کاری و مزایا هستند.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">تماس با ما</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="careers.html" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">مشاهده فرصت‌ها</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "فرم درخواست شغلی | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadApply: "فرم درخواست",
+        applyHeroTitle1: "فرم درخواست",
+        applyHeroTitle2: " شغلی",
+        applyHeroDesc: "فرم زیر را با دقت تکمیل کنید. کارشناسان ما پس از بررسی، در اسرع وقت با شما تماس خواهند گرفت.",
+
+        step1Title: "اطلاعات شخصی",
+        step2Title: "تحصیلات و سابقه",
+        step3Title: "موقعیت شغلی",
+        step4Title: "رزومه و ارسال",
+
+        section1Title: "اطلاعات شخصی",
+        section1Desc: "اطلاعات تماس خود را با دقت وارد کنید تا کارشناسان ما بتوانند با شما ارتباط بگیرند.",
+        section2Title: "تحصیلات و سابقه کاری",
+        section2Desc: "اطلاعات تحصیلی و سابقه کاری خود را وارد کنید تا ارزیابی دقیق‌تری انجام شود.",
+        section3Title: "موقعیت شغلی مورد نظر",
+        section3Desc: "نوع همکاری، موقعیت‌های مورد علاقه و شرایط خود را مشخص کنید.",
+        section4Title: "رزومه و مدارک",
+        section4Desc: "رزومه و مدارک خود را بارگذاری کنید و درخواست خود را نهایی کنید.",
+
+        labelFirstName: "نام",
+        labelLastName: "نام خانوادگی",
+        labelEmail: "ایمیل",
+        labelPhone: "شماره تماس",
+        labelWhatsapp: "واتساپ (اختیاری)",
+        labelBirthDate: "تاریخ تولد",
+        labelCity: "شهر محل سکونت",
+        labelNationality: "ملیت",
+        labelDegree: "آخرین مدرک تحصیلی",
+        labelField: "رشته تحصیلی",
+        labelUniversity: "دانشگاه",
+        labelGraduationYear: "سال فارغ‌التحصیلی",
+        labelExperienceYears: "سابقه کاری",
+        labelCurrentJob: "شغل فعلی",
+        labelSkills: "مهارت‌ها و تخصص‌ها",
+        labelWorkExperience: "سابقه کاری تفصیلی",
+        labelJobType: "نوع همکاری",
+        labelPreferredCountry: "کشور مورد علاقه (برای بین‌المللی)",
+        labelAvailability: "آمادگی برای شروع کار",
+        labelExpectedSalary: "حقوق مورد انتظار",
+        labelPreferredPositions: "موقعیت‌های مورد علاقه",
+        labelCoverLetter: "معرفی‌نامه / انگیزه‌نامه",
+        labelResume: "رزومه (PDF یا Word)",
+        labelCertificates: "مدارک و گواهینامه‌ها (اختیاری)",
+        labelLinkedin: "پروفایل LinkedIn (اختیاری)",
+        labelPortfolio: "پورتفولیو یا وب‌سایت شخصی (اختیاری)",
+
+        phFirstName: "مثال: احمد",
+        phLastName: "مثال: احمدی",
+        phPhone: "۰۹۱۲ ۰۰۰ ۰۰۰۰",
+        phWhatsapp: "+98 912 000 0000",
+        phBirthDate: "۱۳۷۰/۰۱/۰۱",
+        phCity: "مثال: تهران",
+        phField: "مثال: مهندسی نفت",
+        phUniversity: "مثال: دانشگاه تهران",
+        phGraduationYear: "مثال: ۱۳۹۵",
+        phCurrentJob: "مثال: مهندس خطوط انتقال",
+        phSkills: "مثال: طراحی خطوط انتقال، Primavera P6، ASME B31.4، تست هیدرواستاتیک...",
+        phWorkExperience: "پروژه‌ها، سمت‌ها و مسئولیت‌های خود را بنویسید...",
+        phExpectedSalary: "مثال: ۱۵,۰۰۰ درهم",
+        phCoverLetter: "درباره خود، انگیزه‌ها و چرایی تمایل به همکاری با ما بنویسید...",
+
+        optSelect: "انتخاب کنید...",
+        optSelectAny: "هر کشوری",
+        natIran: "ایرانی",
+        natOther: "سایر",
+        degDiploma: "دیپلم",
+        degAssociate: "کاردانی",
+        degBachelor: "کارشناسی",
+        degMaster: "کارشناسی ارشد",
+        degPhd: "دکتری",
+        exp01: "کمتر از ۱ سال",
+        exp13: "۱ تا ۳ سال",
+        exp35: "۳ تا ۵ سال",
+        exp510: "۵ تا ۱۰ سال",
+        exp10plus: "بیش از ۱۰ سال",
+        jobTypeDomestic: "داخلی (ایران)",
+        jobTypeInternational: "بین‌المللی",
+        jobTypeRemote: "دورکار",
+        jobTypeAny: "هر کدام",
+        countryUae: "امارات متحده عربی",
+        countryQatar: "قطر",
+        countryKsa: "عربستان سعودی",
+        countryOman: "عمان",
+        countryKuwait: "کویت",
+        countryIraq: "عراق",
+        countryMalaysia: "مالزی",
+        countryTurkey: "ترکیه",
+        avImmediate: "فوری",
+        av1Month: "حداکثر ۱ ماه",
+        av3Months: "حداکثر ۳ ماه",
+        av6Months: "بیش از ۳ ماه",
+
+        posPipelineEngineer: "مهندس خطوط انتقال",
+        posWeldingEngineer: "مهندس جوشکاری",
+        posProjectControl: "کارشناس کنترل پروژه",
+        posHse: "مهندس HSE",
+        posProjectManager: "مدیر پروژه",
+        posLegal: "مشاور حقوقی",
+        posTechnical: "مشاور فنی",
+        posOther: "سایر",
+
+        uploadResume: "فایل رزومه خود را اینجا بکشید یا کلیک کنید",
+        uploadHint: "فرمت‌های مجاز: PDF, DOC, DOCX — حداکثر ۵ مگابایت",
+        uploadCerts: "مدارک خود را اینجا بکشید یا کلیک کنید",
+        uploadCertsHint: "گواهینامه‌ها، مدارک تحصیلی — حداکثر ۱۰ مگابایت",
+
+        agreeTerms1: "با",
+        agreeTermsLink: "قوانین و مقررات",
+        agreeTerms2: "موافقم و اجازه بررسی اطلاعاتم را می‌دهم.",
+
+        submitNote: "پس از ارسال درخواست، کارشناسان ما حداکثر تا ۷۲ ساعت با شما تماس خواهند گرفت. اطلاعات شما کاملاً محرمانه باقی می‌ماند.",
+
+        prevBtn: "مرحله قبل",
+        nextBtn: "مرحله بعد",
+        submitBtn: "ارسال درخواست",
+
+        errFirstName: "لطفاً نام خود را وارد کنید.",
+        errLastName: "لطفاً نام خانوادگی خود را وارد کنید.",
+        errEmail: "لطفاً ایمیل معتبر وارد کنید.",
+        errPhone: "لطفاً شماره تماس معتبر وارد کنید.",
+        errCity: "لطفاً شهر محل سکونت خود را وارد کنید.",
+        errDegree: "لطفاً مدرک تحصیلی خود را انتخاب کنید.",
+        errField: "لطفاً رشته تحصیلی خود را وارد کنید.",
+        errExperience: "لطفاً سابقه کاری خود را انتخاب کنید.",
+        errWorkExperience: "لطفاً سابقه کاری خود را با جزئیات وارد کنید.",
+        errJobType: "لطفاً نوع همکاری را انتخاب کنید.",
+        errResume: "لطفاً فایل رزومه خود را بارگذاری کنید.",
+        errAgree: "لطفاً قوانین و مقررات را بپذیرید.",
+
+        successTitle: "درخواست شما با موفقیت ثبت شد!",
+        successDesc: "از اعتماد شما سپاسگزاریم. کارشناسان ما در اسرع وقت درخواست شما را بررسی کرده و با شما تماس خواهند گرفت. لطفاً شماره تماس و ایمیل خود را در دسترس نگه دارید.",
+        successBtn1: "مشاهده فرصت‌های دیگر",
+        successBtn2: "بازگشت به صفحه اصلی",
+
+        finalCtaTitle: "سوالی درباره فرآیند استخدام دارید؟",
+        finalCtaDesc: "کارشناسان منابع انسانی ما آماده پاسخگویی به سوالات شما درباره فرآیند استخدام، شرایط کاری و مزایا هستند.",
+        finalCtaBtn1: "تماس با ما",
+        finalCtaBtn2: "مشاهده فرصت‌ها",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Job Application Form | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadApply: "Application Form",
+        applyHeroTitle1: "Job",
+        applyHeroTitle2: " Application Form",
+        applyHeroDesc: "Fill out the form below carefully. Our experts will review your request and contact you as soon as possible.",
+
+        step1Title: "Personal Info",
+        step2Title: "Education & Experience",
+        step3Title: "Job Position",
+        step4Title: "Resume & Submit",
+
+        section1Title: "Personal Information",
+        section1Desc: "Enter your contact information carefully so our experts can reach you.",
+        section2Title: "Education and Work Experience",
+        section2Desc: "Enter your educational and work experience information for a more accurate assessment.",
+        section3Title: "Desired Job Position",
+        section3Desc: "Specify the type of collaboration, preferred positions, and your conditions.",
+        section4Title: "Resume and Documents",
+        section4Desc: "Upload your resume and documents and finalize your request.",
+
+        labelFirstName: "First Name",
+        labelLastName: "Last Name",
+        labelEmail: "Email",
+        labelPhone: "Phone Number",
+        labelWhatsapp: "WhatsApp (Optional)",
+        labelBirthDate: "Date of Birth",
+        labelCity: "City of Residence",
+        labelNationality: "Nationality",
+        labelDegree: "Highest Degree",
+        labelField: "Field of Study",
+        labelUniversity: "University",
+        labelGraduationYear: "Graduation Year",
+        labelExperienceYears: "Work Experience",
+        labelCurrentJob: "Current Job",
+        labelSkills: "Skills & Expertise",
+        labelWorkExperience: "Detailed Work Experience",
+        labelJobType: "Type of Collaboration",
+        labelPreferredCountry: "Preferred Country (for International)",
+        labelAvailability: "Availability to Start",
+        labelExpectedSalary: "Expected Salary",
+        labelPreferredPositions: "Preferred Positions",
+        labelCoverLetter: "Cover Letter",
+        labelResume: "Resume (PDF or Word)",
+        labelCertificates: "Certificates & Documents (Optional)",
+        labelLinkedin: "LinkedIn Profile (Optional)",
+        labelPortfolio: "Portfolio or Personal Website (Optional)",
+
+        phFirstName: "e.g., John",
+        phLastName: "e.g., Smith",
+        phPhone: "+1 555 000 0000",
+        phWhatsapp: "+1 555 000 0000",
+        phBirthDate: "1990/01/01",
+        phCity: "e.g., Tehran",
+        phField: "e.g., Petroleum Engineering",
+        phUniversity: "e.g., University of Tehran",
+        phGraduationYear: "e.g., 2016",
+        phCurrentJob: "e.g., Pipeline Engineer",
+        phSkills: "e.g., Pipeline design, Primavera P6, ASME B31.4, hydrostatic testing...",
+        phWorkExperience: "Write your projects, positions, and responsibilities...",
+        phExpectedSalary: "e.g., 15,000 AED",
+        phCoverLetter: "Write about yourself, your motivations, and why you want to collaborate with us...",
+
+        optSelect: "Select...",
+        optSelectAny: "Any Country",
+        natIran: "Iranian",
+        natOther: "Other",
+        degDiploma: "Diploma",
+        degAssociate: "Associate",
+        degBachelor: "Bachelor",
+        degMaster: "Master",
+        degPhd: "PhD",
+        exp01: "Less than 1 year",
+        exp13: "1 to 3 years",
+        exp35: "3 to 5 years",
+        exp510: "5 to 10 years",
+        exp10plus: "More than 10 years",
+        jobTypeDomestic: "Domestic (Iran)",
+        jobTypeInternational: "International",
+        jobTypeRemote: "Remote",
+        jobTypeAny: "Any",
+        countryUae: "United Arab Emirates",
+        countryQatar: "Qatar",
+        countryKsa: "Saudi Arabia",
+        countryOman: "Oman",
+        countryKuwait: "Kuwait",
+        countryIraq: "Iraq",
+        countryMalaysia: "Malaysia",
+        countryTurkey: "Turkey",
+        avImmediate: "Immediate",
+        av1Month: "Within 1 month",
+        av3Months: "Within 3 months",
+        av6Months: "More than 3 months",
+
+        posPipelineEngineer: "Pipeline Engineer",
+        posWeldingEngineer: "Welding Engineer",
+        posProjectControl: "Project Control Specialist",
+        posHse: "HSE Engineer",
+        posProjectManager: "Project Manager",
+        posLegal: "Legal Consultant",
+        posTechnical: "Technical Consultant",
+        posOther: "Other",
+
+        uploadResume: "Drag your resume file here or click",
+        uploadHint: "Allowed formats: PDF, DOC, DOCX — max 5 MB",
+        uploadCerts: "Drag your documents here or click",
+        uploadCertsHint: "Certificates, education documents — max 10 MB",
+
+        agreeTerms1: "I agree to the",
+        agreeTermsLink: "Terms & Conditions",
+        agreeTerms2: "and consent to review of my information.",
+
+        submitNote: "After submitting, our experts will contact you within 72 hours. Your information will remain completely confidential.",
+
+        prevBtn: "Previous",
+        nextBtn: "Next",
+        submitBtn: "Submit Application",
+
+        errFirstName: "Please enter your first name.",
+        errLastName: "Please enter your last name.",
+        errEmail: "Please enter a valid email.",
+        errPhone: "Please enter a valid phone number.",
+        errCity: "Please enter your city of residence.",
+        errDegree: "Please select your degree.",
+        errField: "Please enter your field of study.",
+        errExperience: "Please select your work experience.",
+        errWorkExperience: "Please describe your work experience in detail.",
+        errJobType: "Please select the type of collaboration.",
+        errResume: "Please upload your resume file.",
+        errAgree: "Please accept the terms and conditions.",
+
+        successTitle: "Your application was submitted successfully!",
+        successDesc: "Thank you for your trust. Our experts will review your application as soon as possible and contact you. Please keep your phone and email accessible.",
+        successBtn1: "View Other Opportunities",
+        successBtn2: "Back to Home",
+
+        finalCtaTitle: "Have Questions About the Hiring Process?",
+        finalCtaDesc: "Our HR experts are ready to answer your questions about the hiring process, working conditions, and benefits.",
+        finalCtaBtn1: "Contact Us",
+        finalCtaBtn2: "View Opportunities",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (i18n[lang][key] !== undefined) {
+          el.placeholder = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      updateNextButtonText();
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       مدیریت مراحل فرم
+       ============================================================ */
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    const progressSteps = document.querySelectorAll('.progress-step');
+    const formSections = document.querySelectorAll('.form-section');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const formNavigation = document.getElementById('formNavigation');
+    const successMessage = document.getElementById('successMessage');
+
+    function updateStepDisplay() {
+      progressSteps.forEach(step => {
+        const stepNum = parseInt(step.dataset.step);
+        step.classList.remove('active', 'completed');
+        if (stepNum === currentStep) {
+          step.classList.add('active');
+        } else if (stepNum < currentStep) {
+          step.classList.add('completed');
+          step.querySelector('.progress-num').innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+        } else {
+          const persianNums = ['۱','۲','۳','۴'];
+          step.querySelector('.progress-num').textContent = persianNums[stepNum - 1];
+        }
+      });
+
+      formSections.forEach(section => {
+        section.classList.remove('active');
+        if (parseInt(section.dataset.section) === currentStep) {
+          section.classList.add('active');
+        }
+      });
+
+      prevBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+
+      updateNextButtonText();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNextButtonText() {
+      if (currentStep === totalSteps) {
+        nextBtn.querySelector('span').textContent = i18n[currentLang].submitBtn;
+        nextBtn.classList.add('submit');
+      } else {
+        nextBtn.querySelector('span').textContent = i18n[currentLang].nextBtn;
+        nextBtn.classList.remove('submit');
+      }
+    }
+
+    /* ============================================================
+       اعتبارسنجی هر مرحله
+       ============================================================ */
+    function validateStep(step) {
+      let isValid = true;
+
+      if (step === 1) {
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const email = document.getElementById('email');
+        const phone = document.getElementById('phone');
+        const city = document.getElementById('city');
+
+        if (!firstName.value.trim() || firstName.value.trim().length < 2) {
+          setError(firstName, true); isValid = false;
+        }
+        if (!lastName.value.trim() || lastName.value.trim().length < 2) {
+          setError(lastName, true); isValid = false;
+        }
+        if (!email.value.trim() || !isValidEmail(email.value.trim())) {
+          setError(email, true); isValid = false;
+        }
+        if (!phone.value.trim() || phone.value.trim().length < 8) {
+          setError(phone, true); isValid = false;
+        }
+        if (!city.value.trim() || city.value.trim().length < 2) {
+          setError(city, true); isValid = false;
+        }
+      }
+
+      if (step === 2) {
+        const degree = document.getElementById('degree');
+        const field = document.getElementById('field');
+        const experienceYears = document.getElementById('experienceYears');
+        const workExperience = document.getElementById('workExperience');
+
+        if (!degree.value) {
+          setError(degree, true); isValid = false;
+        }
+        if (!field.value.trim() || field.value.trim().length < 2) {
+          setError(field, true); isValid = false;
+        }
+        if (!experienceYears.value) {
+          setError(experienceYears, true); isValid = false;
+        }
+        if (!workExperience.value.trim() || workExperience.value.trim().length < 20) {
+          setError(workExperience, true); isValid = false;
+        }
+      }
+
+      if (step === 3) {
+        const jobType = document.getElementById('jobType');
+        if (!jobType.value) {
+          setError(jobType, true); isValid = false;
+        }
+      }
+
+      if (step === 4) {
+        const resumeFile = document.getElementById('resumeFile');
+        const agreeTerms = document.getElementById('agreeTerms');
+
+        if (!resumeFile.files.length) {
+          document.getElementById('resumeUpload').classList.add('error');
+          isValid = false;
+        }
+        if (!agreeTerms.checked) {
+          agreeTerms.closest('.checkbox-item').style.borderColor = 'var(--danger)';
+          isValid = false;
+        }
+      }
+
+      return isValid;
+    }
+
+    function setError(input, hasError) {
+      if (hasError) {
+        input.classList.add('error');
+      } else {
+        input.classList.remove('error');
+      }
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    /* پاک کردن خطا هنگام تایپ */
+    document.querySelectorAll('.form-control').forEach(input => {
+      input.addEventListener('input', () => {
+        input.classList.remove('error');
+      });
+      input.addEventListener('change', () => {
+        input.classList.remove('error');
+      });
+    });
+
+    /* ============================================================
+       رویدادهای دکمه‌ها
+       ============================================================ */
+    nextBtn.addEventListener('click', () => {
+      if (!validateStep(currentStep)) {
+        const firstError = document.querySelector('.form-control.error, .file-upload.error');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStepDisplay();
+      } else {
+        submitForm();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepDisplay();
+      }
+    });
+
+    /* ============================================================
+       ارسال فرم
+       ============================================================ */
+    function submitForm() {
+      nextBtn.disabled = true;
+      const originalHTML = nextBtn.innerHTML;
+      const sendingText = currentLang === 'fa' ? 'در حال ارسال...' : 'Submitting...';
+      nextBtn.innerHTML = '<span>' + sendingText + '</span>';
+
+      setTimeout(() => {
+        formNavigation.style.display = 'none';
+        formSections.forEach(s => s.style.display = 'none');
+        document.querySelector('.progress-bar').style.display = 'none';
+        successMessage.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1500);
+    }
+
+    /* ============================================================
+       مدیریت آپلود فایل
+       ============================================================ */
+    function setupFileUpload(uploadId, fileInputId, nameId, nameTextId, maxSizeMB) {
+      const upload = document.getElementById(uploadId);
+      const fileInput = document.getElementById(fileInputId);
+      const nameEl = document.getElementById(nameId);
+      const nameText = document.getElementById(nameTextId);
+
+      fileInput.addEventListener('change', () => {
+        handleFiles(fileInput.files);
+      });
+
+      ['dragenter', 'dragover'].forEach(evt => {
+        upload.addEventListener(evt, (e) => {
+          e.preventDefault();
+          upload.classList.add('dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evt => {
+        upload.addEventListener(evt, (e) => {
+          e.preventDefault();
+          upload.classList.remove('dragover');
+        });
+      });
+
+      upload.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (e.dataTransfer.files.length) {
+          fileInput.files = e.dataTransfer.files;
+          handleFiles(e.dataTransfer.files);
+        }
+      });
+
+      function handleFiles(files) {
+        if (!files || !files.length) return;
+
+        const totalSize = Array.from(files).reduce((sum, f) => sum + f.size, 0);
+        if (totalSize > maxSizeMB * 1024 * 1024) {
+          alert(currentLang === 'fa'
+            ? 'حجم فایل بیش از حد مجاز است. حداکثر ' + maxSizeMB + ' مگابایت.'
+            : 'File size exceeds limit. Maximum ' + maxSizeMB + ' MB.');
+          return;
+        }
+
+        upload.classList.add('has-file');
+        upload.classList.remove('error');
+
+        if (files.length === 1) {
+          nameText.textContent = files[0].name;
+        } else {
+          nameText.textContent = files.length + (currentLang === 'fa' ? ' فایل انتخاب شده' : ' files selected');
+        }
+      }
+    }
+
+    setupFileUpload('resumeUpload', 'resumeFile', 'resumeName', 'resumeNameText', 5);
+    setupFileUpload('certsUpload', 'certsFile', 'certsName', 'certsNameText', 10);
+
+    /* ============================================================
+       چک‌باکس‌های چندگزینه‌ای (موقعیت‌ها)
+       ============================================================ */
+    document.querySelectorAll('.checkbox-item').forEach(item => {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      if (!checkbox) return;
+
+      checkbox.addEventListener('change', () => {
+        item.classList.toggle('checked', checkbox.checked);
+      });
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+      updateStepDisplay();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,3224 @@
+<!--
+  نام صفحه: edu-hydrotest.html - دوره جامع تست هیدرواستاتیک
+  توضیح: صفحه جزئیات دوره تست هیدرواستاتیک — سرفصل‌ها، پیش‌نیازها، مدرک، ثبت‌نام
+  تاریخ: 1404
+  ویژگی‌ها: چندزبانه، تب‌های تعاملی، آکاردئون سرفصل‌ها، پیشرفت ثبت‌نام،
+            فرم ثبت‌نام، جدول زمان‌بندی، CTA چندگانه
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="دوره جامع تست هیدرواستاتیک خطوط نفت و گاز طبق API 1110، ASME B31.4 و B31.8" />
+  <title>دوره تست هیدرواستاتیک | مرکز جامع نفت و گاز</title>
+  <style>
+    /* ============================================================
+       متغیرهای رنگ
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --accent-soft: rgba(243, 156, 18, 0.1);
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f7;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --info: #3498db;
+      --purple: #8e44ad;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --shadow-xl: 0 20px 45px rgba(13, 37, 63, 0.15);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+      --font-en: Roboto, Arial, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); line-height: 1.65; }
+
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر
+       ============================================================ */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: box-shadow var(--transition);
+    }
+
+    .site-header.scrolled { box-shadow: var(--shadow-lg); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg { width: 24px; height: 24px; fill: var(--primary); }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px; font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent); font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px;
+    }
+
+    html[lang="en"] .logo-sub { letter-spacing: 0.8px; }
+
+    .main-nav {
+      display: flex; align-items: center; gap: 4px;
+      flex: 1; justify-content: center;
+    }
+
+    .nav-link {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .lang-btn {
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+
+    .lang-btn.active { background: var(--accent); color: var(--primary); }
+    .lang-btn:hover:not(.active) { color: var(--text-on-primary); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
+    .menu-toggle svg {
+      width: 22px; height: 22px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    .mobile-nav {
+      position: fixed; top: 0; right: -100%;
+      width: 300px; max-width: 85vw; height: 100vh;
+      background: var(--primary); z-index: 2000;
+      padding: 80px 24px 24px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    html[lang="en"] .mobile-nav {
+      right: auto; left: -100%;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-nav.open { right: 0; }
+    html[lang="en"] .mobile-nav.open { right: auto; left: 0; }
+
+    .mobile-nav-close {
+      position: absolute; top: 20px; left: 20px;
+      width: 38px; height: 38px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+
+    html[lang="en"] .mobile-nav-close { left: auto; right: 20px; }
+    .mobile-nav-close:hover { background: rgba(255, 255, 255, 0.2); }
+    .mobile-nav-close svg {
+      width: 20px; height: 20px;
+      stroke: var(--text-on-primary); stroke-width: 2;
+      fill: none; stroke-linecap: round;
+    }
+
+    .mobile-nav-links { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+
+    .mobile-nav-link {
+      color: rgba(236, 240, 241, 0.9);
+      font-size: 15px; font-weight: 500;
+      padding: 12px 16px; border-radius: 8px;
+      transition: all var(--transition);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      background: rgba(243, 156, 18, 0.12);
+      color: var(--accent);
+    }
+
+    .mobile-lang {
+      display: flex; gap: 8px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-lang .lang-btn {
+      flex: 1; background: rgba(255, 255, 255, 0.08);
+      padding: 10px; text-align: center;
+      color: rgba(236, 240, 241, 0.8);
+    }
+
+    .mobile-lang .lang-btn.active { background: var(--accent); color: var(--primary); }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.5); z-index: 1999;
+      opacity: 0; visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       هیرو دوره
+       ============================================================ */
+    .course-hero {
+      position: relative;
+      padding: 60px 0 80px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      overflow: hidden;
+    }
+
+    .course-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover; background-position: center;
+      opacity: 0.12; z-index: 0;
+    }
+
+    .course-hero::after {
+      content: "";
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 1; pointer-events: none;
+    }
+
+    .course-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(243, 156, 18, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 156, 18, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 1; pointer-events: none;
+    }
+
+    .course-hero-inner { position: relative; z-index: 3; }
+
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(236, 240, 241, 0.7);
+      font-size: 13px; margin-bottom: 20px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+    }
+
+    .breadcrumb a { color: var(--accent); }
+    .breadcrumb a:hover { color: var(--accent-hover); }
+    .breadcrumb svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    html[lang="fa"] .breadcrumb svg { transform: rotate(180deg); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 50px;
+      align-items: start;
+      margin-top: 20px;
+    }
+
+    .hero-badges {
+      display: flex; gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-on-primary);
+      font-size: 12.5px; font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+
+    .hero-badge.accent {
+      background: rgba(243, 156, 18, 0.15);
+      border-color: rgba(243, 156, 18, 0.35);
+      color: var(--accent);
+    }
+
+    .hero-badge svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.3;
+      margin-bottom: 20px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-title .highlight { color: var(--accent); }
+
+    .hero-desc {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.82);
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    html[lang="en"] .hero-desc { line-height: 1.75; }
+
+    /* آمار سریع دوره */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all var(--transition);
+    }
+
+    .hero-stat:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(243, 156, 18, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .hero-stat-icon {
+      width: 32px; height: 32px;
+      margin: 0 auto 6px;
+      border-radius: 8px;
+      background: rgba(243, 156, 18, 0.15);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-stat-icon svg {
+      width: 16px; height: 16px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .hero-stat-num {
+      font-size: 15px; font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      color: rgba(236, 240, 241, 0.7);
+      font-weight: 500;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 14px; flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-primary);
+      border-color: rgba(236, 240, 241, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(236, 240, 241, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* کارت ثبت‌نام در هیرو */
+    .enroll-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enroll-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--info));
+    }
+
+    .enroll-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(22, 160, 133, 0.1);
+      color: var(--success);
+      font-size: 12px; font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .enroll-status svg {
+      width: 13px; height: 13px;
+      stroke: currentColor; stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .enroll-card h3 {
+      font-size: 20px; font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .enroll-sub {
+      font-size: 13.5px;
+      color: var(--text-light);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .enroll-price-block {
+      background: var(--bg-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .enroll-price {
+      display: flex; flex-direction: column;
+      gap: 2px;
+    }
+
+    .enroll-price-label {
+      font-size: 11.5px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .enroll-price-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .enroll-discount {
+      background: var(--danger);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.3px;
+    }
+
+    .enroll-features {
+      display: flex; flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .enroll-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .enroll-feature svg {
+      width: 18px; height: 18px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .enroll-progress {
+      margin-bottom: 22px;
+    }
+
+    .enroll-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .enroll-progress-label {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .enroll-progress-value {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .enroll-progress-bar {
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .enroll-progress-fill {
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+      border-radius: 100px;
+      transition: width 0.6s ease;
+    }
+
+    .enroll-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: var(--text-on-primary);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .enroll-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.3);
+    }
+
+    .enroll-btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .enroll-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* ============================================================
+       بخش عمومی
+       ============================================================ */
+    .section { padding: 80px 0; }
+    .section-alt { background: var(--bg-card); }
+
+    .section-header {
+      text-align: center; max-width: 720px; margin: 0 auto 50px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    html[lang="en"] .section-eyebrow { letter-spacing: 2px; }
+
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.35; margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    html[lang="en"] .section-desc { line-height: 1.75; }
+
+    /* ============================================================
+       بخش درباره دوره
+       ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-content .section-eyebrow { text-align: right; }
+    html[lang="en"] .about-content .section-eyebrow { text-align: left; }
+
+    .about-content .section-title { text-align: right; }
+    html[lang="en"] .about-content .section-title { text-align: left; }
+
+    .about-content p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.95;
+      margin-bottom: 18px;
+    }
+
+    html[lang="en"] .about-content p { line-height: 1.8; }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .about-highlight {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 14px;
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .about-highlight:hover {
+      border-color: var(--accent);
+      background: var(--bg-card);
+      transform: translateY(-2px);
+    }
+
+    .about-highlight svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .about-highlight span {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      aspect-ratio: 4 / 5;
+    }
+
+    .about-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .about-image:hover img { transform: scale(1.05); }
+
+    .about-image::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(13, 37, 63, 0.5));
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       سرفصل‌ها (آکاردئون)
+       ============================================================ */
+    .syllabus-accordion {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex; flex-direction: column;
+      gap: 12px;
+    }
+
+    .syllabus-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .syllabus-item.open {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .syllabus-header {
+      padding: 22px 26px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .syllabus-header:hover { background: rgba(243, 156, 18, 0.03); }
+
+    .syllabus-title-wrap {
+      display: flex; align-items: center; gap: 14px;
+      flex: 1;
+    }
+
+    .syllabus-num {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800;
+      flex-shrink: 0;
+      font-family: var(--font-en);
+      transition: all var(--transition);
+    }
+
+    .syllabus-item.open .syllabus-num {
+      background: var(--accent);
+      color: var(--primary);
+      transform: rotate(-5deg);
+    }
+
+    .syllabus-title {
+      font-size: 16px; font-weight: 700;
+      color: var(--primary);
+      line-height: 1.5;
+    }
+
+    .syllabus-meta {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .syllabus-toggle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all var(--transition);
+    }
+
+    .syllabus-toggle svg {
+      width: 16px; height: 16px;
+      stroke: var(--primary); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.3s ease;
+    }
+
+    .syllabus-item.open .syllabus-toggle {
+      background: var(--primary);
+    }
+
+    .syllabus-item.open .syllabus-toggle svg {
+      stroke: var(--accent);
+      transform: rotate(180deg);
+    }
+
+    .syllabus-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .syllabus-item.open .syllabus-body { max-height: 800px; }
+
+    .syllabus-content {
+      padding: 0 26px 26px 82px;
+    }
+
+    html[lang="en"] .syllabus-content { padding: 0 26px 26px 26px; padding-left: 82px; }
+    html[lang="fa"] .syllabus-content { padding: 0 82px 26px 26px; }
+
+    .syllabus-topics {
+      display: flex; flex-direction: column;
+      gap: 10px;
+    }
+
+    .syllabus-topic {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.75;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .syllabus-topic:last-child { border-bottom: none; }
+
+    .syllabus-topic svg {
+      width: 16px; height: 16px;
+      stroke: var(--success); stroke-width: 2.5;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       پیش‌نیازها
+       ============================================================ */
+    .prereq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .prereq-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prereq-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(243, 156, 18, 0.3);
+    }
+
+    .prereq-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      transition: transform var(--transition);
+    }
+
+    .prereq-card:hover .prereq-icon {
+      transform: scale(1.08) rotate(-5deg);
+    }
+
+    .prereq-icon svg {
+      width: 24px; height: 24px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .prereq-card h4 {
+      font-size: 15.5px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .prereq-card p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    html[lang="en"] .prereq-card p { line-height: 1.7; }
+
+    /* ============================================================
+       جدول زمان‌بندی
+       ============================================================ */
+    .table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .data-table thead {
+      background: var(--primary);
+    }
+
+    .data-table th {
+      padding: 18px 20px;
+      text-align: right;
+      color: var(--text-on-primary);
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    html[lang="en"] .data-table th { text-align: left; }
+
+    .data-table td {
+      padding: 16px 20px;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.7;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table tbody tr { transition: background var(--transition); }
+
+    .data-table tbody tr:hover { background: var(--bg-soft); }
+
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    .data-table td:first-child { font-weight: 600; color: var(--primary); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-success { background: rgba(22, 160, 133, 0.1); color: var(--success); }
+    .badge-info { background: rgba(52, 152, 219, 0.1); color: var(--info); }
+    .badge-accent { background: rgba(243, 156, 18, 0.1); color: var(--accent); }
+    .badge-danger { background: rgba(231, 76, 60, 0.1); color: var(--danger); }
+
+    /* ============================================================
+       مدرک و گواهینامه
+       ============================================================ */
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .certificate-image {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      background: var(--bg-card);
+      padding: 30px;
+      border: 1px solid var(--border);
+    }
+
+    .cert-mockup {
+      background: linear-gradient(135deg, #f8fafc, #ffffff);
+      border: 3px double var(--accent);
+      border-radius: var(--radius);
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-mockup::before {
+      content: "";
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.1), transparent 70%);
+    }
+
+    .cert-mockup-seal {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 3px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .cert-mockup-seal svg {
+      width: 32px; height: 32px;
+      stroke: var(--accent); stroke-width: 2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .cert-mockup h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .cert-mockup-sub {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .cert-mockup-line {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .cert-mockup-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 20px;
+    }
+
+    .certificate-content .section-eyebrow { text-align: right; }
+    html[lang="en"] .certificate-content .section-eyebrow { text-align: left; }
+
+    .certificate-content .section-title { text-align: right; }
+    html[lang="en"] .certificate-content .section-title { text-align: left; }
+
+    .certificate-content p {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.95;
+      margin-bottom: 20px;
+    }
+
+    html[lang="en"] .certificate-content p { line-height: 1.8; }
+
+    .cert-features {
+      display: flex; flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .cert-feature {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px;
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+
+    .cert-feature:hover {
+      border-color: var(--accent);
+      background: var(--bg-card);
+      transform: translateX(-4px);
+    }
+
+    html[lang="en"] .cert-feature:hover { transform: translateX(4px); }
+
+    .cert-feature svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .cert-feature-text h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+
+    .cert-feature-text p {
+      font-size: 12.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       فرم ثبت‌نام
+       ============================================================ */
+    .enroll-form-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enroll-form-wrapper::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--info), var(--success));
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .form-header-icon {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .form-header-icon svg {
+      width: 32px; height: 32px;
+      stroke: var(--accent); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .form-header h3 {
+      font-size: 22px; font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .form-header p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13.5px; font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .form-group label .required { color: var(--danger); margin-right: 4px; }
+    html[lang="en"] .form-group label .required { margin-right: 0; margin-left: 4px; }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      line-height: 1.6;
+    }
+
+    html[lang="en"] .form-control { font-family: var(--font-en); }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.12);
+    }
+
+    .form-control::placeholder {
+      color: #a0aec0;
+      font-size: 14px;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    /* خطای اعتبارسنجی */
+    .form-control.error {
+      border-color: var(--danger);
+      background: rgba(231, 76, 60, 0.04);
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12.5px;
+      color: var(--danger);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .form-control.error + .error-msg { display: block; }
+
+    /* پیام موفقیت */
+    .success-message {
+      display: none;
+      background: rgba(22, 160, 133, 0.08);
+      border: 1.5px solid var(--success);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .success-message.show {
+      display: flex;
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-message svg {
+      width: 24px; height: 24px;
+      stroke: var(--success); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .success-message-text h4 {
+      color: var(--success);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .success-message-text p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px;
+      transition: all var(--transition);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submit-btn svg {
+      width: 18px; height: 18px;
+      stroke: currentColor; stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       CTA نهایی
+       ============================================================ */
+    .final-cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 156, 18, 0.15), transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative; z-index: 1;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .final-cta p {
+      font-size: 16px;
+      color: rgba(236, 240, 241, 0.8);
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    html[lang="en"] .final-cta p { line-height: 1.75; }
+
+    .final-cta-buttons {
+      display: flex; gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       فوتر
+       ============================================================ */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(236, 240, 241, 0.75);
+      padding: 60px 0 0; font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 40px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+
+    .footer-brand p {
+      font-size: 13.5px; line-height: 1.9;
+      color: rgba(236, 240, 241, 0.65);
+      max-width: 340px; margin-bottom: 20px;
+    }
+
+    html[lang="en"] .footer-brand p { line-height: 1.75; }
+
+    .footer-social { display: flex; gap: 10px; }
+
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover { background: var(--accent); transform: translateY(-3px); }
+
+    .footer-social a svg {
+      width: 18px; height: 18px;
+      stroke: rgba(236, 240, 241, 0.8); stroke-width: 1.8;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .footer-social a:hover svg { stroke: var(--primary); }
+
+    .footer-col h4 {
+      color: var(--text-on-primary);
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 18px;
+      position: relative; padding-bottom: 12px;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute; bottom: 0; right: 0;
+      width: 32px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+
+    html[lang="en"] .footer-col h4::after { right: auto; left: 0; }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col a {
+      color: rgba(236, 240, 241, 0.65);
+      font-size: 13.5px;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col a:hover { color: var(--accent); transform: translateX(-4px); }
+    html[lang="en"] .footer-col a:hover { transform: translateX(4px); }
+
+    .footer-col a::before {
+      content: "←"; font-size: 12px; opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    html[lang="en"] .footer-col a::before { content: "→"; }
+    .footer-col a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 22px 0;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(236, 240, 241, 0.5);
+    }
+
+    .footer-bottom a { color: var(--accent); }
+
+    /* ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ */
+    .back-to-top {
+      position: fixed; bottom: 28px; left: 28px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid rgba(243, 156, 18, 0.3);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    html[lang="en"] .back-to-top { left: auto; right: 28px; }
+
+    .back-to-top.visible {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+
+    .back-to-top:hover { background: var(--accent); transform: translateY(-4px); }
+
+    .back-to-top svg {
+      width: 20px; height: 20px;
+      stroke: var(--accent); stroke-width: 2.2;
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke var(--transition);
+    }
+
+    .back-to-top:hover svg { stroke: var(--primary); }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-image { aspect-ratio: 16 / 10; max-height: 420px; }
+      .certificate-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .menu-toggle { display: flex; }
+      .header-actions .lang-switch { display: none; }
+      .section { padding: 60px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .about-highlights { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .enroll-form-wrapper { padding: 30px 24px; }
+      .data-table { font-size: 12.5px; }
+      .data-table th, .data-table td { padding: 12px 14px; }
+      .syllabus-content { padding: 0 22px 22px 22px !important; }
+      html[lang="en"] .syllabus-content { padding: 0 22px 22px 22px !important; }
+      .cert-mockup { padding: 30px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .btn { width: 100%; justify-content: center; }
+      .logo-title { font-size: 14px; }
+      .logo-sub { font-size: 9.5px; }
+      .back-to-top { bottom: 20px; left: 20px; }
+      html[lang="en"] .back-to-top { left: auto; right: 20px; }
+      .final-cta-buttons { flex-direction: column; width: 100%; }
+      .hero-buttons { flex-direction: column; }
+      .data-table th, .data-table td { padding: 10px 12px; font-size: 12px; }
+      .enroll-form-wrapper { padding: 24px 20px; }
+      .syllabus-num { width: 38px; height: 38px; font-size: 14px; }
+      .cert-mockup-footer { flex-direction: column; text-align: center; }
+    }
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link" data-i18n="navHome">صفحه اصلی</a>
+          <a href="services.html" class="nav-link" data-i18n="navServices">خدمات</a>
+          <a href="education.html" class="nav-link active" data-i18n="navEducation">آموزش</a>
+          <a href="tools.html" class="nav-link" data-i18n="navTools">ابزارها</a>
+          <a href="documents.html" class="nav-link" data-i18n="navDocs">مستندات</a>
+          <a href="careers.html" class="nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+          <a href="portfolio.html" class="nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+          <a href="about.html" class="nav-link" data-i18n="navAbout">درباره ما</a>
+          <a href="contact.html" class="nav-link" data-i18n="navContact">تماس</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فا</button>
+            <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       منوی موبایل
+       ============================================================ -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="بستن منو">
+      <svg viewBox="0 0 24 24">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="18" y1="6" x2="6" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">صفحه اصلی</a>
+      <a href="services.html" class="mobile-nav-link" data-i18n="navServices">خدمات</a>
+      <a href="education.html" class="mobile-nav-link active" data-i18n="navEducation">آموزش</a>
+      <a href="tools.html" class="mobile-nav-link" data-i18n="navTools">ابزارها</a>
+      <a href="documents.html" class="mobile-nav-link" data-i18n="navDocs">مستندات</a>
+      <a href="careers.html" class="mobile-nav-link" data-i18n="navCareers">فرصت‌های شغلی</a>
+      <a href="portfolio.html" class="mobile-nav-link" data-i18n="navPortfolio">نمونه‌کارها</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">درباره ما</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">تماس</a>
+    </div>
+
+    <div class="mobile-lang">
+      <button class="lang-btn active" data-lang="fa" onclick="setLang('fa')">فارسی</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       هیرو دوره
+       ============================================================ -->
+  <section class="course-hero">
+    <div class="course-hero-grid"></div>
+    <div class="container">
+      <div class="course-hero-inner">
+
+        <div class="breadcrumb">
+          <a href="index.html" data-i18n="navHome">صفحه اصلی</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="education.html" data-i18n="navEducation">آموزش</a>
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span data-i18n="breadHydrotest">دوره تست هیدرواستاتیک</span>
+        </div>
+
+        <div class="hero-grid">
+
+          <div class="hero-content">
+            <div class="hero-badges">
+              <span class="hero-badge accent">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+                <span data-i18n="badgeAdvanced">سطح پیشرفته</span>
+              </span>
+              <span class="hero-badge">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="badgeDuration">۴۰ ساعت</span>
+              </span>
+              <span class="hero-badge">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span data-i18n="badgeCert">مدرک معتبر</span>
+              </span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="heroTitle1">دوره جامع</span>
+              <span class="highlight" data-i18n="heroTitle2"> تست هیدرواستاتیک</span>
+            </h1>
+
+            <p class="hero-desc" data-i18n="heroDesc">
+              آموزش کامل اصول، استانداردها و اجرای عملی تست هیدرواستاتیک خطوط نفت و گاز طبق API 1110، ASME B31.4 و B31.8 — با تمرین‌های عملی و کارگاه‌های تخصصی.
+            </p>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="hero-stat-num">۴۰</div>
+                <div class="hero-stat-label" data-i18n="statHours">ساعت آموزشی</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-icon">
+                  <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <div class="hero-stat-num">۸</div>
+                <div class="hero-stat-label" data-i18n="statSessions">جلسه</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-icon">
+                  <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="hero-stat-num">۲۵</div>
+                <div class="hero-stat-label" data-i18n="statCapacity">ظرفیت</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-icon">
+                  <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div class="hero-stat-num">۹۵٪</div>
+                <div class="hero-stat-label" data-i18n="statSatisfaction">رضایت</div>
+              </div>
+            </div>
+
+            <div class="hero-buttons">
+              <a href="#enroll" class="btn btn-primary">
+                <span data-i18n="heroBtn1">ثبت‌نام در دوره</span>
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </a>
+              <a href="#syllabus" class="btn btn-outline">
+                <span data-i18n="heroBtn2">مشاهده سرفصل‌ها</span>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- کارت ثبت‌نام -->
+          <aside class="enroll-card">
+            <span class="enroll-status">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="enrollOpen">ثبت‌نام باز است</span>
+            </span>
+
+            <h3 data-i18n="enrollCardTitle">شروع دوره بعدی</h3>
+            <p class="enroll-sub" data-i18n="enrollCardSub">دوره به‌صورت حضوری و آنلاین برگزار می‌شود.</p>
+
+            <div class="enroll-price-block">
+              <div class="enroll-price">
+                <span class="enroll-price-label" data-i18n="priceLabel">شهریه دوره</span>
+                <span class="enroll-price-value" data-i18n="coursePrice">۴,۵۰۰,۰۰۰ تومان</span>
+              </div>
+              <span class="enroll-discount" data-i18n="discount">۱۵٪ تخفیف زودهنگام</span>
+            </div>
+
+            <div class="enroll-features">
+              <div class="enroll-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="enrollF1">۴۰ ساعت آموزش تخصصی</span>
+              </div>
+              <div class="enroll-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="enrollF2">کارگاه عملی در سایت واقعی</span>
+              </div>
+              <div class="enroll-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="enrollF3">مدرک معتبر قابل استعلام</span>
+              </div>
+              <div class="enroll-feature">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="enrollF4">پشتیبانی پس از دوره</span>
+              </div>
+            </div>
+
+            <div class="enroll-progress">
+              <div class="enroll-progress-header">
+                <span class="enroll-progress-label" data-i18n="capacityLabel">ظرفیت تکمیل شده:</span>
+                <span class="enroll-progress-value">۱۰ از ۲۵</span>
+              </div>
+              <div class="enroll-progress-bar">
+                <div class="enroll-progress-fill"></div>
+              </div>
+            </div>
+
+            <a href="#enroll" class="enroll-btn">
+              <span data-i18n="enrollBtn">همین حالا ثبت‌نام کنید</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+
+            <p class="enroll-note" data-i18n="enrollNote">
+              ظرفیت محدود است. برای رزرو جای خود همین حالا اقدام کنید.
+            </p>
+          </aside>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       درباره دوره
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-content reveal">
+          <span class="section-eyebrow" data-i18n="aboutEyebrow">درباره این دوره</span>
+          <h2 class="section-title" data-i18n="aboutTitle">چرا این دوره را انتخاب کنید؟</h2>
+
+          <p data-i18n="aboutP1">
+            تست هیدرواستاتیک، حیاتی‌ترین مرحله در تضمین ایمنی خطوط انتقال نفت و گاز است. یک تست اشتباه یا ناقص می‌تواند به فاجعه‌ای جبران‌ناپذیر منجر شود. این دوره با تمرکز بر دانش عملی و استانداردهای بین‌المللی، شما را به یک متخصص تست هیدرواستاتیک تبدیل می‌کند.
+          </p>
+
+          <p data-i18n="aboutP2">
+            آموزش‌ها توسط مهندسان با تجربه اجرایی در پروژه‌های واقعی نفت و گاز ارائه می‌شود و شامل کارگاه‌های عملی در سایت‌های واقعی است.
+          </p>
+
+          <div class="about-highlights">
+            <div class="about-highlight">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+              <span data-i18n="aboutH1">طبق استانداردهای API و ASME</span>
+            </div>
+            <div class="about-highlight">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              <span data-i18n="aboutH2">کارگاه عملی واقعی</span>
+            </div>
+            <div class="about-highlight">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <span data-i18n="aboutH3">مربیان با تجربه صنعتی</span>
+            </div>
+            <div class="about-highlight">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span data-i18n="aboutH4">مدرک معتبر و قابل استعلام</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80"
+            alt="دوره تست هیدرواستاتیک"
+            loading="lazy"
+          />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       سرفصل‌ها (آکاردئون)
+       ============================================================ -->
+  <section class="section section-alt" id="syllabus">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="syllabusEyebrow">سرفصل‌های دوره</span>
+        <h2 class="section-title" data-i18n="syllabusTitle">در این دوره چه می‌آموزید؟</h2>
+        <p class="section-desc" data-i18n="syllabusDesc">
+          دوره در ۸ فصل تخصصی طراحی شده که هر فصل شامل مباحث نظری و کارگاه عملی است.
+        </p>
+      </div>
+
+      <div class="syllabus-accordion">
+
+        <!-- فصل ۱ -->
+        <div class="syllabus-item">
+          <div class="syllabus-header" data-syllabus>
+            <div class="syllabus-title-wrap">
+              <div class="syllabus-num">۰۱</div>
+              <div>
+                <div class="syllabus-title" data-i18n="chap1Title">مقدمه و اصول تست هیدرواستاتیک</div>
+                <div class="syllabus-meta" data-i18n="chap1Meta">۴ ساعت — مقدماتی</div>
+              </div>
+            </div>
+            <div class="syllabus-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="syllabus-body">
+            <div class="syllabus-content">
+              <div class="syllabus-topics">
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap1T1">تاریخچه و اهمیت تست هیدرواستاتیک</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap1T2">اصول فیزیکی فشار و رفتار سیالات</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap1T3">انواع تست فشار و کاربردهای هر یک</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap1T4">تفاوت تست هیدرواستاتیک و پنوماتیک</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- فصل ۲ -->
+        <div class="syllabus-item">
+          <div class="syllabus-header" data-syllabus>
+            <div class="syllabus-title-wrap">
+              <div class="syllabus-num">۰۲</div>
+              <div>
+                <div class="syllabus-title" data-i18n="chap2Title">استانداردهای بین‌المللی</div>
+                <div class="syllabus-meta" data-i18n="chap2Meta">۶ ساعت — تخصصی</div>
+              </div>
+            </div>
+            <div class="syllabus-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="syllabus-body">
+            <div class="syllabus-content">
+              <div class="syllabus-topics">
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap2T1">استاندارد API 1110 — تست فشار خطوط لوله</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap2T2">ASME B31.4 — خطوط انتقال مایعات</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap2T3">ASME B31.8 — سیستم‌های انتقال گاز</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap2T4">ISO 3183 — لوله‌های فولادی خطوط لوله</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap2T5">مقایسه استانداردها و انتخاب صحیح</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- فصل ۳ -->
+        <div class="syllabus-item">
+          <div class="syllabus-header" data-syllabus>
+            <div class="syllabus-title-wrap">
+              <div class="syllabus-num">۰۳</div>
+              <div>
+                <div class="syllabus-title" data-i18n="chap3Title">تجهیزات و ابزار دقیق</div>
+                <div class="syllabus-meta" data-i18n="chap3Meta">۵ ساعت — تخصصی</div>
+              </div>
+            </div>
+            <div class="syllabus-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="syllabus-body">
+            <div class="syllabus-content">
+              <div class="syllabus-topics">
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap3T1">پمپ‌های فشار قوی و انتخاب صحیح</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap3T2">گیج‌های فشار و کالیبراسیون</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap3T3">دماسنج‌ها و ثبت داده‌ها</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap3T4">دریچه‌های اطمینان و سیستم‌های ایمنی</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- فصل ۴ -->
+        <div class="syllabus-item">
+          <div class="syllabus-header" data-syllabus>
+            <div class="syllabus-title-wrap">
+              <div class="syllabus-num">۰۴</div>
+              <div>
+                <div class="syllabus-title" data-i18n="chap4Title">آماده‌سازی خط برای تست</div>
+                <div class="syllabus-meta" data-i18n="chap4Meta">۵ ساعت — عملی</div>
+              </div>
+            </div>
+            <div class="syllabus-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="syllabus-body">
+            <div class="syllabus-content">
+              <div class="syllabus-topics">
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap4T1">تمیزکاری و پیگ‌رانی خط</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap4T2">پر کردن خط با آب و هواگیری</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap4T3">نصب تجهیزات تست و بستن خط</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap4T4">بررسی ایمنی قبل از تست</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- فصل ۵ -->
+        <div class="syllabus-item">
+          <div class="syllabus-header" data-syllabus>
+            <div class="syllabus-title-wrap">
+              <div class="syllabus-num">۰۵</div>
+              <div>
+                <div class="syllabus-title" data-i18n="chap5Title">اجرای تست و پایش</div>
+                <div class="syllabus-meta" data-i18n="chap5Meta">۶ ساعت — عملی</div>
+              </div>
+            </div>
+            <div class="syllabus-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="syllabus-body">
+            <div class="syllabus-content">
+              <div class="syllabus-topics">
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap5T1">افزایش تدریجی فشار تا فشار تست</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap5T2">نگهداری فشار و پایش دما</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap5T3">ثبت داده‌ها و تحلیل نتایج</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap5T4">تشخیص نشتی و عیب‌یابی</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap5T5">تخلیه خط و پاک‌سازی پس از تست</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- فصل ۶ -->
+        <div class="syllabus-item">
+          <div class="syllabus-header" data-syllabus>
+            <div class="syllabus-title-wrap">
+              <div class="syllabus-num">۰۶</div>
+              <div>
+                <div class="syllabus-title" data-i18n="chap6Title">ایمنی و HSE در تست</div>
+                <div class="syllabus-meta" data-i18n="chap6Meta">۴ ساعت — تخصصی</div>
+              </div>
+            </div>
+            <div class="syllabus-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="syllabus-body">
+            <div class="syllabus-content">
+              <div class="syllabus-topics">
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap6T1">ریسک‌های تست هیدرواستاتیک</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap6T2">مناطق ممنوعه و حریم ایمنی</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap6T3">تجهیزات ایمنی فردی و جمعی</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap6T4">واکنش در مواقع اضطراری</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- فصل ۷ -->
+        <div class="syllabus-item">
+          <div class="syllabus-header" data-syllabus>
+            <div class="syllabus-title-wrap">
+              <div class="syllabus-num">۰۷</div>
+              <div>
+                <div class="syllabus-title" data-i18n="chap7Title">گزارش‌دهی و مستندسازی</div>
+                <div class="syllabus-meta" data-i18n="chap7Meta">۴ ساعت — کاربردی</div>
+              </div>
+            </div>
+            <div class="syllabus-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="syllabus-body">
+            <div class="syllabus-content">
+              <div class="syllabus-topics">
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap7T1">تهیه گزارش تست طبق استاندارد</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap7T2">مستندسازی نمودارهای فشار و دما</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap7T3">تهیه چک‌لیست‌های قبل و بعد از تست</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap7T4">تحویل مستندات به کارفرما</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- فصل ۸ -->
+        <div class="syllabus-item">
+          <div class="syllabus-header" data-syllabus>
+            <div class="syllabus-title-wrap">
+              <div class="syllabus-num">۰۸</div>
+              <div>
+                <div class="syllabus-title" data-i18n="chap8Title">کارگاه عملی و پروژه پایانی</div>
+                <div class="syllabus-meta" data-i18n="chap8Meta">۶ ساعت — عملی</div>
+              </div>
+            </div>
+            <div class="syllabus-toggle">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="syllabus-body">
+            <div class="syllabus-content">
+              <div class="syllabus-topics">
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap8T1">بازدید از سایت واقعی خط لوله</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap8T2">اجرای تست واقعی روی یک خط نمونه</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap8T3">تهیه گزارش نهایی و ارائه</span>
+                </div>
+                <div class="syllabus-topic">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="chap8T4">ارزیابی و صدور مدرک پایان دوره</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       پیش‌نیازها
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="prereqEyebrow">پیش‌نیازها</span>
+        <h2 class="section-title" data-i18n="prereqTitle">چه کسانی می‌توانند در این دوره شرکت کنند؟</h2>
+        <p class="section-desc" data-i18n="prereqDesc">
+          این دوره برای افراد با سطوح مختلف طراحی شده است. پیش‌نیازهای هر گروه را ببینید.
+        </p>
+      </div>
+
+      <div class="prereq-grid">
+
+        <div class="prereq-card reveal">
+          <div class="prereq-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h4 data-i18n="prereq1Title">مهندسان نفت و گاز</h4>
+          <p data-i18n="prereq1Desc">آشنایی مقدماتی با خطوط لوله و اصول مهندسی مکانیک.</p>
+        </div>
+
+        <div class="prereq-card reveal">
+          <div class="prereq-icon">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h4 data-i18n="prereq2Title">تکنسین‌های خطوط لوله</h4>
+          <p data-i18n="prereq2Desc">حداقل ۲ سال سابقه کار در پروژه‌های خطوط انتقال.</p>
+        </div>
+
+        <div class="prereq-card reveal">
+          <div class="prereq-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <h4 data-i18n="prereq3Title">دانشجویان سال آخر</h4>
+          <p data-i18n="prereq3Desc">دانشجویان رشته‌های مهندسی نفت، مکانیک و عمران.</p>
+        </div>
+
+        <div class="prereq-card reveal">
+          <div class="prereq-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h4 data-i18n="prereq4Title">مدیران پروژه</h4>
+          <p data-i18n="prereq4Desc">مدیرانی که می‌خواهند دانش فنی تست را درک کنند.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       جدول زمان‌بندی
+       ============================================================ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="scheduleEyebrow">زمان‌بندی</span>
+        <h2 class="section-title" data-i18n="scheduleTitle">دوره‌های پیش‌رو</h2>
+        <p class="section-desc" data-i18n="scheduleDesc">
+          می‌توانید بر اساس زمان و مکان مورد نظر خود، دوره مناسب را انتخاب کنید.
+        </p>
+      </div>
+
+      <div class="table-wrapper reveal">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="tableHead1">دوره</th>
+              <th data-i18n="tableHead2">تاریخ شروع</th>
+              <th data-i18n="tableHead3">نحوه برگزاری</th>
+              <th data-i18n="tableHead4">وضعیت</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="row1Col1">دوره شماره ۱۲</td>
+              <td data-i18n="row1Col2">۱۵ دی ۱۴۰۴</td>
+              <td data-i18n="row1Col3">حضوری — تهران</td>
+              <td><span class="badge badge-success" data-i18n="badgeOpen">ثبت‌نام باز</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row2Col1">دوره شماره ۱۳</td>
+              <td data-i18n="row2Col2">۱ بهمن ۱۴۰۴</td>
+              <td data-i18n="row2Col3">آنلاین — زنده</td>
+              <td><span class="badge badge-success" data-i18n="badgeOpen">ثبت‌نام باز</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row3Col1">دوره شماره ۱۴</td>
+              <td data-i18n="row3Col2">۲۰ بهمن ۱۴۰۴</td>
+              <td data-i18n="row3Col3">حضوری — اصفهان</td>
+              <td><span class="badge badge-info" data-i18n="badgeSoon">به‌زودی</span></td>
+            </tr>
+            <tr>
+              <td data-i18n="row4Col1">دوره شماره ۱۵</td>
+              <td data-i18n="row4Col2">۱۰ اسفند ۱۴۰۴</td>
+              <td data-i18n="row4Col3">حضوری — تهران</td>
+              <td><span class="badge badge-info" data-i18n="badgeSoon">به‌زودی</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       مدرک و گواهینامه
+       ============================================================ -->
+  <section class="section">
+    <div class="container">
+      <div class="certificate-grid">
+
+        <div class="certificate-image reveal">
+          <div class="cert-mockup">
+            <div class="cert-mockup-seal">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h4 data-i18n="certMockupTitle">گواهینامه پایان دوره</h4>
+            <p class="cert-mockup-sub" data-i18n="certMockupSub">دوره جامع تست هیدرواستاتیک</p>
+            <div class="cert-mockup-line"></div>
+            <div class="cert-mockup-footer">
+              <span data-i18n="certMockupIssued">صادر شده توسط مرکز جامع نفت و گاز</span>
+              <span data-i18n="certMockupVerifiable">قابل استعلام آنلاین</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="certificate-content reveal">
+          <span class="section-eyebrow" data-i18n="certEyebrow">مدرک پایان دوره</span>
+          <h2 class="section-title" data-i18n="certTitle">گواهینامه معتبر و قابل استعلام</h2>
+
+          <p data-i18n="certP1">
+            پس از پایان موفقیت‌آمیز دوره و قبولی در آزمون پایانی، گواهینامه معتبر پایان دوره برای شما صادر می‌شود.
+          </p>
+
+          <div class="cert-features">
+            <div class="cert-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <div class="cert-feature-text">
+                <h5 data-i18n="certF1Title">گواهینامه رسمی</h5>
+                <p data-i18n="certF1Desc">با مهر و امضای مرکز جامع نفت و گاز</p>
+              </div>
+            </div>
+            <div class="cert-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <div class="cert-feature-text">
+                <h5 data-i18n="certF2Title">قابل استعلام آنلاین</h5>
+                <p data-i18n="certF2Desc">از طریق وب‌سایت رسمی قابل راستی‌آزمایی است</p>
+              </div>
+            </div>
+            <div class="cert-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <div class="cert-feature-text">
+                <h5 data-i18n="certF3Title">مورد تایید کارفرمایان</h5>
+                <p data-i18n="certF3Desc">در پروژه‌های نفت و گاز به‌عنوان مدرک معتبر شناخته می‌شود</p>
+              </div>
+            </div>
+            <div class="cert-feature">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              <div class="cert-feature-text">
+                <h5 data-i18n="certF4Title">پیوست ریز نمرات</h5>
+                <p data-i18n="certF4Desc">همراه با ریز نمرات و ساعات آموزشی</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فرم ثبت‌نام
+       ============================================================ -->
+  <section class="section section-alt" id="enroll">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow" data-i18n="formEyebrow">ثبت‌نام در دوره</span>
+        <h2 class="section-title" data-i18n="formTitle">همین حالا جای خود را رزرو کنید</h2>
+        <p class="section-desc" data-i18n="formDesc">
+          فرم زیر را پر کنید تا کارشناسان ما برای تکمیل ثبت‌نام با شما تماس بگیرند.
+        </p>
+      </div>
+
+      <div class="enroll-form-wrapper reveal">
+
+        <!-- پیام موفقیت -->
+        <div class="success-message" id="successMessage">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="success-message-text">
+            <h4 data-i18n="successTitle">ثبت‌نام شما با موفقیت ارسال شد!</h4>
+            <p data-i18n="successDesc">کارشناسان ما در اسرع وقت با شما تماس خواهند گرفت.</p>
+          </div>
+        </div>
+
+        <div class="form-header">
+          <div class="form-header-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3 data-i18n="formHeaderTitle">فرم ثبت‌نام</h3>
+          <p data-i18n="formHeaderDesc">دوره جامع تست هیدرواستاتیک</p>
+        </div>
+
+        <form id="enrollForm" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">
+                <span data-i18n="labelName">نام و نام خانوادگی</span>
+                <span class="required">*</span>
+              </label>
+              <input type="text" id="fullName" name="fullName" class="form-control" placeholder="مثال: احمد احمدی" data-i18n-placeholder="phName" required />
+              <span class="error-msg" data-i18n="errName">لطفاً نام خود را وارد کنید.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">
+                <span data-i18n="labelPhone">شماره تماس</span>
+                <span class="required">*</span>
+              </label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" data-i18n-placeholder="phPhone" required />
+              <span class="error-msg" data-i18n="errPhone">لطفاً شماره تماس معتبر وارد کنید.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">
+                <span data-i18n="labelEmail">ایمیل</span>
+              </label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="example@email.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="session">
+                <span data-i18n="labelSession">دوره مورد نظر</span>
+                <span class="required">*</span>
+              </label>
+              <select id="session" name="session" class="form-control" required>
+                <option value="" data-i18n="optSelect">انتخاب کنید...</option>
+                <option value="12" data-i18n="opt12">دوره ۱۲ — ۱۵ دی (تهران)</option>
+                <option value="13" data-i18n="opt13">دوره ۱۳ — ۱ بهمن (آنلاین)</option>
+                <option value="14" data-i18n="opt14">دوره ۱۴ — ۲۰ بهمن (اصفهان)</option>
+                <option value="15" data-i18n="opt15">دوره ۱۵ — ۱۰ اسفند (تهران)</option>
+              </select>
+              <span class="error-msg" data-i18n="errSession">لطفاً یک دوره انتخاب کنید.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="education">
+              <span data-i18n="labelEducation">سطح تحصیلات و رشته</span>
+            </label>
+            <input type="text" id="education" name="education" class="form-control" placeholder="مثال: کارشناسی مهندسی نفت" data-i18n-placeholder="phEducation" />
+          </div>
+
+          <div class="form-group">
+            <label for="experience">
+              <span data-i18n="labelExperience">سابقه کار مرتبط</span>
+            </label>
+            <textarea id="experience" name="experience" class="form-control" placeholder="در صورت داشتن سابقه کار مرتبط، توضیح دهید..." data-i18n-placeholder="phExperience"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span data-i18n="btnSubmit">ارسال درخواست ثبت‌نام</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA نهایی
+       ============================================================ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="final-cta-inner">
+        <h2 data-i18n="finalCtaTitle">سوالی درباره این دوره دارید؟</h2>
+        <p data-i18n="finalCtaDesc">
+          کارشناسان آموزش ما آماده پاسخگویی به تمام سوالات شما درباره محتوا، پیش‌نیازها و شرایط ثبت‌نام هستند.
+        </p>
+        <div class="final-cta-buttons">
+          <a href="contact.html" class="btn btn-primary">
+            <span data-i18n="finalCtaBtn1">تماس با پشتیبانی</span>
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="education.html" class="btn btn-outline">
+            <span data-i18n="finalCtaBtn2">مشاهده سایر دوره‌ها</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       فوتر
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+                <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title" data-i18n="brandName">مرکز جامع نفت و گاز</span>
+              <span class="logo-sub" data-i18n="brandSub">OIL &amp; GAS HUB</span>
+            </div>
+          </a>
+          <p data-i18n="footerAbout">
+            مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+            <a href="#" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerServices">خدمات</h4>
+          <ul>
+            <li><a href="service-technical.html" data-i18n="navTechnical">مشاوره فنی</a></li>
+            <li><a href="service-legal.html" data-i18n="navLegal">مشاوره حقوقی</a></li>
+            <li><a href="service-company.html" data-i18n="navCompany">تاسیس شرکت</a></li>
+            <li><a href="service-execution.html" data-i18n="navExecution">تخصص‌های اجرایی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerEducation">آموزش و ابزار</h4>
+          <ul>
+            <li><a href="education.html" data-i18n="navEduCenter">مرکز آموزش</a></li>
+            <li><a href="tools.html" data-i18n="navTools">ابزارهای محاسباتی</a></li>
+            <li><a href="documents.html" data-i18n="navDocs">کتابخانه مستندات</a></li>
+            <li><a href="careers.html" data-i18n="navCareers">فرصت‌های شغلی</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCompany">شرکت</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="navAbout">درباره ما</a></li>
+            <li><a href="portfolio.html" data-i18n="navPortfolio">نمونه‌کارها</a></li>
+            <li><a href="contact.html" data-i18n="navContact">تماس با ما</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopyright">© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.</span>
+        <span data-i18n="footerMade">طراحی و توسعه با تمرکز بر صنعت نفت و گاز</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       دکمه بازگشت به بالا
+       ============================================================ -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       i18n
+       ============================================================ */
+    const i18n = {
+      fa: {
+        pageTitle: "دوره تست هیدرواستاتیک | مرکز جامع نفت و گاز",
+        brandName: "مرکز جامع نفت و گاز",
+        brandSub: "OIL & GAS HUB",
+        navHome: "صفحه اصلی",
+        navServices: "خدمات",
+        navEducation: "آموزش",
+        navTools: "ابزارها",
+        navDocs: "مستندات",
+        navCareers: "فرصت‌های شغلی",
+        navPortfolio: "نمونه‌کارها",
+        navAbout: "درباره ما",
+        navContact: "تماس",
+        navTechnical: "مشاوره فنی",
+        navLegal: "مشاوره حقوقی",
+        navCompany: "تاسیس شرکت",
+        navExecution: "تخصص‌های اجرایی",
+        navEduCenter: "مرکز آموزش",
+
+        breadHydrotest: "دوره تست هیدرواستاتیک",
+        badgeAdvanced: "سطح پیشرفته",
+        badgeDuration: "۴۰ ساعت",
+        badgeCert: "مدرک معتبر",
+        heroTitle1: "دوره جامع",
+        heroTitle2: " تست هیدرواستاتیک",
+        heroDesc: "آموزش کامل اصول، استانداردها و اجرای عملی تست هیدرواستاتیک خطوط نفت و گاز طبق API 1110، ASME B31.4 و B31.8 — با تمرین‌های عملی و کارگاه‌های تخصصی.",
+        heroBtn1: "ثبت‌نام در دوره",
+        heroBtn2: "مشاهده سرفصل‌ها",
+
+        statHours: "ساعت آموزشی",
+        statSessions: "جلسه",
+        statCapacity: "ظرفیت",
+        statSatisfaction: "رضایت",
+
+        enrollOpen: "ثبت‌نام باز است",
+        enrollCardTitle: "شروع دوره بعدی",
+        enrollCardSub: "دوره به‌صورت حضوری و آنلاین برگزار می‌شود.",
+        priceLabel: "شهریه دوره",
+        coursePrice: "۴,۵۰۰,۰۰۰ تومان",
+        discount: "۱۵٪ تخفیف زودهنگام",
+        enrollF1: "۴۰ ساعت آموزش تخصصی",
+        enrollF2: "کارگاه عملی در سایت واقعی",
+        enrollF3: "مدرک معتبر قابل استعلام",
+        enrollF4: "پشتیبانی پس از دوره",
+        capacityLabel: "ظرفیت تکمیل شده:",
+        enrollBtn: "همین حالا ثبت‌نام کنید",
+        enrollNote: "ظرفیت محدود است. برای رزرو جای خود همین حالا اقدام کنید.",
+
+        aboutEyebrow: "درباره این دوره",
+        aboutTitle: "چرا این دوره را انتخاب کنید؟",
+        aboutP1: "تست هیدرواستاتیک، حیاتی‌ترین مرحله در تضمین ایمنی خطوط انتقال نفت و گاز است. یک تست اشتباه یا ناقص می‌تواند به فاجعه‌ای جبران‌ناپذیر منجر شود. این دوره با تمرکز بر دانش عملی و استانداردهای بین‌المللی، شما را به یک متخصص تست هیدرواستاتیک تبدیل می‌کند.",
+        aboutP2: "آموزش‌ها توسط مهندسان با تجربه اجرایی در پروژه‌های واقعی نفت و گاز ارائه می‌شود و شامل کارگاه‌های عملی در سایت‌های واقعی است.",
+        aboutH1: "طبق استانداردهای API و ASME",
+        aboutH2: "کارگاه عملی واقعی",
+        aboutH3: "مربیان با تجربه صنعتی",
+        aboutH4: "مدرک معتبر و قابل استعلام",
+
+        syllabusEyebrow: "سرفصل‌های دوره",
+        syllabusTitle: "در این دوره چه می‌آموزید؟",
+        syllabusDesc: "دوره در ۸ فصل تخصصی طراحی شده که هر فصل شامل مباحث نظری و کارگاه عملی است.",
+
+        chap1Title: "مقدمه و اصول تست هیدرواستاتیک",
+        chap1Meta: "۴ ساعت — مقدماتی",
+        chap1T1: "تاریخچه و اهمیت تست هیدرواستاتیک",
+        chap1T2: "اصول فیزیکی فشار و رفتار سیالات",
+        chap1T3: "انواع تست فشار و کاربردهای هر یک",
+        chap1T4: "تفاوت تست هیدرواستاتیک و پنوماتیک",
+
+        chap2Title: "استانداردهای بین‌المللی",
+        chap2Meta: "۶ ساعت — تخصصی",
+        chap2T1: "استاندارد API 1110 — تست فشار خطوط لوله",
+        chap2T2: "ASME B31.4 — خطوط انتقال مایعات",
+        chap2T3: "ASME B31.8 — سیستم‌های انتقال گاز",
+        chap2T4: "ISO 3183 — لوله‌های فولادی خطوط لوله",
+        chap2T5: "مقایسه استانداردها و انتخاب صحیح",
+
+        chap3Title: "تجهیزات و ابزار دقیق",
+        chap3Meta: "۵ ساعت — تخصصی",
+        chap3T1: "پمپ‌های فشار قوی و انتخاب صحیح",
+        chap3T2: "گیج‌های فشار و کالیبراسیون",
+        chap3T3: "دماسنج‌ها و ثبت داده‌ها",
+        chap3T4: "دریچه‌های اطمینان و سیستم‌های ایمنی",
+
+        chap4Title: "آماده‌سازی خط برای تست",
+        chap4Meta: "۵ ساعت — عملی",
+        chap4T1: "تمیزکاری و پیگ‌رانی خط",
+        chap4T2: "پر کردن خط با آب و هواگیری",
+        chap4T3: "نصب تجهیزات تست و بستن خط",
+        chap4T4: "بررسی ایمنی قبل از تست",
+
+        chap5Title: "اجرای تست و پایش",
+        chap5Meta: "۶ ساعت — عملی",
+        chap5T1: "افزایش تدریجی فشار تا فشار تست",
+        chap5T2: "نگهداری فشار و پایش دما",
+        chap5T3: "ثبت داده‌ها و تحلیل نتایج",
+        chap5T4: "تشخیص نشتی و عیب‌یابی",
+        chap5T5: "تخلیه خط و پاک‌سازی پس از تست",
+
+        chap6Title: "ایمنی و HSE در تست",
+        chap6Meta: "۴ ساعت — تخصصی",
+        chap6T1: "ریسک‌های تست هیدرواستاتیک",
+        chap6T2: "مناطق ممنوعه و حریم ایمنی",
+        chap6T3: "تجهیزات ایمنی فردی و جمعی",
+        chap6T4: "واکنش در مواقع اضطراری",
+
+        chap7Title: "گزارش‌دهی و مستندسازی",
+        chap7Meta: "۴ ساعت — کاربردی",
+        chap7T1: "تهیه گزارش تست طبق استاندارد",
+        chap7T2: "مستندسازی نمودارهای فشار و دما",
+        chap7T3: "تهیه چک‌لیست‌های قبل و بعد از تست",
+        chap7T4: "تحویل مستندات به کارفرما",
+
+        chap8Title: "کارگاه عملی و پروژه پایانی",
+        chap8Meta: "۶ ساعت — عملی",
+        chap8T1: "بازدید از سایت واقعی خط لوله",
+        chap8T2: "اجرای تست واقعی روی یک خط نمونه",
+        chap8T3: "تهیه گزارش نهایی و ارائه",
+        chap8T4: "ارزیابی و صدور مدرک پایان دوره",
+
+        prereqEyebrow: "پیش‌نیازها",
+        prereqTitle: "چه کسانی می‌توانند در این دوره شرکت کنند؟",
+        prereqDesc: "این دوره برای افراد با سطوح مختلف طراحی شده است. پیش‌نیازهای هر گروه را ببینید.",
+        prereq1Title: "مهندسان نفت و گاز",
+        prereq1Desc: "آشنایی مقدماتی با خطوط لوله و اصول مهندسی مکانیک.",
+        prereq2Title: "تکنسین‌های خطوط لوله",
+        prereq2Desc: "حداقل ۲ سال سابقه کار در پروژه‌های خطوط انتقال.",
+        prereq3Title: "دانشجویان سال آخر",
+        prereq3Desc: "دانشجویان رشته‌های مهندسی نفت، مکانیک و عمران.",
+        prereq4Title: "مدیران پروژه",
+        prereq4Desc: "مدیرانی که می‌خواهند دانش فنی تست را درک کنند.",
+
+        scheduleEyebrow: "زمان‌بندی",
+        scheduleTitle: "دوره‌های پیش‌رو",
+        scheduleDesc: "می‌توانید بر اساس زمان و مکان مورد نظر خود، دوره مناسب را انتخاب کنید.",
+        tableHead1: "دوره",
+        tableHead2: "تاریخ شروع",
+        tableHead3: "نحوه برگزاری",
+        tableHead4: "وضعیت",
+        row1Col1: "دوره شماره ۱۲",
+        row1Col2: "۱۵ دی ۱۴۰۴",
+        row1Col3: "حضوری — تهران",
+        row2Col1: "دوره شماره ۱۳",
+        row2Col2: "۱ بهمن ۱۴۰۴",
+        row2Col3: "آنلاین — زنده",
+        row3Col1: "دوره شماره ۱۴",
+        row3Col2: "۲۰ بهمن ۱۴۰۴",
+        row3Col3: "حضوری — اصفهان",
+        row4Col1: "دوره شماره ۱۵",
+        row4Col2: "۱۰ اسفند ۱۴۰۴",
+        row4Col3: "حضوری — تهران",
+        badgeOpen: "ثبت‌نام باز",
+        badgeSoon: "به‌زودی",
+
+        certEyebrow: "مدرک پایان دوره",
+        certTitle: "گواهینامه معتبر و قابل استعلام",
+        certP1: "پس از پایان موفقیت‌آمیز دوره و قبولی در آزمون پایانی، گواهینامه معتبر پایان دوره برای شما صادر می‌شود.",
+        certMockupTitle: "گواهینامه پایان دوره",
+        certMockupSub: "دوره جامع تست هیدرواستاتیک",
+        certMockupIssued: "صادر شده توسط مرکز جامع نفت و گاز",
+        certMockupVerifiable: "قابل استعلام آنلاین",
+        certF1Title: "گواهینامه رسمی",
+        certF1Desc: "با مهر و امضای مرکز جامع نفت و گاز",
+        certF2Title: "قابل استعلام آنلاین",
+        certF2Desc: "از طریق وب‌سایت رسمی قابل راستی‌آزمایی است",
+        certF3Title: "مورد تایید کارفرمایان",
+        certF3Desc: "در پروژه‌های نفت و گاز به‌عنوان مدرک معتبر شناخته می‌شود",
+        certF4Title: "پیوست ریز نمرات",
+        certF4Desc: "همراه با ریز نمرات و ساعات آموزشی",
+
+        formEyebrow: "ثبت‌نام در دوره",
+        formTitle: "همین حالا جای خود را رزرو کنید",
+        formDesc: "فرم زیر را پر کنید تا کارشناسان ما برای تکمیل ثبت‌نام با شما تماس بگیرند.",
+        formHeaderTitle: "فرم ثبت‌نام",
+        formHeaderDesc: "دوره جامع تست هیدرواستاتیک",
+        labelName: "نام و نام خانوادگی",
+        labelPhone: "شماره تماس",
+        labelEmail: "ایمیل",
+        labelSession: "دوره مورد نظر",
+        labelEducation: "سطح تحصیلات و رشته",
+        labelExperience: "سابقه کار مرتبط",
+        phName: "مثال: احمد احمدی",
+        phPhone: "۰۹۱۲ ۰۰۰ ۰۰۰۰",
+        phEducation: "مثال: کارشناسی مهندسی نفت",
+        phExperience: "در صورت داشتن سابقه کار مرتبط، توضیح دهید...",
+        optSelect: "انتخاب کنید...",
+        opt12: "دوره ۱۲ — ۱۵ دی (تهران)",
+        opt13: "دوره ۱۳ — ۱ بهمن (آنلاین)",
+        opt14: "دوره ۱۴ — ۲۰ بهمن (اصفهان)",
+        opt15: "دوره ۱۵ — ۱۰ اسفند (تهران)",
+        btnSubmit: "ارسال درخواست ثبت‌نام",
+        errName: "لطفاً نام خود را وارد کنید.",
+        errPhone: "لطفاً شماره تماس معتبر وارد کنید.",
+        errSession: "لطفاً یک دوره انتخاب کنید.",
+        successTitle: "ثبت‌نام شما با موفقیت ارسال شد!",
+        successDesc: "کارشناسان ما در اسرع وقت با شما تماس خواهند گرفت.",
+
+        finalCtaTitle: "سوالی درباره این دوره دارید؟",
+        finalCtaDesc: "کارشناسان آموزش ما آماده پاسخگویی به تمام سوالات شما درباره محتوا، پیش‌نیازها و شرایط ثبت‌نام هستند.",
+        finalCtaBtn1: "تماس با پشتیبانی",
+        finalCtaBtn2: "مشاهده سایر دوره‌ها",
+
+        footerAbout: "مرکز جامع خدمات تخصصی نفت، گاز و پیمانکاری با هدف ارائه راهکارهای مهندسی، مشاوره‌ای و آموزشی در سطح بین‌المللی.",
+        footerServices: "خدمات",
+        footerEducation: "آموزش و ابزار",
+        footerCompany: "شرکت",
+        footerCopyright: "© ۱۴۰۴ مرکز جامع نفت و گاز — تمامی حقوق محفوظ است.",
+        footerMade: "طراحی و توسعه با تمرکز بر صنعت نفت و گاز"
+      },
+      en: {
+        pageTitle: "Hydrostatic Testing Course | Oil & Gas Comprehensive Center",
+        brandName: "Oil & Gas Center",
+        brandSub: "OIL & GAS HUB",
+        navHome: "Home",
+        navServices: "Services",
+        navEducation: "Education",
+        navTools: "Tools",
+        navDocs: "Documents",
+        navCareers: "Careers",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        navTechnical: "Technical Consulting",
+        navLegal: "Legal Consulting",
+        navCompany: "Company Setup",
+        navExecution: "Execution Specialties",
+        navEduCenter: "Education Center",
+
+        breadHydrotest: "Hydrostatic Testing Course",
+        badgeAdvanced: "Advanced Level",
+        badgeDuration: "40 Hours",
+        badgeCert: "Valid Certificate",
+        heroTitle1: "Comprehensive",
+        heroTitle2: " Hydrostatic Testing Course",
+        heroDesc: "Complete training on principles, standards, and practical execution of hydrostatic testing of oil and gas lines per API 1110, ASME B31.4, and B31.8 — with practical exercises and specialized workshops.",
+        heroBtn1: "Enroll in Course",
+        heroBtn2: "View Syllabus",
+
+        statHours: "Training Hours",
+        statSessions: "Sessions",
+        statCapacity: "Capacity",
+        statSatisfaction: "Satisfaction",
+
+        enrollOpen: "Enrollment Open",
+        enrollCardTitle: "Next Session Starts",
+        enrollCardSub: "Course is held both in-person and online.",
+        priceLabel: "Tuition",
+        coursePrice: "4,500,000 IRR",
+        discount: "15% Early Bird",
+        enrollF1: "40 hours of specialized training",
+        enrollF2: "Practical workshop at real site",
+        enrollF3: "Valid verifiable certificate",
+        enrollF4: "Post-course support",
+        capacityLabel: "Capacity filled:",
+        enrollBtn: "Enroll Now",
+        enrollNote: "Capacity is limited. Reserve your spot today.",
+
+        aboutEyebrow: "About This Course",
+        aboutTitle: "Why Choose This Course?",
+        aboutP1: "Hydrostatic testing is the most critical stage in ensuring the safety of oil and gas transmission lines. A wrong or incomplete test can lead to an irreparable disaster. This course, focusing on practical knowledge and international standards, transforms you into a hydrostatic testing expert.",
+        aboutP2: "Training is provided by engineers with executive experience in real oil and gas projects and includes practical workshops at real sites.",
+        aboutH1: "Per API and ASME standards",
+        aboutH2: "Real practical workshop",
+        aboutH3: "Instructors with industry experience",
+        aboutH4: "Valid verifiable certificate",
+
+        syllabusEyebrow: "Course Syllabus",
+        syllabusTitle: "What You Will Learn",
+        syllabusDesc: "The course is designed in 8 specialized chapters, each including theoretical topics and practical workshops.",
+
+        chap1Title: "Introduction & Fundamentals",
+        chap1Meta: "4 hours — Beginner",
+        chap1T1: "History and importance of hydrostatic testing",
+        chap1T2: "Physical principles of pressure and fluid behavior",
+        chap1T3: "Types of pressure testing and their applications",
+        chap1T4: "Difference between hydrostatic and pneumatic testing",
+
+        chap2Title: "International Standards",
+        chap2Meta: "6 hours — Specialized",
+        chap2T1: "API 1110 — Pressure testing of pipelines",
+        chap2T2: "ASME B31.4 — Liquid transmission lines",
+        chap2T3: "ASME B31.8 — Gas transmission systems",
+        chap2T4: "ISO 3183 — Steel pipes for pipelines",
+        chap2T5: "Comparing standards and proper selection",
+
+        chap3Title: "Equipment & Instrumentation",
+        chap3Meta: "5 hours — Specialized",
+        chap3T1: "High-pressure pumps and proper selection",
+        chap3T2: "Pressure gauges and calibration",
+        chap3T3: "Thermometers and data recording",
+        chap3T4: "Relief valves and safety systems",
+
+        chap4Title: "Line Preparation for Testing",
+        chap4Meta: "5 hours — Practical",
+        chap4T1: "Line cleaning and pigging",
+        chap4T2: "Filling line with water and air removal",
+        chap4T3: "Installing test equipment and closing line",
+        chap4T4: "Pre-test safety check",
+
+        chap5Title: "Test Execution & Monitoring",
+        chap5Meta: "6 hours — Practical",
+        chap5T1: "Gradual pressure increase to test pressure",
+        chap5T2: "Pressure holding and temperature monitoring",
+        chap5T3: "Data recording and result analysis",
+        chap5T4: "Leak detection and troubleshooting",
+        chap5T5: "Line draining and post-test cleanup",
+
+        chap6Title: "Safety & HSE in Testing",
+        chap6Meta: "4 hours — Specialized",
+        chap6T1: "Hydrostatic testing risks",
+        chap6T2: "Restricted areas and safety perimeter",
+        chap6T3: "Personal and collective safety equipment",
+        chap6T4: "Emergency response",
+
+        chap7Title: "Reporting & Documentation",
+        chap7Meta: "4 hours — Applied",
+        chap7T1: "Preparing test report per standard",
+        chap7T2: "Documenting pressure and temperature charts",
+        chap7T3: "Preparing pre- and post-test checklists",
+        chap7T4: "Delivering documents to the employer",
+
+        chap8Title: "Practical Workshop & Final Project",
+        chap8Meta: "6 hours — Practical",
+        chap8T1: "Visiting a real pipeline site",
+        chap8T2: "Performing a real test on a sample line",
+        chap8T3: "Preparing final report and presentation",
+        chap8T4: "Evaluation and certificate issuance",
+
+        prereqEyebrow: "Prerequisites",
+        prereqTitle: "Who Can Attend This Course?",
+        prereqDesc: "This course is designed for individuals at various levels. See the prerequisites for each group.",
+        prereq1Title: "Oil and Gas Engineers",
+        prereq1Desc: "Basic familiarity with pipelines and mechanical engineering principles.",
+        prereq2Title: "Pipeline Technicians",
+        prereq2Desc: "At least 2 years of experience in transmission line projects.",
+        prereq3Title: "Final-Year Students",
+        prereq3Desc: "Students of petroleum, mechanical, and civil engineering.",
+        prereq4Title: "Project Managers",
+        prereq4Desc: "Managers wanting to understand the technical aspects of testing.",
+
+        scheduleEyebrow: "Schedule",
+        scheduleTitle: "Upcoming Sessions",
+        scheduleDesc: "You can choose the appropriate course based on your preferred time and location.",
+        tableHead1: "Session",
+        tableHead2: "Start Date",
+        tableHead3: "Format",
+        tableHead4: "Status",
+        row1Col1: "Session 12",
+        row1Col2: "Jan 5, 2026",
+        row1Col3: "In-person — Tehran",
+        row2Col1: "Session 13",
+        row2Col2: "Jan 21, 2026",
+        row2Col3: "Online — Live",
+        row3Col1: "Session 14",
+        row3Col2: "Feb 9, 2026",
+        row3Col3: "In-person — Isfahan",
+        row4Col1: "Session 15",
+        row4Col2: "Mar 1, 2026",
+        row4Col3: "In-person — Tehran",
+        badgeOpen: "Enrollment Open",
+        badgeSoon: "Coming Soon",
+
+        certEyebrow: "Course Certificate",
+        certTitle: "Valid and Verifiable Certificate",
+        certP1: "After successfully completing the course and passing the final exam, a valid course completion certificate is issued for you.",
+        certMockupTitle: "Course Completion Certificate",
+        certMockupSub: "Comprehensive Hydrostatic Testing Course",
+        certMockupIssued: "Issued by Oil & Gas Comprehensive Center",
+        certMockupVerifiable: "Online verifiable",
+        certF1Title: "Official Certificate",
+        certF1Desc: "With seal and signature of the Oil & Gas Comprehensive Center",
+        certF2Title: "Online Verifiable",
+        certF2Desc: "Can be verified through the official website",
+        certF3Title: "Approved by Employers",
+        certF3Desc: "Recognized as a valid certificate in oil and gas projects",
+        certF4Title: "With Transcript",
+        certF4Desc: "Accompanied by transcript and training hours",
+
+        formEyebrow: "Course Enrollment",
+        formTitle: "Reserve Your Spot Now",
+        formDesc: "Fill out the form below so our experts can contact you to complete your enrollment.",
+        formHeaderTitle: "Enrollment Form",
+        formHeaderDesc: "Comprehensive Hydrostatic Testing Course",
+        labelName: "Full Name",
+        labelPhone: "Phone Number",
+        labelEmail: "Email",
+        labelSession: "Preferred Session",
+        labelEducation: "Education Level & Field",
+        labelExperience: "Relevant Work Experience",
+        phName: "e.g., John Smith",
+        phPhone: "+1 555 000 0000",
+        phEducation: "e.g., BSc in Petroleum Engineering",
+        phExperience: "If you have relevant work experience, describe it...",
+        optSelect: "Select...",
+        opt12: "Session 12 — Jan 5 (Tehran)",
+        opt13: "Session 13 — Jan 21 (Online)",
+        opt14: "Session 14 — Feb 9 (Isfahan)",
+        opt15: "Session 15 — Mar 1 (Tehran)",
+        btnSubmit: "Submit Enrollment Request",
+        errName: "Please enter your name.",
+        errPhone: "Please enter a valid phone number.",
+        errSession: "Please select a session.",
+        successTitle: "Your enrollment was submitted successfully!",
+        successDesc: "Our experts will contact you as soon as possible.",
+
+        finalCtaTitle: "Have Questions About This Course?",
+        finalCtaDesc: "Our education experts are ready to answer all your questions about content, prerequisites, and enrollment conditions.",
+        finalCtaBtn1: "Contact Support",
+        finalCtaBtn2: "View Other Courses",
+
+        footerAbout: "Comprehensive center for specialized oil, gas, and contracting services, aiming to deliver engineering, consulting, and educational solutions internationally.",
+        footerServices: "Services",
+        footerEducation: "Education & Tools",
+        footerCompany: "Company",
+        footerCopyright: "© 2025 Oil & Gas Comprehensive Center — All rights reserved.",
+        footerMade: "Designed and developed with focus on the oil and gas industry"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'fa';
+
+    function setLang(lang) {
+      if (!i18n[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[lang][key] !== undefined) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (i18n[lang][key] !== undefined) {
+          el.placeholder = i18n[lang][key];
+        }
+      });
+
+      document.title = i18n[lang].pageTitle;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      closeMobileNav();
+    }
+
+    /* ============================================================
+       منوی موبایل
+       ============================================================ */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const overlay = document.getElementById('overlay');
+
+    function openMobileNav() {
+      mobileNav.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    overlay.addEventListener('click', closeMobileNav);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    /* ============================================================
+       هدر و بازگشت به بالا
+       ============================================================ */
+    const siteHeader = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    function handleScroll() {
+      const y = window.scrollY;
+      siteHeader.classList.toggle('scrolled', y > 20);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ============================================================
+       آکاردئون سرفصل‌ها
+       ============================================================ */
+    const syllabusHeaders = document.querySelectorAll('[data-syllabus]');
+
+    syllabusHeaders.forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.closest('.syllabus-item');
+        const isOpen = item.classList.contains('open');
+
+        /* بستن بقیه */
+        document.querySelectorAll('.syllabus-item').forEach(i => {
+          i.classList.remove('open');
+        });
+
+        /* باز کردن این آیتم اگر بسته بود */
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    /* ============================================================
+       فرم ثبت‌نام
+       ============================================================ */
+    const enrollForm = document.getElementById('enrollForm');
+    const successMessage = document.getElementById('successMessage');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function setError(input, hasError) {
+      if (hasError) {
+        input.classList.add('error');
+      } else {
+        input.classList.remove('error');
+      }
+    }
+
+    function clearFormErrors() {
+      enrollForm.querySelectorAll('.form-control').forEach(el => {
+        el.classList.remove('error');
+      });
+    }
+
+    enrollForm.querySelectorAll('.form-control').forEach(el => {
+      el.addEventListener('input', () => el.classList.remove('error'));
+      el.addEventListener('change', () => el.classList.remove('error'));
+    });
+
+    enrollForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearFormErrors();
+
+      const fullName = document.getElementById('fullName');
+      const phone = document.getElementById('phone');
+      const session = document.getElementById('session');
+
+      let hasError = false;
+
+      if (!fullName.value.trim() || fullName.value.trim().length < 2) {
+        setError(fullName, true);
+        hasError = true;
+      }
+
+      if (!phone.value.trim() || phone.value.trim().length < 8) {
+        setError(phone, true);
+        hasError = true;
+      }
+
+      if (!session.value) {
+        setError(session, true);
+        hasError = true;
+      }
+
+      if (hasError) {
+        const firstError = enrollForm.querySelector('.form-control.error');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          firstError.focus({ preventScroll: true });
+        }
+        return;
+      }
+
+      /* شبیه‌سازی ارسال */
+      submitBtn.disabled = true;
+      const originalHTML = submitBtn.innerHTML;
+      const sendingText = currentLang === 'fa' ? 'در حال ارسال...' : 'Sending...';
+      submitBtn.innerHTML = '<span>' + sendingText + '</span>';
+
+      setTimeout(() => {
+        successMessage.classList.add('show');
+        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        enrollForm.reset();
+
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHTML;
+
+        setTimeout(() => {
+          successMessage.classList.remove('show');
+        }, 7000);
+      }, 1200);
+    });
+
+    /* ============================================================
+       انیمیشن Reveal
+       ============================================================ */
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ============================================================
+       راه‌اندازی اولیه
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(currentLang);
+      handleScroll();
+      /* باز کردن اولین فصل سرفصل به‌طور پیش‌فرض */
+      const firstSyllabus = document.querySelector('.syllabus-item');
+      if (firstSyllabus) firstSyllabus.classList.add('open');
+    });
+  </script>
+
+</body>
+</html>

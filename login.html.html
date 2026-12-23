@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ورود به سامانه تخصصی نفت، گاز و پیمانکاری — درخواست دسترسی و مشاوره" />
+  <title>ورود به سامانه | مرکز جامع نفت و گاز</title>
+
+  <style>
+    /* ============================================================
+       متغیرهای رنگ — دقیقاً همان index.html
+       ============================================================ */
+    :root {
+      --primary: #0d253f;
+      --primary-light: #1a3a5c;
+      --primary-dark: #081a2e;
+      --accent: #f39c12;
+      --accent-hover: #e08e0b;
+      --bg: #f5f7fa;
+      --bg-card: #ffffff;
+      --text: #2c3e50;
+      --text-light: #64748b;
+      --text-on-primary: #ecf0f1;
+      --success: #16a085;
+      --danger: #e74c3c;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(13, 37, 63, 0.06);
+      --shadow-md: 0 4px 12px rgba(13, 37, 63, 0.08);
+      --shadow-lg: 0 10px 30px rgba(13, 37, 63, 0.12);
+      --radius: 10px;
+      --radius-lg: 16px;
+      --transition: 0.25s ease;
+      --font-fa: Tahoma, "Vazir", "Yekan", sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 15px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       هدر — همان site-header در index.html
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(13, 37, 63, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #d68910);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+    }
+
+    .logo-mark svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo-title {
+      color: var(--text-on-primary);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .logo-sub {
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .header-back {
+      color: rgba(236, 240, 241, 0.85);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-back:hover {
+      color: var(--accent);
+      background: rgba(243, 156, 18, 0.08);
+    }
+
+    .header-back svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       هیرو کوچک — همان حس hero در index.html
+       ============================================================ */
+    .login-hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #1e4a6f 100%);
+      padding: 50px 0 70px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .login-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(243, 156, 18, 0.15), transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(243, 156, 18, 0.08), transparent 50%);
+      pointer-events: none;
+    }
+
+    .login-hero::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      pointer-events: none;
+    }
+
+    .login-hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(243, 156, 18, 0.15);
+      border: 1px solid rgba(243, 156, 18, 0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--accent);
+    }
+
+    .login-hero h1 {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      color: var(--text-on-primary);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .login-hero h1 .highlight {
+      color: var(--accent);
+    }
+
+    .login-hero p {
+      font-size: 15px;
+      color: rgba(236, 240, 241, 0.82);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    /* ============================================================
+       بخش اصلی — دو ستون
+       ============================================================ */
+    .login-main {
+      padding: 40px 0 80px;
+    }
+
+    .login-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* ============================================================
+       کارت بروشور (سمت راست)
+       ============================================================ */
+    .brochure-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brochure-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .brochure-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .brochure-card > p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.9;
+      margin-bottom: 22px;
+    }
+
+    .brochure-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .brochure-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .brochure-list .list-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(243, 156, 18, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brochure-list .list-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent);
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brochure-list .list-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3px;
+      line-height: 1.5;
+    }
+
+    .brochure-list .list-text p {
+      font-size: 12.5px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* آمار کوچک — همان حس hero-stats */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-stat {
+      text-align: center;
+    }
+
+    .mini-stat .num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .mini-stat .label {
+      font-size: 11.5px;
+      color: var(--text-light);
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       کارت فرم (سمت چپ)
+       ============================================================ */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .form-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .form-card .form-desc {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 22px;
+      line-height: 1.8;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .form-group label .required {
+      color: var(--danger);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      transition: all var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      transition: all var(--transition);
+      box-shadow: 0 6px 20px rgba(243, 156, 18, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(243, 156, 18, 0.4);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-submit svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ============================================================
+       بخش کد دسترسی
+       ============================================================ */
+    .access-section {
+      display: none;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .access-section.visible { display: block; }
+
+    .access-section h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .access-section h3 svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--success);
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .access-section > p {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 14px;
+      line-height: 1.8;
+    }
+
+    .access-code-box {
+      background: rgba(243, 156, 18, 0.08);
+      border: 1px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .access-code-box .code-label {
+      font-size: 11.5px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .access-code-box .code-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 3px;
+      font-family: monospace;
+    }
+
+    .btn-verify {
+      width: 100%;
+      padding: 13px;
+      background: var(--success);
+      color: #fff;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      transition: all var(--transition);
+      box-shadow: 0 6px 20px rgba(22, 160, 133, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-verify:hover {
+      background: #13856e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(22, 160, 133, 0.4);
+    }
+
+    .btn-verify svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* پیام */
+    .message {
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+      line-height: 1.7;
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(231, 76, 60, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(231, 76, 60, 0.3);
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(22, 160, 133, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(22, 160, 133, 0.3);
+    }
+
+    /* ============================================================
+       انیمیشن Reveal — همان index.html
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       واکنش‌گرا
+       ============================================================ */
+    @media (max-width: 900px) {
+      .login-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .login-hero { padding: 36px 0 50px; }
+      .login-main { padding: 30px 0 60px; }
+      .brochure-card, .form-card { padding: 24px 20px; }
+      .mini-stats { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       هدر
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="index.html" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.2l6.5 3.6v7.2L12 18.6l-6.5-3.6V7.8L12 4.2z"/>
+              <path d="M12 7l-3 1.6v4.8l3 1.6 3-1.6V8.6L12 7zm0 2.3l1.2.6v2.4L12 12.9l-1.2-.6V9.9l1.2-.6z"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">مرکز جامع نفت و گاز</span>
+            <span class="logo-sub">OIL &amp; GAS HUB</span>
+          </div>
+        </a>
+
+        <a href="index.html" class="header-back">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>بازگشت به صفحه اصلی</span>
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       هیرو
+       ============================================================ -->
+  <section class="login-hero">
+    <div class="container login-hero-inner">
+      <span class="hero-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z"/></svg>
+        <span>سامانه دسترسی تخصصی</span>
+      </span>
+      <h1>ورود به <span class="highlight">مرکز جامع نفت و گاز</span></h1>
+      <p>با ثبت درخواست، کد دسترسی دریافت کنید و به خدمات مشاوره فنی، حقوقی و آموزشی دسترسی پیدا کنید.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       بخش اصلی
+       ============================================================ -->
+  <main class="login-main">
+    <div class="container">
+      <div class="login-grid">
+
+        <!-- ستون بروشور (سمت راست در RTL) -->
+        <section class="brochure-card reveal">
+          <h2>راهکارهای تخصصی نفت، گاز و پیمانکاری</h2>
+          <p>
+            ما در چهار محور اصلی خدمات ارائه می‌دهیم: مشاوره فنی و اجرایی، مشاوره حقوقی پیمان، تأسیس شرکت‌های فنی و مهندسی، و تخصص‌های اجرایی خطوط انتقال.
+          </p>
+
+          <ul class="brochure-list">
+            <li>
+              <div class="list-icon">
+                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div class="list-text">
+                <h4>مشاوره فنی و اجرایی</h4>
+                <p>متره و برآورد، صورت‌وضعیت، کنترل پروژه و پشتیبانی عملیات ساختمانی</p>
+              </div>
+            </li>
+
+            <li>
+              <div class="list-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7l9-4 9 4"/><path d="M5 7l-2 6a4 4 0 0 0 8 0l-2-6"/><path d="M15 7l-2 6a4 4 0 0 0 8 0l-2-6"/><path d="M3 21h18"/></svg>
+              </div>
+              <div class="list-text">
+                <h4>مشاوره حقوقی پیمان</h4>
+                <p>گزارش تأخیرات، فسخ، ضبط ضمانت‌نامه و حل اختلاف کارفرما-پیمانکار</p>
+              </div>
+            </li>
+
+            <li>
+              <div class="list-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+              </div>
+              <div class="list-text">
+                <h4>تأسیس شرکت فنی و مهندسی</h4>
+                <p>صورت‌جلسات، حساب بانکی، توکن مزایده، دفتر فنی و سامانه مالیاتی</p>
+              </div>
+            </li>
+
+            <li>
+              <div class="list-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M22 2l-6 6"/></svg>
+              </div>
+              <div class="list-text">
+                <h4>تخصص‌های اجرایی فنی</h4>
+                <p>تست هیدرواستاتیک و ایمن‌سازی خطوط انتقال در بستر رودخانه‌ها</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <div class="num">+۱۵</div>
+              <div class="label">سال تجربه</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num">+۱۲۰</div>
+              <div class="label">پروژه موفق</div>
+            </div>
+            <div class="mini-stat">
+              <div class="num">+۵۰</div>
+              <div class="label">دوره آموزشی</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ستون فرم (سمت چپ در RTL) -->
+        <section class="form-card reveal">
+          <h2>درخواست دسترسی</h2>
+          <p class="form-desc">
+            اطلاعات خود را وارد کنید تا کد دسترسی برای شما صادر شود.
+          </p>
+
+          <form id="accessForm">
+            <div class="form-group">
+              <label for="fullName">نام و نام خانوادگی <span class="required">*</span></label>
+              <input type="text" id="fullName" name="fullName" required placeholder="مثال: علی محمدی" />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">شماره تماس <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" required placeholder="مثال: 09123456789" />
+            </div>
+
+            <div class="form-group">
+              <label for="email">ایمیل (اختیاری)</label>
+              <input type="email" id="email" name="email" placeholder="example@email.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">موضوع مورد بحث <span class="required">*</span></label>
+              <select id="subject" name="subject" required>
+                <option value="">-- انتخاب کنید --</option>
+                <option value="مشاوره فنی">مشاوره فنی و اجرایی</option>
+                <option value="مشاوره حقوقی">مشاوره حقوقی پیمان</option>
+                <option value="تأسیس شرکت">تأسیس شرکت فنی و مهندسی</option>
+                <option value="تخصص اجرایی">تخصص‌های اجرایی</option>
+                <option value="سایر">سایر</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="description">توضیح کوتاه مشکل یا نیاز</label>
+              <textarea id="description" name="description" placeholder="مشکل یا نیاز خود را در چند خط توضیح دهید..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span>ارسال درخواست و دریافت کد</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </form>
+
+          <div class="message" id="message"></div>
+
+          <!-- بخش کد دسترسی -->
+          <div class="access-section" id="accessSection">
+            <h3>
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              کد دسترسی شما صادر شد
+            </h3>
+            <p>کد زیر را در کادر وارد کنید تا به سامانه هدایت شوید:</p>
+
+            <div class="access-code-box">
+              <div class="code-label">کد دسترسی</div>
+              <div class="code-value" id="generatedCode">----</div>
+            </div>
+
+            <div class="form-group">
+              <label for="codeInput">کد را وارد کنید</label>
+              <input type="text" id="codeInput" placeholder="کد را اینجا وارد کنید" />
+            </div>
+
+            <button type="button" class="btn-verify" id="verifyBtn">
+              <span>تأیید و ورود به سامانه</span>
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <div class="message" id="verifyMessage"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       اسکریپت
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       ۱. تنظیمات Google Form
+       ============================================================ */
+    const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse";
+
+    /* ============================================================
+       ۲. کد دسترسی
+       ============================================================ */
+    const ACCESS_CODE = "NG-1404";
+
+    /* ============================================================
+       ۳. ارسال به Google Form
+       ============================================================ */
+    async function sendToGoogleForm(data) {
+      if (GOOGLE_FORM_URL.includes("YOUR_FORM_ID")) {
+        console.log("Google Form URL not configured. Data:", data);
+        return true;
+      }
+
+      const formData = new FormData();
+      formData.append("entry.1111111111", data.fullName);
+      formData.append("entry.2222222222", data.phone);
+      formData.append("entry.3333333333", data.email);
+      formData.append("entry.4444444444", data.subject);
+      formData.append("entry.5555555555", data.description);
+
+      try {
+        await fetch(GOOGLE_FORM_URL, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors"
+        });
+        return true;
+      } catch (error) {
+        console.error("خطا در ارسال به Google Form:", error);
+        return false;
+      }
+    }
+
+    /* ============================================================
+       ۴. نمایش پیام
+       ============================================================ */
+    function showMessage(elementId, text, type) {
+      const el = document.getElementById(elementId);
+      el.textContent = text;
+      el.className = "message " + type;
+    }
+
+    /* ============================================================
+       ۵. رویداد ارسال فرم
+       ============================================================ */
+    document.getElementById("accessForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.querySelector("span").textContent = "در حال ارسال...";
+
+      const data = {
+        fullName: document.getElementById("fullName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        subject: document.getElementById("subject").value,
+        description: document.getElementById("description").value.trim()
+      };
+
+      const success = await sendToGoogleForm(data);
+
+      if (success) {
+        document.getElementById("generatedCode").textContent = ACCESS_CODE;
+        document.getElementById("accessSection").classList.add("visible");
+        showMessage("message", "اطلاعات شما ثبت شد. کد دسترسی صادر شد.", "success");
+        document.getElementById("accessForm").reset();
+      } else {
+        showMessage("message", "خطا در ارسال اطلاعات. لطفاً دوباره تلاش کنید.", "error");
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.querySelector("span").textContent = "ارسال درخواست و دریافت کد";
+    });
+
+    /* ============================================================
+       ۶. رویداد تأیید کد
+       ============================================================ */
+    document.getElementById("verifyBtn").addEventListener("click", function() {
+      const inputCode = document.getElementById("codeInput").value.trim();
+
+      if (inputCode === ACCESS_CODE) {
+        showMessage("verifyMessage", "کد صحیح است. در حال هدایت به سامانه...", "success");
+        setTimeout(function() {
+          window.location.href = "index.html";
+        }, 1000);
+      } else {
+        showMessage("verifyMessage", "کد وارد شده صحیح نیست. لطفاً دوباره تلاش کنید.", "error");
+      }
+    });
+
+    /* ============================================================
+       ۷. انیمیشن Reveal — همان index.html
+       ============================================================ */
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+      revealElements.forEach(function(el) {
+        revealObserver.observe(el);
+      });
+    } else {
+      revealElements.forEach(function(el) {
+        el.classList.add("visible");
+      });
+    }
+  </script>
+
+</body>
+</html>
